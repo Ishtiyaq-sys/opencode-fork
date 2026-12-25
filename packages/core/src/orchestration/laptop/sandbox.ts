@@ -472,6 +472,7 @@ ${[env, "--ignore-signal=TERM", ...bwrap, env, "--default-signal", shell].map(qu
 c=$!
 alive() { read -r _ _ st _ 2>/dev/null < /proc/$c/stat && [ "$st" != Z ]; }
 # bwrap --new-session moves the command out of this process group, so a group signal never reaches it: signal the tree.
+# No "kill --" and no negative pid: dash (Ubuntu's /bin/sh) takes "--" for an illegal number and signals nothing.
 tree() { for p in $(cat /proc/$1/task/*/children 2>/dev/null); do echo "$p"; tree "$p"; done; }
 s=
 while :; do
@@ -480,7 +481,7 @@ while :; do
   if [ "$r" != 127 ] || [ -z "$s" ]; then s=$r; fi
   [ "$t" = 1 ] || break
   t=0; trap '' TERM; n=0
-  while [ $n -lt 50 ] && alive; do sleep 0.02; kill -TERM -- -$$ $c $(tree $c) 2>/dev/null; n=$((n + 1)); done
+  while [ $n -lt 50 ] && alive; do sleep 0.02; kill -TERM 0 2>/dev/null; kill -TERM $c $(tree $c) 2>/dev/null; n=$((n + 1)); done
   trap 't=1' TERM
 done
 if [ "$s" -gt 128 ] && [ "$s" -lt 160 ]; then trap - TERM; kill -$((s - 128)) $$; fi
