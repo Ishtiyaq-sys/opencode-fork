@@ -2,14 +2,14 @@
   <picture>
     <source srcset="docs/assets/opencode-fork-dark.svg" media="(prefers-color-scheme: dark)">
     <source srcset="docs/assets/opencode-fork-light.svg" media="(prefers-color-scheme: light)">
-    <img src="docs/assets/opencode-fork-light.svg" alt="opencode, with a fork on the d" width="420">
+    <img src="docs/assets/opencode-fork-light.svg" alt="opencode logo, with a fork growing from the letter d" width="420">
   </picture>
 </p>
 <p align="center">The open source AI coding agent, forked: with a harness that proves its work.<br>A fork of <a href="https://opencode.ai">OpenCode</a>.</p>
 
 ---
 
-**OpenCode with a harness** is the OpenCode AI coding agent with a layer around it that plans the work, gives separate parts to
+**Opencode fork** is the OpenCode AI coding agent with a layer around it that plans the work, gives separate parts to
 helper agents, runs every command in a bubblewrap sandbox, and checks the result before it counts as done: with the project's own
 check commands, and with an independent verifier agent when the change carries risk. It
 runs in your terminal (and in a browser, from the same background service), on Linux, with the model provider of your choice.
@@ -23,8 +23,8 @@ runs in your terminal (and in a browser, from the same background service), on L
 You need Linux, `git`, about 6 GB of free disk while it builds, and a user account with `sudo` for the system packages.
 
 ```bash
-git clone https://github.com/Ishtiyaq-sys/opencode-harness.git
-cd opencode-harness
+git clone https://github.com/Ishtiyaq-sys/opencode-fork.git
+cd opencode-fork
 ./setup.sh --everything
 ```
 
@@ -113,11 +113,11 @@ export PATH="$HOME/.bun/bin:$PATH"
 4. Get the project, build the program and start its service:
 
 ```bash
-git clone https://github.com/Ishtiyaq-sys/opencode-harness.git
+git clone https://github.com/Ishtiyaq-sys/opencode-fork.git
 ```
 
 ```bash
-cd opencode-harness
+cd opencode-fork
 ```
 
 ```bash

@@ -1,4 +1,4 @@
-# OpenCode Harness User Guide
+# Opencode fork User Guide
 
 This guide covers the harness commands and workflows built into this fork of OpenCode. `/harness` opens every screen from one menu.
 

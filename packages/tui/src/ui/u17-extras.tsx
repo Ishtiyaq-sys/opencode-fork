@@ -145,7 +145,7 @@ export function FirstRunSplash(props: {
       >
         <text fg={props.theme.text.base}>
           <span style={{ fg: identity().fg, bg: identity().bg }}>
-            {plain() ? " OpenCode Harness " : " [•_•] [o_o] [^_^] [✓_✓] OpenCode Harness "}
+            {plain() ? " Opencode fork " : " [•_•] [o_o] [^_^] [✓_✓] Opencode fork "}
           </span>
         </text>
         <text fg={props.theme.text.muted} wrapMode="word">

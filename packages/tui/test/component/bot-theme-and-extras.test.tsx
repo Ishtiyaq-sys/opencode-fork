@@ -166,11 +166,11 @@ test("U17 extras build desktop notifications, export valid Asciinema v2 casts, a
     expect(frame).toContain("Peek: auth.ts")
     expect(frame).toContain("MIC LIVE")
     expect(frame).toContain("run tests")
-    expect(frame).toContain("[•_•] [o_o] [^_^] [✓_✓] OpenCode Harness")
+    expect(frame).toContain("[•_•] [o_o] [^_^] [✓_✓] Opencode fork")
 
     setSeen(true)
     await app.renderOnce()
-    expect(app.captureCharFrame()).not.toContain("OpenCode Harness")
+    expect(app.captureCharFrame()).not.toContain("Opencode fork")
   } finally {
     app.renderer.destroy()
   }
