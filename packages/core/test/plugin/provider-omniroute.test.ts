@@ -87,9 +87,11 @@ describe("OmniRoutePlugin", () => {
       ({ server }) => Effect.promise(() => server.stop(true)),
     ),
   )
-  named.live("a model the config names leaves the list once its account is disconnected or the gateway drops it", () =>
+  named.live("a model the config names leaves the list once the gateway no longer lists it", () =>
     Effect.acquireUseRelease(
       Effect.sync(() => {
+        // Accounts are read only from an OmniRoute installed on this computer, so this drives the gateway's model list;
+        // catalog.select's own tests cover a disconnected account.
         const state = { codex: true }
         return {
           state,
@@ -98,7 +100,7 @@ describe("OmniRoutePlugin", () => {
             fetch: (request) => {
               if (new URL(request.url).pathname === "/api/providers")
                 return Response.json({ connections: [{ id: "1", provider: "claude", isActive: true }, { id: "2", provider: "codex", isActive: state.codex }] })
-              return Response.json({ data: [opus, { id: "cx/gpt", owned_by: "codex" }] })
+              return Response.json({ data: [opus, ...(state.codex ? [{ id: "cx/gpt", owned_by: "codex" }] : [])] })
             },
           }),
         }
