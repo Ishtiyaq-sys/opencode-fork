@@ -16,6 +16,18 @@ import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
 const it = testEffect(Layer.merge(PluginTestLayer, Config.testLayer()))
+// One config for every service in the test, naming two OmniRoute models: one of a codex account, one the gateway never lists.
+const named = testEffect(
+  Layer.merge(
+    PluginTestLayer,
+    Config.testLayer([
+      new Document({
+        type: "document",
+        info: Schema.decodeUnknownSync(Info)({ providers: { omniroute: { models: { "cx/gpt": {}, "gone/model": {} } } } }),
+      }),
+    ]),
+  ),
+)
 const providerID = Provider.ID.make("omniroute")
 
 const opus = {
@@ -75,7 +87,7 @@ describe("OmniRoutePlugin", () => {
       ({ server }) => Effect.promise(() => server.stop(true)),
     ),
   )
-  it.live("a model the config names leaves the list once its account is disconnected or the gateway drops it", () =>
+  named.live("a model the config names leaves the list once its account is disconnected or the gateway drops it", () =>
     Effect.acquireUseRelease(
       Effect.sync(() => {
         const state = { codex: true }
@@ -94,22 +106,16 @@ describe("OmniRoutePlugin", () => {
       ({ state, server }) =>
         Effect.gen(function* () {
           const models = yield* Model.Service
-          const entries = [
-            new Document({
-              type: "document",
-              info: Schema.decodeUnknownSync(Info)({
-                providers: { omniroute: { models: { "cx/gpt": {}, "gone/model": {} } } },
-              }),
-            }),
-          ]
           const host = yield* PluginHost.make(yield* Plugin.Service, "test")
-          yield* make(server.url.origin, "1 hour").effect(host).pipe(Effect.provide(Config.testLayer(entries)))
-          yield* ConfigProviderPlugin.Plugin.effect(host).pipe(Effect.provide(Config.testLayer(entries)))
+          yield* make(server.url.origin, "1 hour").effect(host)
+          yield* ConfigProviderPlugin.Plugin.effect(host)
           yield* (yield* Integration.Service).connection.key({ integrationID: Integration.ID.make("omniroute"), key: "good" })
           // Discovery runs in the background too; running it here makes the result independent of timing.
           yield* refreshLocal("omniroute")
           const enabled = (id: string) => models.get(providerID, Model.ID.make(id)).pipe(Effect.map((model) => model?.enabled === true))
-          expect(yield* eventually(enabled("gone/model"), (value) => !value)).toBe(false)
+          // The gateway's list arrived; then what the config names is judged against it.
+          expect(yield* eventually(enabled("cc/opus"), (value) => value)).toBe(true)
+          expect(yield* enabled("gone/model")).toBe(false)
           expect(yield* enabled("cx/gpt")).toBe(true)
 
           state.codex = false

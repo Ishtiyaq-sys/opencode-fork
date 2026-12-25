@@ -9,7 +9,7 @@ def seed(env):
 def test_parallel_sessions_installing_same_skill_do_not_crash(env):          # AUD-1
     seed(env); errs = []
     def w(i):
-        p = subprocess.run([os.path.join(PLUGIN, "bin", "keel"), "use", "skill/pdf-tool", "--session", f"s{i}"], capture_output=True, text=True, env=os.environ)
+        p = subprocess.run([os.path.join(PLUGIN, "bin", "keel"), "use", "skill/pdf-tool", "--mode", "native", "--session", f"s{i}"], capture_output=True, text=True, env=os.environ)
         if p.returncode: errs.append(p.stderr[-200:])
     ts = [threading.Thread(target=w, args=(i,)) for i in range(6)]; [t.start() for t in ts]; [t.join() for t in ts]
     assert not errs, errs; from keel import materialize; assert (env["skills"] / "pdf-tool" / "SKILL.md").exists() and len({r["session"] for r in __import__("keel.db", fromlist=["x"]).connect().execute("select session from leases")}) == 6
