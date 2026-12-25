@@ -21,7 +21,7 @@ The harness in this fork adds a sandbox and rules that hold whatever a model dec
 | Another profile of the same account | Hidden from shells and file tools | Programs you start yourself: profiles share one account |
 
 A task may read your home folder, and it may use the network. For work you do not trust at all, use a separate account, a container or a virtual machine.
-Known advisories in dependencies are listed in [docs/release.md](docs/release.md). Shells need Linux with bubblewrap; elsewhere they are refused rather than run open.
+Known advisories in dependencies are listed in [docs/internal/release.md](docs/internal/release.md). Shells need Linux with bubblewrap; elsewhere they are refused rather than run open.
 
 ### Limits of the sandbox
 

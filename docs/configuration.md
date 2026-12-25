@@ -1,5 +1,9 @@
 # Configuration
 
+This is a short introduction. The full lists are in the reference: [settings](reference/configuration.md),
+[environment variables](reference/environment-variables.md), [feature flags](reference/feature-flags.md) and
+[files and paths](reference/files-and-paths.md).
+
 Most people never edit a file: `/setup`, `/connect`, `/models` and `/safety` write the settings for you. This page is for when
 you want to see or change them by hand.
 
@@ -75,5 +79,5 @@ flags are on. These are **opt-in**: off until you name them.
 
 ## Key bindings
 
-`/keys` shows the current map and `/settings` opens the screen settings, where `keybinds` overrides any binding. The defaults
-are in [usage](usage.md#key-bindings).
+`/keys` shows the current map. Bindings are changed with `keybinds` in `~/.config/opencode/cli.json`, the screen settings that
+`/settings` edits. Every default is in [key bindings](reference/keybindings.md).

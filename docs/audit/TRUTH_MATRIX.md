@@ -6,7 +6,7 @@
 verified* (seen working in the built program), *Production verified* (also under failure, restart and hostile use), *Blocked*.
 **Evidence:** **L** live in this audit on the built program, **T** its suite passed in this audit, **E** an earlier session's record, not repeated.
 Paths are under `packages/core/src` unless they start with a package name. Every endpoint, table, event, flag, tool and command is in
-[INVENTORY.md](INVENTORY.md); defects (D1 to D189) are in [DEFECTS.md](DEFECTS.md).
+[INVENTORY.md](INVENTORY.md); defects (D1 to D189) are in [DEFECTS.md](../internal/audit/DEFECTS.md).
 
 ## Kernel and orchestration
 

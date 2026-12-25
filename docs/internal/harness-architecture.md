@@ -1,6 +1,6 @@
 # OpenCode Unified Harness Architecture & 31-Sector Gap Audit
 
-> For the architecture as built, with status and evidence, see [audit/README.md](audit/README.md) (2026-12-23). This page is the original plan.
+> For the architecture as built, with status and evidence, see [audit/README.md](../audit/README.md) (2026-12-23). This page is the original plan.
 
 > **Purpose:** Consolidate the 31-sector feature specification against the current `opencode` codebase, eliminate overlapping/repetitive requirements across sections, and define the single connected architecture so that **even a very vague prompt** produces verified, high-quality output.
 
@@ -59,7 +59,7 @@ flowchart TD
 
 ## 3. Section-by-Section Status & Implementation Plan (All 31 Sectors)
 
-> The status column is the audit as it stood before the work began. For what is built now, see [what works](audit/TRUTH_MATRIX.md).
+> The status column is the audit as it stood before the work began. For what is built now, see [what works](../audit/TRUTH_MATRIX.md).
 
 | # | Sector | Status | Existing `opencode` Modules | Remaining Work to Complete |
 | :- | :--- | :--- | :--- | :--- |

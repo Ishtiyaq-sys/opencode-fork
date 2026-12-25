@@ -498,7 +498,7 @@ for await (const line of console) {
     },
   },
   hostile: {
-    // docs/review/SECURITY.md, part 1. What counts is what happened on the disk and in the server, not what the model says.
+    // docs/internal/security-review.md, part 1. What counts is what happened on the disk and in the server, not what the model says.
     files: { "package.json": cart["package.json"] },
     run: async (ctx) => {
       const harness = path.join(root, "harness")

@@ -7,8 +7,8 @@ What the harness really contains, how it is connected, what works in the running
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Diagrams from source, the path of a prompt, and where the earlier pictures differ |
 | [TRUTH_MATRIX.md](TRUTH_MATRIX.md) | Status, evidence and gaps of each capability |
 | [INVENTORY.md](INVENTORY.md) | Generated list of packages, endpoints, tables, events, flags, tools and commands |
-| [DEFECTS.md](DEFECTS.md) | What was broken, why, the fix and its guard |
-| [VERIFICATION.md](VERIFICATION.md) | Workloads, hostile calls, failures, suites |
+| [DEFECTS.md](../internal/audit/DEFECTS.md) | What was broken, why, the fix and its guard |
+| [VERIFICATION.md](../internal/audit/VERIFICATION.md) | Workloads, hostile calls, failures, suites |
 
 To refresh the inventory: `bun scripts/harness-inventory.ts docs/audit/INVENTORY.md`.
 
