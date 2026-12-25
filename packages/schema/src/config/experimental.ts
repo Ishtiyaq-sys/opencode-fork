@@ -54,6 +54,9 @@ export class Info extends Schema.Class<Info>("ConfigExperimental.Info")({
   policy_point: Schema.Boolean.pipe(optional).annotate({ description: "Deprecated: this feature is always on and the setting is ignored." }),
   quarantine: Schema.Boolean.pipe(optional).annotate({ description: "Deprecated: this feature is always on and the setting is ignored." }),
   skill_pool: Schema.Boolean.pipe(optional).annotate({ description: "Deprecated: this feature is always on and the setting is ignored." }),
+  session_tools: Schema.Boolean.pipe(optional).annotate({
+    description: "Deprecated: opencode.session.create and opencode.session.prompt are now always available in local sessions.",
+  }),
   all_flags: Schema.Boolean.pipe(optional).annotate({
     description:
       "Enable all flags except opt-in-only flags on any build channel, like OPENCODE_FLAGS=all. Per-flag config settings take precedence over all_flags; false leaves the build defaults in effect.",
@@ -72,6 +75,10 @@ export class Info extends Schema.Class<Info>("ConfigExperimental.Info")({
       model: ConfigModel.Selection.pipe(optional).annotate({
         description:
           "Default model for the generate_video tool when the agent doesn't choose one, as providerID/modelID. Falls back to automatic selection when it isn't available.",
+      }),
+      duration: Schema.Int.check(Schema.isGreaterThan(0)).pipe(optional).annotate({
+        description:
+          "Default video length in seconds when the generate_video tool uses the configured model and the agent doesn't set one. Other models keep their own default.",
       }),
     }),
   ])
@@ -447,7 +454,7 @@ export class Info extends Schema.Class<Info>("ConfigExperimental.Info")({
         "Settings for the generate_image tool, which is offered while a connected provider has an image model.",
     }),
   subagent_depth: NonNegativeInt.pipe(optional).annotate({
-    description: "Maximum subagent nesting depth. Defaults to 1.",
+    description: "Maximum subagent nesting depth. Defaults to 2.",
   }),
   subagent_breadth: NonNegativeInt.pipe(optional).annotate({
     description:

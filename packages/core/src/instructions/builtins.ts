@@ -52,7 +52,6 @@ const layer = Layer.effect(
                   projectDirectory: location.project.directory,
                   git: location.vcs?.type === "git" ? "yes" : "no",
                   platform: process.platform,
-                  temporary: global.tmp,
                 }),
               ),
               render: {
@@ -68,6 +67,17 @@ const layer = Layer.effect(
               codec: Schema.toCodecJson(Schema.String),
               read: Effect.succeed(UNTRUSTED_CONTENT),
               render: { initial: (rule) => rule, changed: (_previous, rule) => rule },
+            }),
+            Instructions.make({
+              key: Instructions.Key.make("core/temp-dir"),
+              codec: Schema.toCodecJson(Schema.String),
+              read: Effect.succeed(input?.cwd?.machine ? Instructions.removed : global.tmp),
+              render: {
+                initial: preferTemporary,
+                changed: (_previous, path) => preferTemporary(path),
+                removed: (path) =>
+                  `The server temporary directory ${path} no longer applies while running on another machine.`,
+              },
             }),
           ]),
         ),
@@ -86,7 +96,6 @@ function environment(
     readonly projectDirectory: string
     readonly git: string
     readonly platform: string
-    readonly temporary: string
   },
 ) {
   if (!cwd || (cwd.machine === undefined && cwd.path === local.directory))
@@ -95,7 +104,6 @@ function environment(
       `  Workspace root folder: ${local.projectDirectory}`,
       `  Is directory a git repo: ${local.git}`,
       `  Platform: ${local.platform}`,
-      preferTemporary(local.temporary),
     ])
   if (cwd.machine)
     return box([
@@ -103,12 +111,12 @@ function environment(
       `  Machine: ${cwd.machine}`,
       `  Commands and relative paths run on ${cwd.machine}, not on this server.`,
     ])
-  return box([`  Working directory: ${cwd.path}`, `  Platform: ${local.platform}`, preferTemporary(local.temporary)])
+  return box([`  Working directory: ${cwd.path}`, `  Platform: ${local.platform}`])
 }
 
 const box = (lines: ReadonlyArray<string>) => ["<env>", ...lines, "</env>"].join("\n")
 
 const preferTemporary = (path: string) =>
-  `  Prefer ${path} over generic system temporary directories such as /tmp; it is pre-created and approved for external access.`
+  `Prefer ${path} over generic system temporary directories such as /tmp; it is pre-created and approved for external access.`
 
 export const node = makeLocationNode({ service: Service, layer, deps: [Global.node, Location.node] })

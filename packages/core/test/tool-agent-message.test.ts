@@ -36,6 +36,7 @@ const execution = Layer.succeed(
     active: Effect.sync(() => new Set(running)),
     isActive: (id) => Effect.sync(() => running.has(id)),
     resume: () => Effect.void,
+    poke: (id) => Effect.sync(() => void woken.push(id)),
     wake: (id) => Effect.sync(() => void woken.push(id)),
     interrupt: () => Effect.succeed(false),
     awaitIdle: () => Effect.void,

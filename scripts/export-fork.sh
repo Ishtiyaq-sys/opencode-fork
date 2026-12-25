@@ -36,6 +36,8 @@ if [ -f "$OUT/.git/exported" ] && git -C "$OUT" rev-parse -q --verify HEAD >/dev
   echo "$OUT has changes that are not committed. Commit or undo them first: a new copy would replace them." >&2
   exit 1
 fi
+# Before anything is removed: a path that is gone from the project must not leave an empty copy behind.
+git archive HEAD -- "${KEEP[@]}" "${DROP[@]/#/:(exclude)}" >/dev/null
 mkdir -p "$OUT"
 [ -d "$OUT/.git" ] || git -C "$OUT" init -q -b main
 # Files of an earlier copy that are gone here go there too; its history, packages and builds stay.

@@ -77,6 +77,7 @@ export const Plugin = {
                     ).pipe(
                       Effect.map((types) => ({
                         output: `${written.existed ? "Wrote" : "Created"} file successfully: ${written.resource}${FileCheck.note(written.resource, input.content)}${types}`,
+                        metadata: { files: [written.diff] },
                       })),
                     ),
                   ),

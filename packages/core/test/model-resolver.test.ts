@@ -1199,6 +1199,24 @@ describe("ModelResolver", () => {
     }),
   )
 
+  it.effect("keeps Vertex's connection settings out of a canonical google-vertex provider's other packages", () =>
+    Effect.gen(function* () {
+      const resolved = yield* ModelResolver.fromCatalogModel(
+        model("@opencode/ai/providers/anthropic", {
+          providerID: Provider.ID.make("model-garden"),
+          canonical: Provider.ID.googleVertex,
+          settings: { baseURL: "https://proxy.example.com/v1", project: "my-project", location: "global" },
+          body: {},
+        }),
+        Credential.Key.make({ type: "key", key: "secret" }),
+      )
+      const prepared = yield* compileRequest(ai.request({ model: resolved, prompt: "Hello" }))
+
+      expect(prepared.body).not.toHaveProperty("location")
+      expect(prepared.body).not.toHaveProperty("project")
+    }),
+  )
+
   it.effect("maps a v1 config's AI SDK option names onto the native API's typed options", () =>
     Effect.gen(function* () {
       const body = (packageName: string, modelID: string, settings: Info["settings"]) =>
@@ -2327,6 +2345,50 @@ describe("ModelResolver", () => {
         ),
       ),
     ),
+  )
+
+  it.effect("resolves legacy openai-compatible-responses to the same Responses request as the nested path", () =>
+    Effect.gen(function* () {
+      const options = {
+        providerID: Provider.ID.make("example"),
+        settings: {
+          apiKey: "secret",
+          baseURL: "https://responses.example.test/v1",
+          reasoningEffort: "low",
+        },
+        headers: { "x-application": "opencode" },
+        body: { service_tier: "priority" },
+      }
+      const legacy = yield* ModelResolver.fromCatalogModel(
+        model("@opencode/ai/providers/openai-compatible-responses", options),
+      )
+      const nested = yield* ModelResolver.fromCatalogModel(
+        model("@opencode/ai/providers/openai-compatible/responses", options),
+      )
+
+      expect(legacy.api.name).toBe("responses")
+      expect(legacy.api.baseURL).toBe("https://responses.example.test/v1")
+
+      const [legacyRequest, nestedRequest] = yield* Effect.all([sent(legacy), sent(nested)])
+      const [legacyWeb, nestedWeb] = yield* Effect.all([
+        HttpClientRequest.toWeb(legacyRequest).pipe(Effect.orDie),
+        HttpClientRequest.toWeb(nestedRequest).pipe(Effect.orDie),
+      ])
+      const [legacyBody, nestedBody] = yield* Effect.promise(() => Promise.all([legacyWeb.text(), nestedWeb.text()]))
+
+      expect(legacyWeb.method).toBe("POST")
+      expect(legacyWeb.url).toBe("https://responses.example.test/v1/responses")
+      expect(legacyWeb.url).toBe(nestedWeb.url)
+      expect(legacyWeb.method).toBe(nestedWeb.method)
+      const headers = (request: Request) =>
+        Object.fromEntries(
+          [...request.headers.entries()].filter(
+            ([key]) => key !== "b3" && key !== "traceparent" && key !== "tracestate",
+          ),
+        )
+      expect(headers(legacyWeb)).toEqual(headers(nestedWeb))
+      expect(legacyBody).toBe(nestedBody)
+    }),
   )
 
   it.effect("reports whether a catalog model declares a provider package", () =>

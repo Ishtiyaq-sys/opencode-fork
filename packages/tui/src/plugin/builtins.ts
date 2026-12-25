@@ -15,6 +15,7 @@ import SidebarWorkspace from "../feature-plugins/sidebar/workspace"
 import DiffViewer from "../feature-plugins/system/diff-viewer"
 import Blocks from "../feature-plugins/system/blocks"
 import ProjectPlugins from "../feature-plugins/system/project-plugins"
+import Automations from "../feature-plugins/system/automations"
 import SafetySwitches from "../feature-plugins/system/safety-switches"
 import TaskModels from "../feature-plugins/system/task-models"
 import Settings from "../feature-plugins/system/settings"
@@ -82,6 +83,7 @@ export const builtins = () => [
   SidebarFooter,
   Blocks,
   ProjectPlugins,
+  Automations,
   SafetySwitches,
   TaskModels,
   Settings,

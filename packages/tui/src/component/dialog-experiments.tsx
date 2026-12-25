@@ -43,6 +43,16 @@ export const experiments: Experiment[] = [
     description: "Search the open session's messages with /search or <leader>f",
   },
   {
+    id: "compaction_fold",
+    title: "Fold compactions",
+    description: "Show a finished compaction as one line that opens its summary",
+  },
+  {
+    id: "terminal-results",
+    title: "Terminal result badges",
+    description: "Report unread completions and errors to terminals that support OSC 7501",
+  },
+  {
     id: "rich_media",
     title: "Rich media",
     description: "Inline video, a fullscreen media viewer and picture-in-picture",
@@ -53,7 +63,6 @@ export const experiments: Experiment[] = [
   harnessSwitch("mission_state", "Mission state"),
   harnessSwitch("budget", "Budget caps"),
   harnessSwitch("change_record", "Change record"),
-  harnessSwitch("compaction_jobs", "Background compaction"),
   harnessSwitch("sqlite_fts", "Full-text search"),
   harnessSwitch("capability_blocks", "Capability blocks"),
   harnessSwitch("injection_firewall", "Injection firewall"),

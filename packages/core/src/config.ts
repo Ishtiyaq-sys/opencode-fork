@@ -4,7 +4,7 @@ import { makeLocationNode } from "@opencode/util/effect/app-node"
 import path from "path"
 import { isDeepStrictEqual } from "node:util"
 import { isRecord } from "@opencode/util/record"
-import { applyEdits, findNodeAtLocation, modify, type ParseError, parse, parseTree } from "jsonc-parser"
+import { applyEdits, modify, type ParseError, parse } from "jsonc-parser"
 import { Context, Effect, FiberHandle, FiberMap, Layer, Option, PubSub, Ref, Schema, Semaphore, Stream } from "effect"
 import { Directory, Document, Info, type Patch, type Entry, Event } from "@opencode/schema/config"
 import { ConfigMCP } from "@opencode/schema/config/mcp"
@@ -15,6 +15,7 @@ import { Bus } from "./bus.js"
 import { Watcher } from "./filesystem/watcher.js"
 import { FSUtil } from "@opencode/util/fs-util"
 import { Global } from "@opencode/util/global"
+import { EnvironmentHost } from "./environment/host.js"
 import { Location } from "./location.js"
 import { AbsolutePath } from "./schema.js"
 import { ConfigVariable } from "./config/variable.js"
@@ -163,6 +164,7 @@ export const layer = (options?: Options) =>
     Service,
     Effect.gen(function* () {
       const fs = yield* FSUtil.Service
+      const host = yield* EnvironmentHost.Service
       const location = yield* Location.Service
       const watcher = yield* Watcher.Service
       const bus = yield* Bus.Service
@@ -212,14 +214,22 @@ export const layer = (options?: Options) =>
         })
       })
 
+      const loadDocument = Effect.fnUntraced(function* (
+        substitute: Parameters<typeof ConfigVariable.substitute>[0],
+        path?: AbsolutePath,
+      ) {
+        const text = yield* ConfigVariable.substitute(substitute)
+        const source = substitute.type === "path" ? substitute.path : substitute.source
+        const info = yield* parseInfo(text, source)
+        if (!info) return
+        return new Document({ type: "document", ...(path ? { path } : {}), info })
+      })
+
       const loadFile = Effect.fnUntraced(function* (filepath: string, references: Set<string>) {
         const text = yield* fs.readFileStringSafe(filepath)
         if (text === undefined) return
         references.add(filepath)
-        const substituted = yield* ConfigVariable.substitute({ type: "path", path: filepath, text, references })
-        const info = yield* parseInfo(substituted, filepath)
-        if (!info) return
-        return new Document({ type: "document", path: AbsolutePath.make(filepath), info })
+        return yield* loadDocument({ type: "path", path: filepath, text, references }, AbsolutePath.make(filepath))
       })
 
       const loadWellknownEntry = Effect.fnUntraced(function* (entry: WellKnown.Entry, references: Set<string>) {
@@ -239,7 +249,7 @@ export const layer = (options?: Options) =>
             ),
           )
         return yield* Effect.forEach(configs, (config) =>
-          ConfigVariable.substitute({
+          loadDocument({
             type: "virtual",
             source: entry.origin,
             dir: entry.origin,
@@ -247,12 +257,11 @@ export const layer = (options?: Options) =>
             env: variables,
             references,
           }).pipe(
-            Effect.flatMap((text) => parseInfo(text, entry.origin)),
-            Effect.map((info) =>
-              info
+            Effect.map((document) =>
+              document
                 ? new ConfigIntegration.WellKnownDocument({
                     type: "document",
-                    info,
+                    info: document.info,
                     integrationID: entry.integrationID,
                   })
                 : undefined,
@@ -307,15 +316,17 @@ export const layer = (options?: Options) =>
           return []
         }
         references.add(plist)
-        const text = yield* ConfigVariable.substitute({
-          type: "virtual",
-          source: plist,
-          dir: path.dirname(plist),
-          text: ConfigDiscovery.stripPreferenceMetadata(result.value.stdout.toString()),
-          references,
-        })
-        const info = yield* parseInfo(text, plist)
-        return info ? [new Document({ type: "document", path: plist, info })] : []
+        const document = yield* loadDocument(
+          {
+            type: "virtual",
+            source: plist,
+            dir: path.dirname(plist),
+            text: ConfigDiscovery.stripPreferenceMetadata(result.value.stdout.toString()),
+            references,
+          },
+          plist,
+        )
+        return document ? [document] : []
       })
 
       const loadRegistry = Effect.fn("Config.loadRegistry")(function* (references: Set<string>) {
@@ -328,15 +339,14 @@ export const layer = (options?: Options) =>
           ),
         )
         if (value === undefined) return []
-        const text = yield* ConfigVariable.substitute({
+        const document = yield* loadDocument({
           type: "virtual",
           source: ConfigDiscovery.registryKey,
           dir: ConfigDiscovery.systemDirectory(),
           text: value,
           references,
         })
-        const info = yield* parseInfo(text, ConfigDiscovery.registryKey)
-        return info ? [new Document({ type: "document", info })] : []
+        return document ? [document] : []
       })
 
       const loadDirectory = Effect.fnUntraced(function* (directory: AbsolutePath, references: Set<string>) {
@@ -363,15 +373,14 @@ export const layer = (options?: Options) =>
           : []
         const content =
           options?.content !== undefined
-            ? yield* ConfigVariable.substitute({
+            ? yield* loadDocument({
                 type: "virtual",
                 source: "OPENCODE_CONFIG_CONTENT",
                 dir: location.directory,
                 text: options.content,
                 references,
               }).pipe(
-                Effect.flatMap((text) => parseInfo(text, "OPENCODE_CONFIG_CONTENT")),
-                Effect.map((info) => (info ? [new Document({ type: "document", info })] : [])),
+                Effect.map((document) => (document ? [document] : [])),
                 Effect.orDie,
               )
             : []
@@ -474,6 +483,12 @@ export const layer = (options?: Options) =>
       const requestReload = PubSub.publish(reloads, undefined).pipe(Effect.asVoid)
       const watched = yield* FiberMap.make<string>()
       const reconcile = Effect.fn("Config.reconcileWatches")(function* (sources: ConfigDiscovery.Sources) {
+        // Config.node builds concurrently with FileSystem.node; skip watching ancestor/global roots when a local
+        // location directory is missing so failed Location boots do not subscribe before FileSystem rejects them.
+        if (location.workspaceID === undefined && host.available && !(yield* fs.isDir(location.directory))) {
+          yield* FiberMap.clear(watched)
+          return
+        }
         const plan = ConfigWatch.plan(sources)
         for (const key of Array.from(watched, ([key]) => key)) {
           if (!plan.has(key)) yield* FiberMap.remove(watched, key)
@@ -640,6 +655,7 @@ export function configured(options?: Options) {
     deps: [
       Watcher.node,
       Bus.node,
+      EnvironmentHost.node,
       FSUtil.node,
       Global.node,
       Location.node,
@@ -754,7 +770,8 @@ function applyAgentModelPatch(text: string, id: string, model: string | null) {
           : withoutModel
       return pruneEmptyObjectPath(withoutVariant, [root, id])
     }, text)
-    if (id === "title" && typeof parsed.small_model === "string") return editConfigJson(cleared, ["agents", "title"], {})
+    if (id === "title" && typeof parsed.small_model === "string")
+      return editConfigJson(cleared, ["agents", "title"], {})
     return cleared
   }
 
@@ -807,7 +824,15 @@ function pruneEmptyObjectPath(text: string, [rootKey, childKey]: readonly [strin
 }
 
 function editConfigJson(text: string, jsonPath: string[], value: unknown) {
-  // jsonc-parser throws when asked to delete a key whose parent is missing; there is nothing to delete then.
-  if (value === undefined && !findNodeAtLocation(parseTree(text) ?? { type: "null", offset: 0, length: 0 }, jsonPath)) return text
+  if (value === undefined && !hasConfigPath(text, jsonPath)) return text
   return applyEdits(text, modify(text, jsonPath, value, { formattingOptions: { tabSize: 2, insertSpaces: true } }))
+}
+
+function hasConfigPath(text: string, jsonPath: string[]) {
+  let current: unknown = parse(text, [], { allowTrailingComma: true })
+  for (const segment of jsonPath) {
+    if (!isRecord(current) || !Object.hasOwn(current, segment)) return false
+    current = current[segment]
+  }
+  return true
 }

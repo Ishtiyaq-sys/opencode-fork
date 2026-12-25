@@ -39,7 +39,7 @@ export const SearchOutput = Schema.Struct({
   ...Knowledge.SearchResult.fields,
   /** File hits left out because this agent may not read those files. */
   withheld: Schema.Number,
-  sessions: optional(Schema.Array(SessionSearch.SearchResult)),
+  sessions: optional(SessionSearch.SearchOutput.fields.items),
 })
 
 export const ReadInput = Schema.Struct({
@@ -128,7 +128,7 @@ export const Plugin = {
               const kept = new Set(hits.map((hit) => hit.handle))
               const past =
                 input.query && flags.current().sqlite_fts.enabled && (!input.provenance || input.provenance.length === 0)
-                  ? yield* sessions.search({ query: input.query, projectID: ctx.location.project.id }).pipe(Effect.orElseSucceed(() => ({ results: [] })))
+                  ? yield* sessions.search({ query: input.query, projectID: ctx.location.project.id }).pipe(Effect.orElseSucceed(() => ({ items: [] })))
                   : undefined
               return {
                 output: {
@@ -139,7 +139,7 @@ export const Plugin = {
                     return handles.length > 1 ? [{ ...c, handles }] : []
                   }),
                   withheld: result.hits.length - hits.length,
-                  ...(past?.results?.length ? { sessions: past.results } : {}),
+                  ...(past?.items.length ? { sessions: past.items } : {}),
                 },
               }
             }),

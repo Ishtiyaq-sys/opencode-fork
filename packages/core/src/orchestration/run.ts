@@ -166,6 +166,7 @@ export type RunError =
   | BudgetError
   | OrchestrationData.LoadError
   | Session.NotFoundError
+  | Session.FolderNotFoundError
   | Session.PromptConflictError
   | Session.AttachmentError
   | Session.SkillNotFoundError

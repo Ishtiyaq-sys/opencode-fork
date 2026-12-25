@@ -45,11 +45,13 @@ export interface Interface {
     file: string,
     context: FileAccess.Invocation,
   ) => Effect.Effect<FileAccess.Target, Environment.Failed | Permission.Error | SessionErrors.NotFoundError>
-  /** Request edit approval for a resolved target, showing the change when it is known. */
+  /** Request edit approval for resolved targets, showing the changes when they are known. */
   readonly authorize: (
-    target: FileAccess.Target,
+    target: FileAccess.Target | ReadonlyArray<FileAccess.Target>,
     context: FileAccess.Invocation,
-    preview?: FileDiff.Info,
+    preview?:
+      | FileDiff.Info
+      | { readonly filepath: string; readonly diff: string; readonly files: ReadonlyArray<FileDiff.Info> },
   ) => Effect.Effect<void, Permission.Error | SessionErrors.NotFoundError>
   /** One approval for several files at once (`CH-43`): a move or copy shows a single card, and "always" saves one rule. */
   readonly authorizeAll: (
@@ -71,7 +73,7 @@ export interface Interface {
     input: WriteInput,
     context: FileAccess.Invocation,
   ) => Effect.Effect<
-    Written,
+    Written & { readonly diff: FileDiff.Info },
     | Environment.NotFound
     | Environment.WrongKind
     | Environment.Failed
@@ -82,6 +84,40 @@ export interface Interface {
 }
 
 export class Service extends Context.Service<Service, Interface>()("@opencode/FileWrite") {}
+
+export const authorize = Effect.fn("FileWrite.authorize")(function* (
+  permission: Permission.Interface,
+  target: FileAccess.Target | ReadonlyArray<FileAccess.Target>,
+  context: FileAccess.Invocation,
+  preview?: Parameters<Interface["authorize"]>[2],
+) {
+  const targets = "resource" in target ? [target] : target
+  yield* permission.assert(
+    {
+      action: "edit",
+      resources: [...new Set(targets.map((target) => target.resource))],
+      save: [...new Set(targets.map(FileAccess.always))],
+      metadata:
+        preview === undefined
+          ? undefined
+          : "files" in preview
+            ? preview
+            : // Shallow-copy so permission.evaluate hooks mutating the preview cannot alter a caller's diff.
+              { files: [{ ...preview }] },
+      ...Permission.invocation(context),
+    },
+    { aliases: FileAccess.aliases(targets) },
+  )
+})
+
+export const format = Effect.fn("FileWrite.format")(function* (
+  formatter: Formatter.Interface,
+  target: FileAccess.Target,
+  bom: boolean,
+) {
+  if (!(yield* formatter.file(target))) return undefined
+  return yield* FileMutation.syncTextBom(target.environment.files, target.absolute, bom)
+})
 
 const layer = Layer.effect(
   Service,
@@ -99,31 +135,10 @@ const layer = Layer.effect(
       return target
     })
 
-    const authorize = Effect.fn("FileWrite.authorize")(function* (
-      target: FileAccess.Target,
-      context: FileAccess.Invocation,
-      preview?: FileDiff.Info,
-    ) {
-      yield* permission.assert({
-        action: "edit",
-        resources: [target.resource],
-        save: [FileAccess.always(target)],
-        metadata: preview ? { files: [preview] } : undefined,
-        ...Permission.invocation(context),
-      })
-    })
+    const serviceAuthorize: Interface["authorize"] = (target, context, preview) =>
+      authorize(permission, target, context, preview)
 
-    const authorizeAll = Effect.fn("FileWrite.authorizeAll")(function* (
-      targets: ReadonlyArray<FileAccess.Target>,
-      context: FileAccess.Invocation,
-    ) {
-      yield* permission.assert({
-        action: "edit",
-        resources: [...new Set(targets.map((target) => target.resource))],
-        save: [...new Set(targets.map(FileAccess.always))],
-        ...Permission.invocation(context),
-      })
-    })
+    const authorizeAll: Interface["authorizeAll"] = (targets, context) => authorize(permission, targets, context)
 
     // `effects_min`: the old text is saved before the write, and the write is marked settled after it. Every whole-file
     // change (write and edit) goes through here.
@@ -150,13 +165,9 @@ const layer = Layer.effect(
         target,
         Effect.gen(function* () {
           const written = yield* fileMutation.writeTextPreservingBom({ target, content })
-          if (!(yield* formatter.file(target))) {
-            FileKnown.remember(target.absolute, Bom.split(content).text)
-            return written
-          }
-          const formatted = yield* FileMutation.syncTextBom(target.environment.files, target.absolute, written.bom)
-          FileKnown.remember(target.absolute, formatted)
-          return { ...written, formatted } satisfies Written
+          const formatted = yield* format(formatter, target, written.bom)
+          FileKnown.remember(target.absolute, formatted ?? Bom.split(content).text)
+          return formatted === undefined ? written : ({ ...written, formatted } satisfies Written)
         }),
       )
       yield* bus.publish(FileSystem.Event.Changed, { file: target.absolute, event: result.existed ? "change" : "add" })
@@ -177,16 +188,18 @@ const layer = Layer.effect(
             path: input.path,
             reason: `The content contains a placeholder such as "... rest unchanged" instead of real text, so nothing was written. Use edit or patch to change part of ${input.path}, or write the whole file.`,
           })
-        yield* authorize(
-          resolved,
-          context,
-          fileDiff(resolved.resource, current?.text ?? "", Bom.split(input.content).text, current ? "modified" : "added"),
-        )
-        return yield* commit(resolved, input.content)
+        const before = current?.text ?? ""
+        const status = current ? "modified" : "added"
+        const preview = fileDiff(resolved.resource, before, Bom.split(input.content).text, status)
+        yield* serviceAuthorize(resolved, context, preview)
+        const written: Written = yield* commit(resolved, input.content)
+        const diff =
+          written.formatted === undefined ? preview : fileDiff(written.resource, before, written.formatted, status)
+        return { ...written, diff }
       }).pipe(fileMutation.withLock([resolved]))
     })
 
-    return Service.of({ target, authorize, authorizeAll, commit, journaled, write })
+    return Service.of({ target, authorize: serviceAuthorize, authorizeAll, commit, journaled, write })
   }),
 )
 

@@ -24,6 +24,7 @@ searches the guide.
 | Change OpenCode itself | `/evolve <what to change>`: the user authorizes, the change is built and verified in an isolated copy, and the user approves the release. `/evolve status`, `history`, `abort`; `/evolve rollback` returns to a retained release. After a restart a mission is paused until the user authorizes it again. `/versions` lists installed versions |
 | Data | `/backup`, `/restore`, `/export`, `/import`, `/forget` a project, `/offline`; `/system` holds them all, `/security` shows grants and denials |
 | Hardening | `/safety` switches `mission_state`, `mcp_pin`, `skill_pin`, `admission`; `/admit` reviews an extension; `/project-plugins` approves plugins a project brings |
+| Work that starts by itself | `/automations`: make one for the open chat, run it now, turn it off, read its last result |
 | Context and knowledge | `/context` what fills the window, `/explore` its files, `/memory`, `/knowledge`, `/learning`, `/learn`, `/patterns`, `/research` |
 | Skills and apps | `/pool` skill pool, `/skill <address>` install, `/apps` connect an app, `/connections`, `/github`, `/web`, `/packs`, `/recipe` saves a chat, or its verified runs, as a command |
 | Models and setup | `/models`, `/omniroute` (AI accounts through one local gateway: set up, sign in, limits), `/voice` (speak a prompt), `/add-model`, `/setup`, `/settings`, `/perf` |

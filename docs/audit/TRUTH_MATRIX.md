@@ -95,7 +95,7 @@ Paths are under `packages/core/src` unless they start with a package name. Every
 | S6 | Stop-All, offline mode, audit log | `control/` | Runtime verified | L, T | - |
 | S7 | Artifacts: versions, stale check | `artifact/registry.ts` | Runtime verified | L: a changed file is refused | - |
 | S8 | Generators: PDF, Word, slides, Excel, CSV, video, CAD | `artifact/generators.ts` | Runtime verified | L for PDF, Word, Excel (after D6); T for the rest | Remotion, Slidev, Mermaid, CadQuery not built |
-| S9 | Automations | `automation.ts` | Tested | T | No page to create one in the terminal; a chat request does it |
+| S9 | Automations | `automation.ts`, `/automations` (`tui/src/feature-plugins/system/automations.tsx`) | Tested | T | The page (make one, run now, on and off, last result, delete) came on 2026-12-25; not yet left running for days |
 
 ## Terminal
 

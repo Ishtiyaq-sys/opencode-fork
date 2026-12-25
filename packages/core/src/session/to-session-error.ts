@@ -39,8 +39,24 @@ const FREE_USAGE_LIMIT_MESSAGE =
   "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
 const BUDGET_LIMIT_MESSAGE = "Workspace usage limit reached. Model use is paused until the limit resets."
 const MODEL_BUDGET_LIMIT_MESSAGE = "You've reached the spend limit for this model. Switch models to keep going."
+const CERTIFICATE_HINT =
+  "\n\nIf this certificate is trusted elsewhere, the OpenCode background service may have started before it changed. " +
+  "Set the CA with `opencode service set env NODE_EXTRA_CA_CERTS <pem>`, then run `opencode service restart`."
+
+// Keep the typed cause available to the runner while showing the note before the resolved failure.
+export class ToolFailureWithNote extends ToolFailure {
+  readonly sessionError: SessionError.Error
+
+  constructor(failure: Tool.Error, note: string) {
+    const resolved = toSessionError(failure)
+    const message = `${note}\n\n${resolved.message}`
+    super({ message, error: failure.error, metadata: failure.metadata })
+    this.sessionError = { ...resolved, message }
+  }
+}
 
 export function toSessionError(cause: unknown): SessionError.Error {
+  if (cause instanceof ToolFailureWithNote) return cause.sessionError
   if (cause instanceof AIError) {
     // ChatGPT's usage limit arrives in HTTP and stream errors alike, whatever their reason, so its code decides the type.
     if (cause.reason.body?.includes("subscription_sharing_usage_limit_exceeded"))
@@ -147,11 +163,9 @@ export function legacyNames(reason: AIError["reason"]): { tag: string; kind: str
     // Raised while a model is made, before any request, so it reads like any other failure to start.
     case "ProviderConfiguration":
       return { tag: "ProviderConfiguration", kind: "provider-configuration", type: "unknown" }
-    // Only calls that need a complete answer (`ai.text`, `ai.object`, media) fail these ways; sessions use `generate`.
+    // Only calls that need a complete answer (`ai.text`, media) fail this way; sessions use `generate`.
     case "Incomplete":
       return { tag: "Incomplete", kind: "incomplete", type: incompleteType[reason.finish.reason] }
-    case "StructuredOutput":
-      return { tag: "StructuredOutput", kind: "structured-output", type: "provider.invalid-output" }
     // Only media job results fail this way, and sessions don't read them.
     case "JobIncomplete":
       return { tag: "JobIncomplete", kind: "job-incomplete", type: "provider.invalid-request" }
@@ -203,9 +217,10 @@ function unreachable(reason: AIError["reason"]): SessionError.Error {
 function providerError(type: string, reason: AIError["reason"]): SessionError.Error {
   const status = reason.http?.status
   const retryAfterMs = "retryAfterMs" in reason ? reason.retryAfterMs : undefined
+  const message = Object.entries(tokenSharingMessages).find(([code]) => reason.body?.includes(code))?.[1] ?? reason.message
   return {
     type,
-    message: Object.entries(tokenSharingMessages).find(([code]) => reason.body?.includes(code))?.[1] ?? reason.message,
+    message: ModelRetry.isCertificateFailure(reason) ? message + CERTIFICATE_HINT : message,
     ...(status === undefined ? {} : { status }),
     ...(reason.body === undefined ? {} : { response: { body: reason.body } }),
     ...(retryAfterMs === undefined ? {} : { retryAfterMs }),

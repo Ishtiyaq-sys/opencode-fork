@@ -228,7 +228,6 @@ const PROVIDER: Record<AIError["reason"]["_tag"], Orchestration.FailureKind> = {
   Unsupported: "incompatible_version",
   ProviderConfiguration: "env_missing",
   Incomplete: "invalid_model_response",
-  StructuredOutput: "invalid_model_response",
   JobIncomplete: "provider_outage",
 }
 

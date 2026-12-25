@@ -26,6 +26,7 @@ export const HARNESS_SCREENS = [
   { command: "stats.open", category: "Watch work", title: "Usage statistics", what: "tokens and cost over time (/stats)" },
   { command: "find.search", category: "Extend", title: "Find skills, MCP servers and plugins", what: "search, review, then admit (/find)" },
   { command: "plugins.project", category: "Extend", title: "Project plugins", what: "approve a project's own plugins, or stop asking (/project-plugins)" },
+  { command: "automations.open", category: "Set up", title: "Automations", what: "work that starts by itself: make one, run it now, turn it off (/automations)" },
   { command: "admission.admit", category: "Extend", title: "Admit extensions", what: "approve quarantined installs (/admit)" },
   { command: "skills.pool", category: "Extend", title: "Skill pool", what: "active and library skills (/pool)" },
   { command: "packs.pick", category: "Extend", title: "Workload packs", what: "switch skill and tool sets by task (/packs)" },

@@ -19,6 +19,7 @@ pub mod session;
 pub mod setup;
 pub mod stats;
 pub mod uninstall;
+pub mod updater;
 pub mod upgrade;
 
 use crate::args::{Cli, Command, ServerFlags};

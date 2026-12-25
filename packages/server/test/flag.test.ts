@@ -40,7 +40,6 @@ it.live("reports full_codemode on by default in dev builds", () =>
       data: {
         full_codemode: true,
         mcp_apps: true,
-        env_secrets: false,
         sidebar_multi_select: true,
       },
     })
@@ -53,7 +52,6 @@ it.live("reports full_codemode off by default in releases", () =>
     expect(result.body.data).toMatchObject({
       full_codemode: false,
       mcp_apps: false,
-      env_secrets: false,
       sidebar_multi_select: false,
     })
   }),
@@ -66,13 +64,11 @@ it.live("follows the project's opencode.json", () =>
     expect(on.body.data).toMatchObject({
       full_codemode: true,
       mcp_apps: false,
-      env_secrets: false,
       sidebar_multi_select: false,
     })
     expect(off.body.data).toMatchObject({
       full_codemode: false,
       mcp_apps: true,
-      env_secrets: false,
       sidebar_multi_select: true,
     })
   }),
@@ -89,13 +85,11 @@ it.live("lets OPENCODE_FLAGS override config", () =>
     expect(on.body.data).toMatchObject({
       full_codemode: true,
       mcp_apps: false,
-      env_secrets: false,
       sidebar_multi_select: false,
     })
     expect(off.body.data).toMatchObject({
       full_codemode: false,
       mcp_apps: true,
-      env_secrets: false,
       sidebar_multi_select: true,
     })
   }),

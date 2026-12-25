@@ -533,6 +533,21 @@ Built: workflow templates (`/recipe`), a test for D202, and 15 laptop functions 
 `tidy_folder` and `find_duplicates`, notes on one app in `laptop_memory`, and macros that keep their record and retire after three failures in a row. Tidying and setting duplicates aside
 replaced a file of the same name; they no longer do.
 
+**D216 to D222, 2026-12-25 night: two weeks of OpenCode merged (branch `upstream-sync`), and what the joint of both sides broke.**
+
+| ID | Severity | Defect | Fix |
+|---|---|---|---|
+| D216 | Low | One warning for each skill defined twice, on every scan: 24,150 lines and 7 MB of a 35 MB log, so real errors were hard to find | One line for each scan names them all (`config/plugin/skill.ts`) |
+| D217 | High | The text a person typed after a slash command could form a shell block of its own in the command's template and run | From upstream, with this fork's sandbox around it: shell blocks come only from the template as written (`config/plugin/command.ts`) |
+| D218 | High | A permission rule for an absolute path did not match the same file named by a relative one | From upstream; this fork's reasons for a decision and its approval of several files at once use the same aliases (`permission.ts`, `file-write.ts`) |
+| D219 | High | After the merge, `/goal` and the automatic check would have ended in silence: upstream looks for the goal's own start message, which an automatic check and a goal that moved to the next part of a session do not have | Both are recognised (`plugin/goal.ts` `round`) |
+| D220 | Medium | Upstream holds a helper's report until the work it started is done. The harness record, the "waiting" state and the answer to a teammate were made only for reports sent at once | Both ways go through one function (`session/execution/subagent-report.ts` `recorded`) |
+| D221 | High | Upstream builds the program with a Rust web app and fails without it, so `setup.sh` and `/evolve` would have stopped | This fork builds and serves its own web app, which has the harness pages (`cli/script/app-assets.ts`, `cli/src/app-assets.ts`) |
+| D222 | Medium | Upstream's new Code Mode catalog names only the namespaces, not the tools in them | Every tool stays named (`codemode/catalog.ts` `names`) |
+
+Taken from upstream as it is: opt-in environment secrets, `idle_compaction` and `wait` are gone; the list of helpers and background work is in every compaction, no longer behind `compaction_jobs`.
+Kept although upstream removed it: the `webfetch` tool, the SolidJS web app and its plugins. That web app signs in with the password; upstream's pairing links no longer set a cookie for it.
+
 ## Checked and not a defect
 
 

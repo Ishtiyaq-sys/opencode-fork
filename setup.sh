@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Sets up OpenCode with the harness on Linux, from this folder. Later, ./update.sh gets and installs the newest version.
 #   ./setup.sh                 asks before it installs system packages, then does everything
+#   ./setup.sh --everything    asks nothing and gets all there is: every skill collection and the tools of every feature
 #   ./setup.sh --yes           asks nothing
+#   ./setup.sh --no-tools      without the programs for documents, video, speech, CAD and the screen
 #   ./setup.sh --dry-run       shows what it would do and changes nothing
 #   ./setup.sh --no-skills     without downloading skills        --all-skills   every collection instead of the recommended ones
 #   ./setup.sh --no-search     without a web search server of your own (SearXNG in podman or docker)
@@ -9,16 +11,18 @@
 # It writes ~/.opencode, ~/.opencode-harness, your OpenCode settings folder, ~/.local/share/{opencode,keel} and, when missing, ~/.bun.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-YES=0 DRY=0 SKILLS=recommended KEEL=1 SEARCH=1
+YES=0 DRY=0 SKILLS=recommended KEEL=1 SEARCH=1 TOOLS=1
 for arg in "$@"; do
   case "$arg" in
     --yes | -y) YES=1 ;;
+    --everything) YES=1 SKILLS=all TOOLS=1 ;;
+    --no-tools) TOOLS=0 ;;
     --dry-run) DRY=1 ;;
     --no-skills) SKILLS=none ;;
     --all-skills) SKILLS=all ;;
     --no-keel) KEEL=0 ;;
     --no-search) SEARCH=0 ;;
-    -h | --help) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h | --help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option: $arg (see --help)" >&2; exit 2 ;;
   esac
 done
@@ -38,7 +42,7 @@ NOTES=()
 
 [ -e "$HERE/.git" ] || { echo "Get this project with git clone, not as a ZIP file: updates and going back to an earlier version need its history." >&2; exit 1; }
 
-say "1/7 System packages"
+say "1/8 System packages"
 NEED=()
 for tool in git curl unzip bwrap rg python3; do have "$tool" || NEED+=("$tool"); done
 if [ "$KEEL" = 1 ] && ! python3 -c 'import yaml' >/dev/null 2>&1; then NEED+=(yaml); fi
@@ -69,7 +73,7 @@ if have bwrap && ! bwrap --ro-bind / / --dev /dev --proc /proc --unshare-pid tru
   warn "bubblewrap cannot make its sandbox here, so agents would run no commands. On Ubuntu 24.04 and later, allow it: echo 'kernel.apparmor_restrict_unprivileged_userns=0' | sudo tee /etc/sysctl.d/60-bubblewrap.conf && sudo sysctl --system"
 fi
 
-say "2/7 Bun"
+say "2/8 Bun"
 WANT="$(sed -n 's/.*"packageManager": *"bun@\([^"]*\)".*/\1/p' "$HERE/package.json")"
 export PATH="${BUN_INSTALL:-$HOME/.bun}/bin:$PATH"
 if have bun && [ "$(printf '%s\n%s\n' "$WANT" "$(bun --version)" | sort -V | head -n 1)" = "$WANT" ]; then
@@ -79,14 +83,14 @@ else
   [ "$DRY" = 1 ] || curl -fsSL https://bun.sh/install | bash -s "bun-v$WANT"
 fi
 
-say "3/7 OpenCode with the harness (a few minutes)"
+say "3/8 OpenCode with the harness (a few minutes)"
 if [ "$DRY" = 1 ]; then
   if have bun; then "$HERE/scripts/install-harness.sh" --dry-run; else echo "    scripts/install-harness.sh"; fi
 else
   "$HERE/scripts/install-harness.sh"
 fi
 
-say "4/7 Skills"
+say "4/8 Skills"
 case "$SKILLS" in
   none) echo "Left out. Later: bun scripts/get-skills.ts" ;;
   *)
@@ -96,7 +100,7 @@ case "$SKILLS" in
     ;;
 esac
 
-say "5/7 Keel"
+say "5/8 Keel"
 if [ "$KEEL" = 0 ]; then
   echo "Left out. Later: ./setup.sh"
 elif [ "$DRY" = 1 ]; then
@@ -118,7 +122,7 @@ else
   fi
 fi
 
-say "6/7 Web search"
+say "6/8 Web search"
 if [ "$SEARCH" = 0 ]; then
   echo "Left out. Later: scripts/searxng.sh"
 elif [ "$DRY" = 1 ]; then
@@ -129,14 +133,27 @@ else
   "$HERE/scripts/searxng.sh" || warn "the search server was not set up; everything else works without it. Try again: scripts/searxng.sh"
 fi
 
-say "7/7 Check"
+say "7/8 Tools of single features"
+if [ "$TOOLS" = 0 ]; then
+  echo "Left out. Later: scripts/feature-tools.sh"
+else
+  FLAG=""
+  [ "$YES" = 0 ] || FLAG=--yes
+  [ "$DRY" = 0 ] || FLAG=--dry-run
+  "$HERE/scripts/feature-tools.sh" $FLAG || warn "some tools were not installed; only their features need them. Try again: scripts/feature-tools.sh"
+fi
+export PATH="$HOME/.local/bin:$PATH"
+
+say "8/8 Check"
 if [ "$DRY" = 1 ]; then
   echo "Nothing was changed."
   exit 0
 fi
 "$HOME/.opencode/bin/opencode" --version
+# The service was started before the last steps: it finds new programs only after a new start.
+"$HOME/.opencode/bin/opencode" service restart >/dev/null 2>&1 || warn "restart the service yourself: opencode service restart"
 "$HOME/.opencode/bin/opencode" service status
-have node || warn "Node.js is missing; only /omniroute needs it (22.22 or later)"
+have node || warn "Node.js is missing; only /omniroute needs it (22.22.2 or later): scripts/feature-tools.sh"
 [ ${#NOTES[@]} -eq 0 ] || { printf '\nTo look at:\n'; printf ' - %s\n' "${NOTES[@]}"; }
 cat <<'TXT'
 

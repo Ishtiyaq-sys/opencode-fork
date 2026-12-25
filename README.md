@@ -22,9 +22,11 @@ recommended skills and Keel, and runs a private web search server ([SearXNG](htt
 
 | Command | What it does |
 | --- | --- |
+| `./setup.sh --everything` | Asks nothing and gets all there is: every skill collection, and the programs that single features use (about 2 GB more) |
 | `./setup.sh --dry-run` | Shows every step and changes nothing |
 | `./update.sh` | Gets the newest version and installs it. Your settings and conversations stay; `--check` only looks |
-| `./setup.sh --no-skills --no-keel --no-search` | Only the program |
+| `./setup.sh --no-skills --no-keel --no-search --no-tools` | Only the program |
+| `scripts/feature-tools.sh` | Installs the programs for documents, video, speech, CAD, the screen and `/omniroute` alone; `--dry-run` shows what is missing |
 | `scripts/searxng.sh` | Sets up or updates the search server alone; `--remove` stops it |
 | `bun scripts/get-skills.ts --list` | Shows the skill collections; `--all` or a name downloads more |
 | `opencode uninstall` | Removes the program |
@@ -39,6 +41,59 @@ It works on distributions with `apt`, `dnf`, `pacman` or `zypper`; on others it 
 | Linux x64 | Used daily on Arch; the setup is tested on Ubuntu 24.04 and Fedora |
 | Linux arm64, WSL | Not tested |
 | macOS, Windows | Agents run no shell commands there: the sandbox needs bubblewrap |
+
+### First start
+
+1. Open a new terminal, go to a project and run `opencode`. The database is made, and later updated, by itself.
+2. Type `/setup` and choose a provider and a model, or `/connect` for a provider alone. Your key goes into OpenCode's own store on your computer, never into this folder.
+3. Or type `/omniroute` to connect subscriptions and free accounts through a gateway on your own computer.
+4. Type `/doctor`: it says what works and what is missing.
+
+Keys can also come from variables such as `ANTHROPIC_API_KEY`; [`.env.example`](.env.example) lists them and says how to load them. Settings are in
+`~/.config/opencode/opencode.json`, or in `opencode.json` in a project:
+
+```json
+{ "model": "anthropic/claude-sonnet-5-6", "permissions": [{ "action": "shell", "resource": "git push*", "effect": "ask" }] }
+```
+
+| To | Do |
+| --- | --- |
+| Work | Say what you want. Skills and helpers start by themselves when the work needs them |
+| See every screen | `/harness` |
+| Have work proven until it is done | `/goal <what must be true>` |
+| Run several agents and watch them | Ask for the parts, then `/board` |
+| Start work at set times | `/automations` |
+| Let it use the desktop | `/ultimate`, off until you switch it on; read [Laptop Mode](docs/laptop.md) first |
+| Run one task without the screen | `opencode run "fix the failing test"` |
+| Use it in a browser | `opencode service status` prints the address, `opencode service get password` the password |
+
+### Update, repair, remove
+
+```bash
+./update.sh                    # newest version; your settings and conversations stay
+./update.sh --check            # only looks
+opencode service restart       # start the background service again
+opencode uninstall             # remove the program
+```
+
+| Trouble | Do |
+| --- | --- |
+| `opencode: command not found` | Open a new terminal, or run `~/.opencode/bin/opencode` |
+| Agents run no commands on Ubuntu 24.04 or later | Setup prints the command that allows bubblewrap its sandbox |
+| A model does not answer | `/doctor`, then `/connect` to check the key |
+| A document, video or CAD feature says a program is missing | `scripts/feature-tools.sh` |
+| The search finds nothing | `scripts/searxng.sh`, or choose another provider with `/connect` |
+| An update went wrong | The database was copied first; see "recovery" in the [user guide](docs/harness-guide.md) |
+
+### Build it yourself
+
+```bash
+bun install                                              # needs bun, the version named in package.json
+bun run dev                                              # start from source
+bun run check                                            # lint and types
+(cd packages/core && bun run test)                       # tests of one package
+scripts/install-harness.sh                               # build and install the program
+```
 
 ### The harness in this fork
 

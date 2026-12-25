@@ -847,6 +847,33 @@ const schema: Omit<DatabaseMigration.Imperative, "id"> = {
         );
       `)
       yield* tx.run(`
+        CREATE TABLE \`session_asset\` (
+          \`id\` text PRIMARY KEY,
+          \`session_id\` text NOT NULL,
+          \`message_id\` text NOT NULL,
+          \`seq\` integer NOT NULL,
+          \`position\` integer NOT NULL,
+          \`call_id\` text,
+          \`source\` text NOT NULL,
+          \`type\` text NOT NULL,
+          \`mime\` text NOT NULL,
+          \`name\` text,
+          \`key\` text NOT NULL,
+          \`blob_id\` text,
+          \`path\` text,
+          \`environment_id\` text,
+          \`bytes\` integer,
+          \`width\` integer,
+          \`height\` integer,
+          \`duration_ms\` integer,
+          \`text\` text,
+          \`time_created\` integer NOT NULL,
+          \`time_updated\` integer NOT NULL,
+          CONSTRAINT \`fk_session_asset_session_id_session_v2_id_fk\` FOREIGN KEY (\`session_id\`) REFERENCES \`session_v2\`(\`id\`) ON DELETE CASCADE,
+          CONSTRAINT \`fk_session_asset_blob_id_blob_v2_id_fk\` FOREIGN KEY (\`blob_id\`) REFERENCES \`blob_v2\`(\`id\`) ON DELETE SET NULL
+        );
+      `)
+      yield* tx.run(`
         CREATE TABLE \`session_block\` (
           \`id\` text PRIMARY KEY,
           \`session_id\` text NOT NULL,
@@ -958,6 +985,7 @@ const schema: Omit<DatabaseMigration.Imperative, "id"> = {
           \`time_archived\` integer,
           \`time_suspended\` integer,
           \`resume_attempts\` integer DEFAULT 0 NOT NULL,
+          \`doorbell\` integer DEFAULT false NOT NULL,
           CONSTRAINT \`fk_session_v2_project_id_project_id_fk\` FOREIGN KEY (\`project_id\`) REFERENCES \`project\`(\`id\`) ON DELETE CASCADE
         );
       `)
@@ -1161,6 +1189,11 @@ const schema: Omit<DatabaseMigration.Imperative, "id"> = {
       yield* tx.run(`CREATE INDEX \`blob_ref_hash_idx\` ON \`blob_ref\` (\`hash\`);`)
       yield* tx.run(`CREATE INDEX \`blob_ref_session_seq_idx\` ON \`blob_ref\` (\`session_id\`,\`seq\`);`)
       yield* tx.run(
+        `CREATE INDEX \`session_asset_session_seq_idx\` ON \`session_asset\` (\`session_id\`,\`seq\`,\`position\`);`,
+      )
+      yield* tx.run(`CREATE INDEX \`session_asset_session_key_idx\` ON \`session_asset\` (\`session_id\`,\`key\`);`)
+      yield* tx.run(`CREATE INDEX \`session_asset_blob_idx\` ON \`session_asset\` (\`blob_id\`);`)
+      yield* tx.run(
         `CREATE INDEX \`session_block_session_outcome_idx\` ON \`session_block\` (\`session_id\`,\`outcome\`);`,
       )
       yield* tx.run(
@@ -1189,6 +1222,9 @@ const schema: Omit<DatabaseMigration.Imperative, "id"> = {
       )
       yield* tx.run(
         `CREATE INDEX \`session_v2_time_suspended_idx\` ON \`session_v2\` (\`time_suspended\`) WHERE "session_v2"."time_suspended" is not null;`,
+      )
+      yield* tx.run(
+        `CREATE INDEX \`session_v2_doorbell_idx\` ON \`session_v2\` (\`id\`) WHERE "session_v2"."doorbell" = 1;`,
       )
       yield* tx.run(`CREATE INDEX \`skill_load_session_idx\` ON \`skill_load\` (\`session_id\`);`)
       yield* tx.run(`CREATE INDEX \`skill_load_skill_idx\` ON \`skill_load\` (\`name\`,\`hash\`);`)

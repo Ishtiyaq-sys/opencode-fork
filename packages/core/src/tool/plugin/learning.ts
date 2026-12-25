@@ -147,12 +147,12 @@ export const Plugin = {
         }
         if (source === "sessions") {
           if (Option.isNone(sessions) || !flags.current().sqlite_fts.enabled) return { findings: [], note: "session search is off (sqlite_fts)" }
-          const found = yield* sessions.value.search({ query, projectID: ctx.location.project.id }).pipe(Effect.orElseSucceed(() => ({ results: [] })))
+          const found = yield* sessions.value.search({ query, projectID: ctx.location.project.id }).pipe(Effect.orElseSucceed(() => ({ items: [] })))
           return {
-            findings: (found.results ?? []).map((item) => ({
+            findings: found.items.map((item) => ({
               source,
               title: item.title,
-              detail: item.matches.map((match) => match.snippet).join(" … ").slice(0, 400),
+              detail: (item.matches ?? []).map((match) => match.snippet).join(" … ").slice(0, 400),
               ref: item.sessionID,
               at: Date.parse(item.updated),
             })),

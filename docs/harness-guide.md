@@ -14,6 +14,7 @@ This guide covers the harness commands and workflows built into this fork of Ope
 | `/settings` | Search and edit global settings with validation and a diff preview before patching config. |
 | `/blocks` | Answer waiting approval blocks (Allow, Deny, or Cancel) and wake the blocked session. |
 | `/recipe` | Save a finished session as a reusable parameterized markdown command, list saved recipes, or run one. |
+| `/automations` | Work that starts by itself: say what to do and how often, run one now, turn it off, read its last result. |
 | `/mcp` | Inspect connected MCP servers, sign in with OAuth, or troubleshoot failed connections. |
 | `/harness` | Every harness screen in one menu. |
 | `/evolve <what to change>` | Have OpenCode change itself, in an isolated copy, with your approval (section 7). |

@@ -3,6 +3,11 @@ import { createMemo, Show } from "solid-js"
 import { contextUsage } from "../../util/session"
 import { spendText, watchSnapshot } from "../system/snapshot"
 
+const money = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+})
+
 export function SidebarContext(props: { context: Plugin.Context; sessionID: string }) {
   const theme = props.context.theme
   const msg = createMemo(() => props.context.data.session.message.list(props.sessionID))
@@ -12,6 +17,12 @@ export function SidebarContext(props: { context: Plugin.Context; sessionID: stri
   const spend = createMemo(() => {
     const cost = snapshot()?.cost
     return cost && spendText(cost)
+  })
+  const cost = createMemo(() => props.context.data.session.cost(props.sessionID))
+  const subagentCost = createMemo(() => {
+    const info = session()
+    if (!info || info.parentID) return 0
+    return Math.max(0, cost() - (info.cost ?? 0))
   })
 
   const state = createMemo(() =>
@@ -31,10 +42,25 @@ export function SidebarContext(props: { context: Plugin.Context; sessionID: stri
               <Show when={value().percent !== undefined}>
                 <text fg={theme.text.muted}>{value().percent}% used</text>
               </Show>
+              <Show when={value().cacheHitPercent !== undefined}>
+                <text fg={theme.text.muted}>
+                  {value().coldStart ? "cold start · 0% cached" : `${value().cacheHitPercent}% cached`}
+                </text>
+              </Show>
             </>
           )}
         </Show>
-        <Show when={spend()}>
+        <Show
+          when={spend()}
+          fallback={
+            <Show when={cost() > 0}>
+              <text fg={theme.text.muted}>{money.format(cost())} spent</text>
+              <Show when={subagentCost() > 0}>
+                <text fg={theme.text.muted}>{money.format(subagentCost())} subagents</text>
+              </Show>
+            </Show>
+          }
+        >
           {(value) => <text fg={theme.text.muted}>{value()} spent</text>}
         </Show>
         <Show when={snapshot()?.cost.unpricedTokens || snapshot()?.cost.children?.unpricedTokens}>

@@ -4,20 +4,18 @@
 pub const FLAGS: &[&str] = &[
     "todo",
     "media_blob",
+    "session_asset",
     "artifacts",
     "console_watches",
     "model_promotions",
     "model_speeds",
     "full_codemode",
     "codemode_repl",
-    "codemode_shell_timeout",
     "codemode_agents",
     "machines",
     "home_memory",
     "project_overlay",
     "opencode_api",
-    "compaction_jobs",
-    "session_tools",
     "sqlite_fts",
     "orchestration",
     "executive_kernel",
@@ -66,16 +64,13 @@ pub const FLAGS: &[&str] = &[
     "keel_doc_checks",
     "output_verifiers",
     "harness_probe",
-    "litellm",
     "portkey",
-    "kong",
+    "bifrost",
     "browser_stream_tunnel",
-    "identities",
     "rich_media",
     "mcp_apps",
     "sidebar_multi_select",
     "workspace_intel",
-    "env_secrets",
 ];
 
 /// Flags only their own name turns on: `all`, `all_flags` and the build default leave them off.
@@ -98,7 +93,6 @@ pub const OPT_IN_ONLY: &[&str] = &[
     "risk_isolation",
     "skill_runtime",
     "session_rollover",
-    "env_secrets",
     "model_speeds",
 ];
 

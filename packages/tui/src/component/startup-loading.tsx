@@ -3,11 +3,11 @@ import { useTheme } from "../context/theme"
 import { useConfig } from "../config"
 import { BotSprite } from "./companion"
 
-export function StartupLoading(props: { ready: () => boolean }) {
+export function StartupLoading(props: { ready: () => boolean; label?: () => string }) {
   const theme = useTheme()
   const config = useConfig().data
   const [show, setShow] = createSignal(false)
-  const text = createMemo(() => (props.ready() ? "Finishing startup…" : "Loading plugins…"))
+  const text = createMemo(() => (props.ready() ? "Finishing startup…" : (props.label?.() ?? "Loading plugins…")))
   let wait: NodeJS.Timeout | undefined
   let hold: NodeJS.Timeout | undefined
   let stamp = 0

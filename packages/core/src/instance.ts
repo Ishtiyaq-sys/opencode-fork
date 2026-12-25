@@ -39,6 +39,7 @@ import { Mcp } from "./mcp/index.js"
 import { Permission } from "./permission.js"
 import { Plugin } from "./plugin.js"
 import { PluginHooks } from "./plugin/hooks.js"
+import { ProviderRefresh } from "./plugin/provider/refresh.js"
 import { InstancePlugins } from "./plugin/instance.js"
 import { PluginSupervisor } from "./plugin/supervisor.js"
 import { WorktreeStrategies } from "./worktree/strategies.js"
@@ -48,7 +49,6 @@ import { ShellSelect } from "./shell/select.js"
 import { Reference } from "./reference.js"
 import { Rpc } from "./rpc.js"
 import { WebSearch } from "./websearch.js"
-import { EnvSecretInstructions } from "./env-secret/instructions.js"
 import { ProjectIntelligence } from "./integration/project-intelligence.js"
 import { AppStore } from "./integration/app-store.js"
 import { WebBindings } from "./integration/web.js"
@@ -98,6 +98,7 @@ const nodes = [
   AISDK.node,
   Plugin.node,
   PluginHooks.node,
+  ProviderRefresh.node,
   InstancePlugins.node,
   PluginSupervisor.node,
   WorktreeStrategies.node,
@@ -120,7 +121,6 @@ const nodes = [
   ToolOutput.node,
   Image.node,
   SkillInstructions.node,
-  EnvSecretInstructions.node,
   ProjectIntelligence.node,
   AppStore.node,
   WebBindings.node,

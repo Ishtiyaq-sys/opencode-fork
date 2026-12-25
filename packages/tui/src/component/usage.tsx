@@ -145,7 +145,7 @@ export function DialogUsage(props: { sessionID?: string }) {
           ]
             .filter(Boolean)
             .join(" · ")}
-          placeholder="Search models"
+          placeholder="Search limits"
           options={[
             ...go().map((row) => ({
               title: row.title,

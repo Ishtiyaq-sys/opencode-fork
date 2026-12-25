@@ -35,6 +35,7 @@ export interface Credential {
 
 export interface Definition {
   readonly apply: (input: AuthInput) => Effect.Effect<Headers.Headers, AuthError>
+  readonly withKey?: (credential: Credential) => Definition
   readonly andThen: (that: Definition) => Definition
   readonly orElse: (that: Definition) => Definition
   readonly pipe: <A>(f: (self: Definition) => A) => A
@@ -51,20 +52,51 @@ const credential = (load: Effect.Effect<Secret, CredentialError>): Credential =>
   return self
 }
 
-const auth = (apply: Definition["apply"]): Definition => {
+// Tracks built-in definitions that never read `AuthInput.body` without widening `Definition`.
+// Using a WeakSet fails closed: `Auth.custom`, external objects, and spread copies are treated as needing the body.
+const bodyless = new WeakSet<Definition>()
+
+const auth = (
+  apply: Definition["apply"],
+  override?: (credential: Credential) => Definition,
+  ignoresBody = false,
+): Definition => {
   const self: Definition = {
     apply,
-    andThen: (that) =>
-      auth((input) => apply(input).pipe(Effect.flatMap((headers) => that.apply({ ...input, headers })))),
+    ...(override === undefined ? {} : { withKey: override }),
+    andThen: (that) => {
+      const rightKey = that.withKey
+      return auth(
+        (input) => apply(input).pipe(Effect.flatMap((headers) => that.apply({ ...input, headers }))),
+        rightKey !== undefined
+          ? (credential) => auth(apply, undefined, ignoresBody).andThen(rightKey(credential))
+          : override !== undefined
+            ? (credential) => override(credential).andThen(that)
+            : undefined,
+        ignoresBody && bodyless.has(that),
+      )
+    },
     orElse: (that) =>
-      auth((input) => apply(input).pipe(Effect.catchTag("MissingCredentialError", () => that.apply(input)))),
+      auth(
+        (input) => apply(input).pipe(Effect.catchTag("MissingCredentialError", () => that.apply(input))),
+        override ?? that.withKey,
+        ignoresBody && bodyless.has(that),
+      ),
     pipe: (f) => f(self),
   }
+  if (ignoresBody) bodyless.add(self)
   return self
 }
 
-const fromCredential = (source: Credential, render: (secret: string) => Headers.Input) =>
-  auth((input) => source.load.pipe(Effect.map((secret) => Headers.setAll(input.headers, render(Secret.value(secret))))))
+/** Whether `definition` may read `AuthInput.body` (for example, `Auth.custom` request signing). */
+export const needsBody = (definition: Definition): boolean => !bodyless.has(definition)
+
+export const fromCredential = (source: Credential, render: (secret: string) => Headers.Input) =>
+  auth(
+    (input) => source.load.pipe(Effect.map((secret) => Headers.setAll(input.headers, render(Secret.value(secret))))),
+    undefined,
+    true,
+  )
 
 const secretEffect = (key: ApiKeyInput, source: string) => {
   const secret = typeof key === "string" ? Secret.make(key) : key
@@ -91,11 +123,15 @@ export const config = (name: string) =>
 
 export const effect = (load: Effect.Effect<Secret, CredentialError>) => credential(load)
 
-export const none = auth((input) => Effect.succeed(input.headers))
+export const none = auth((input) => Effect.succeed(input.headers), undefined, true)
 
-export const remove = (name: string) => auth((input) => Effect.succeed(Headers.remove(input.headers, name)))
+export const remove = (name: string) =>
+  auth((input) => Effect.succeed(Headers.remove(input.headers, name)), undefined, true)
 
 export const custom = (apply: (input: AuthInput) => Effect.Effect<Headers.Headers, AIError>) => auth(apply)
+
+export const withKey = (definition: Definition, override: (credential: Credential) => Definition): Definition =>
+  auth(definition.apply, override, bodyless.has(definition))
 
 const credentialInput = (source: ApiKeyInput | Credential) =>
   typeof source === "string" || source instanceof Secret ? optional(source, "value") : source
@@ -137,7 +173,7 @@ export const apiKey = (
     type: "api-key",
     env: typeof env === "string" ? [env] : env,
     header,
-    prefix: options.prefix ?? (header === "authorization" ? "Bearer " : ""),
+    prefix: options.prefix ?? (header.toLowerCase() === "authorization" ? "Bearer " : ""),
     ...(options.authToken === undefined ? {} : { authToken: options.authToken }),
   }
 }
@@ -147,6 +183,14 @@ export type Authentication = ApiKey | Definition
 
 export const isApiKey = (auth: Authentication): auth is ApiKey => "type" in auth && auth.type === "api-key"
 
+/** Loads an API key: an explicit `key`, else the first set variable in `env`. */
+export const apiKeyCredential = (env: ReadonlyArray<string>, key?: ApiKeyInput): Credential =>
+  env.reduce((loaded, name) => loaded.orElse(config(name)), optional(key, "apiKey"))
+
+/** Renders a loaded `credential` with `format`'s header and prefix. */
+export const fromApiKey = (format: ApiKey, credential: Credential): Definition =>
+  fromCredential(credential, (secret) => ({ [format.header]: `${format.prefix}${secret}` }))
+
 /**
  * The definition for `auth` with the caller's key: `false` sends no credential, an explicit key wins over the
  * environment.
@@ -154,12 +198,12 @@ export const isApiKey = (auth: Authentication): auth is ApiKey => "type" in auth
 export const fromAuthentication = (auth: Authentication | undefined, key?: ApiKeyInput | false): Definition => {
   if (auth === undefined) return none
   if (!isApiKey(auth)) return auth
-  if (key === false) return none
-  const credential = auth.env.reduce((loaded, name) => loaded.orElse(config(name)), optional(key, "apiKey"))
-  return fromCredential(credential, (secret) => ({ [auth.header]: `${auth.prefix}${secret}` }))
+  const render = (credential: Credential) => fromApiKey(auth, credential)
+  if (key === false) return withKey(none, render)
+  return withKey(render(apiKeyCredential(auth.env, key)), render)
 }
 
-const toAIError = (error: AuthError): AIError => {
+export const toAIError = (error: AuthError): AIError => {
   if (error instanceof AIError) return error
   const message =
     error instanceof MissingCredentialError ? error.message : `Failed to resolve auth config: ${error.message}`

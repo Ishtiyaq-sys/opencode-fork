@@ -4,6 +4,7 @@ import { Directory, Document, type Entry } from "@opencode/schema/config"
 import { ConfigPlugin } from "@opencode/schema/config/plugin"
 import { FSUtil } from "@opencode/util/fs-util"
 import { Global } from "@opencode/util/global"
+import { containsDirectory, sameDirectory } from "@opencode/util/path"
 import { Host } from "@opencode/plugin/host"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { Context, Effect, Layer, Option, PubSub, Scope, Stream } from "effect"
@@ -82,7 +83,7 @@ export const layer = Layer.effect(
     return Service.of({
       operations: Effect.fn("ConfigPluginSource.operations")(function* () {
         const entries = yield* config.entries()
-        const operations = yield* scan(fs, location, entries, [global.config, ConfigDiscovery.systemDirectory()])
+        const operations = yield* scan(fs, location, global.home, entries, [global.config, ConfigDiscovery.systemDirectory()])
         yield* watchConfiguredSources(entries, operations)
         return operations
       }),
@@ -105,7 +106,7 @@ export const layer = Layer.effect(
 export const node = makeLocationNode({
   service: Service,
   layer,
-  deps: [Config.node, FSUtil.node, Watcher.node, Location.node, Global.node],
+  deps: [Config.node, FSUtil.node, Global.node, Watcher.node, Location.node],
 })
 
 export const empty = makeLocationNode({
@@ -132,6 +133,7 @@ function parse(input: ConfigPlugin.Plugin): Operation {
 const scan = Effect.fn("ConfigPluginSource.scan")(function* (
   fs: FSUtil.Interface,
   location: Location.Interface,
+  home: string,
   entries: readonly Entry[],
   own: readonly string[],
 ) {
@@ -141,7 +143,12 @@ const scan = Effect.fn("ConfigPluginSource.scan")(function* (
     entries.filter((entry): entry is Directory => entry.type === "directory"),
     (entry) =>
       PluginSourceDirectory.discover(fs, entry.path).pipe(
-        Effect.map((targets) => targets.map((target): Operation => ({ type: "add", target, options: {}, ...origin(entry.path) }))),
+        Effect.map((targets) =>
+          targets.map((target) => ({
+            root: entry.path,
+            operation: { type: "add" as const, target, options: {}, ...origin(entry.path) },
+          })),
+        ),
       ),
   ).pipe(Effect.map((items) => items.flat()))
   const configured = entries
@@ -154,7 +161,7 @@ const scan = Effect.fn("ConfigPluginSource.scan")(function* (
           ? fileURLToPath(operation.target)
           : operation.target.startsWith("./") || operation.target.startsWith("../")
             ? path.resolve(directory, operation.target)
-            : operation.target
+            : FSUtil.expandHome(operation.target, home)
         return { ...operation, target, ...origin(entry.path && directory) }
       }),
     )
@@ -169,7 +176,7 @@ const scan = Effect.fn("ConfigPluginSource.scan")(function* (
     }),
   ).pipe(Effect.map((operations) => operations.flatMap(Option.toArray)))
   // Explicit config is applied last so it can remove auto-discovered packages.
-  return yield* Effect.forEach([...discovered, ...resolved], (operation) =>
+  const evaluated = yield* Effect.forEach([...discovered.map((item) => item.operation), ...resolved], (operation) =>
     Effect.gen(function* () {
       if (operation.type === "remove" || !path.isAbsolute(operation.target)) return [operation]
       if (!(yield* fs.existsSafe(operation.target))) return [operation]
@@ -177,19 +184,22 @@ const scan = Effect.fn("ConfigPluginSource.scan")(function* (
       const entrypoints: Host.Entrypoints = directory
         ? yield* Effect.sync(() => Host.resolve({ directory: operation.target }))
         : { server: pathToFileURL(operation.target).href }
-      // A directory without a server part still lists for its GUI part. A TUI-only directory stays the TUI's own.
-      const entrypoint = entrypoints.server ?? entrypoints.gui
-      if (!entrypoint) return []
-      if (directory) {
+      // A directory without a server part still lists for its GUI part (including legacy or invalid declarations so
+      // PluginModule can emit warnings and preserve any TUI part). A TUI-only directory stays the TUI's own.
+      const hasGui = entrypoints.gui !== undefined || entrypoints.guiError !== undefined
+      if (!entrypoints.server && !hasGui) return []
+      if (directory && entrypoints.server) {
         const root = yield* fs.resolve(operation.target)
-        const resolved = yield* fs.resolve(fileURLToPath(entrypoint))
+        const resolved = yield* fs.resolve(fileURLToPath(entrypoints.server))
         if (!FSUtil.contains(root, resolved)) return []
       }
+      // The `./gui-experimental` manifest is left out: its content keys the GUI's own revision, so editing it reloads
+      // the GUI without restarting this and every later server plugin.
       const times = yield* Effect.forEach(
         [
-          ...Object.values(entrypoints)
-            .filter((entry) => entry !== undefined)
-            .map((entry) => fileURLToPath(entry)),
+          ...[entrypoints.server, entrypoints.tui, entrypoints.rpc].flatMap((entry) =>
+            entry === undefined ? [] : [fileURLToPath(entry)],
+          ),
           path.join(directory ? operation.target : path.dirname(operation.target), "package.json"),
         ],
         (entry) =>
@@ -200,5 +210,53 @@ const scan = Effect.fn("ConfigPluginSource.scan")(function* (
       )
       return [{ ...operation, mtime: Math.max(...times) }]
     }),
-  ).pipe(Effect.map((operations) => operations.flat()))
+  )
+  const kept = yield* shadowNestedWorktree(
+    fs,
+    location,
+    discovered.flatMap((item, index) => (evaluated[index] ?? []).map((operation) => ({ root: item.root, operation }))),
+  )
+  return [...kept, ...evaluated.slice(discovered.length).flat()]
+})
+
+const shadowNestedWorktree = Effect.fnUntraced(function* (
+  fs: FSUtil.Interface,
+  location: Location.Interface,
+  items: readonly { readonly root: string; readonly operation: Operation }[],
+) {
+  if (location.vcs?.type !== "git" || location.project.canonical === location.project.directory) {
+    return items.map((item) => item.operation)
+  }
+  const canonical = yield* fs.resolve(location.project.canonical)
+  const worktree = yield* fs.resolve(location.project.directory)
+  if (sameDirectory(canonical, worktree) || !containsDirectory(canonical, worktree)) {
+    return items.map((item) => item.operation)
+  }
+  const roots = new Map(
+    yield* Effect.forEach(
+      [...new Set(items.map((item) => item.root).filter((root) => path.basename(root) === ".opencode"))],
+      (root) => fs.resolve(path.dirname(root)).pipe(Effect.map((parent) => [root, parent] as const)),
+    ),
+  )
+  // A git worktree nested inside its canonical checkout inherits the canonical
+  // `.opencode` root as an ancestor. Drop canonical copies shadowed at the same
+  // relative plugin path by an eligible plugin in the active worktree.
+  const shadowed = new Set(
+    items
+      .filter((item) => {
+        const parent = roots.get(item.root)
+        return parent !== undefined && sameDirectory(parent, worktree)
+      })
+      .map((item) => path.relative(item.root, item.operation.target)),
+  )
+  return items
+    .filter((item) => {
+      const parent = roots.get(item.root)
+      return (
+        parent === undefined ||
+        !sameDirectory(parent, canonical) ||
+        !shadowed.has(path.relative(item.root, item.operation.target))
+      )
+    })
+    .map((item) => item.operation)
 })

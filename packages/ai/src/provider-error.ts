@@ -1,4 +1,5 @@
 import { Option, Schema, SchemaGetter } from "effect"
+import { ProviderID } from "./schema/ids.js"
 import { AIError, type HttpContext, type HttpRateLimitDetails } from "./schema/errors.js"
 import { awsErrorType, providerCodes, reportedCode } from "./utils/provider-codes.js"
 
@@ -7,8 +8,9 @@ const patterns = [
   /input is too long for (?:the )?(?:requested|selected) model/i,
   // OpenCode Go
   /too large for the model'?s configured input limit/i,
-  // Tencent TokenHub code 400003, which OpenCode Go passes through for Hy models.
-  /input tokens exceeds? the model'?s? context limit/i,
+  // Tencent TokenHub codes 400001/400003, which OpenCode Go passes through.
+  /(?:input tokens(?:\s*\([\d,]+\))?|which) exceeds? the model'?s? context limit/i,
+  /\bmodel context limit(?:\s+[\d,]+\s+tokens?)?\s+exceeded\b/i,
   // Cloudflare Workers AI reports this as HTTP 413.
   /exceeded this model context window limit/i,
   /exceeds the context window/i,
@@ -145,6 +147,7 @@ const CONTENT_POLICY_CODES = new Set([
   "refusal",
   "datainspectionfailed",
   "moderation_blocked",
+  "imagine:content-moderated",
   // Gemini Decisions rejects blocked input with these `error.code` strings on a 400.
   "safety",
   "prohibited_content",
@@ -176,7 +179,7 @@ const bodyResetMs = (body: string) => {
 // Bedrock Mantle reuses it for schema validation; Anthropic reports blocked output
 // under `invalid_request_error`. The Vercel AI Gateway drops OpenAI's `moderation_blocked` code.
 const CONTENT_POLICY_TEXT =
-  /violating our usage policy|blocked by content filtering policy|content[-_\s]?policy|rejected (?:as a result of our|by the) safety system|detected potentially unsafe or sensitive content|rejected in accordance with our terms of use/i
+  /violating our usage policy|blocked by content filtering policy|content[-_\s]?policy|rejected (?:as a result of our|by the) safety system|detected potentially unsafe or sensitive content|rejected in accordance with our terms of use|contains sensitive content/i
 // Anthropic: "messages.1.content.0: Invalid `signature` in `thinking` block".
 const THINKING_SIGNATURE_TEXT = /invalid \W?signature\W? in \W?thinking\W? block/i
 const SERVER_ERROR_TEXT =
@@ -184,23 +187,29 @@ const SERVER_ERROR_TEXT =
 
 const Message = Schema.String.check(Schema.isPattern(/\S/))
 
-const messageAt = <Fields extends Schema.Struct.Fields>(
-  fields: Fields,
-  message: (body: Schema.Struct<Fields>["Type"]) => string,
-) =>
-  Schema.Struct(fields).pipe(
+const ErrorEnvelope = Schema.Struct({ error: Schema.Struct({ message: Message }) })
+
+const messageFrom = <S extends Schema.Top>(schema: S, message: (body: S["Type"]) => string) =>
+  schema.pipe(
     Schema.decodeTo(Schema.String, {
       decode: SchemaGetter.transform(message),
       encode: SchemaGetter.forbidden(() => "Provider error messages are decode-only"),
     }),
   )
 
+const messageAt = <Fields extends Schema.Struct.Fields>(
+  fields: Fields,
+  message: (body: Schema.Struct<Fields>["Type"]) => string,
+) => messageFrom(Schema.Struct(fields), message)
+
 // Common error body layouts that carry a human-readable message, in priority order.
 // Provider-specific layouts belong in their protocol.
 const decodeMessage = Schema.decodeUnknownOption(
   Schema.fromJsonString(
     Schema.Union([
-      messageAt({ error: Schema.Struct({ message: Message }) }, (body) => body.error.message),
+      messageFrom(ErrorEnvelope, (body) => body.error.message),
+      // Google/Vertex streaming endpoints (e.g. `:streamRawPredict`) wrap `{ error }` in a one-element array.
+      messageFrom(Schema.Tuple([ErrorEnvelope]), ([body]) => body.error.message),
       messageAt({ error: Message }, (body) => body.error),
       messageAt({ message: Message }, (body) => body.message),
       // AWS services
@@ -332,3 +341,6 @@ export function classifyProviderFailure(input: ProviderFailure): AIError["reason
     return new AIError.InvalidRequest(details)
   return new AIError.Provider({ ...details, problem: "unknown" })
 }
+
+export const configurationError = (provider: string, message: string) =>
+  new AIError({ reason: new AIError.ProviderConfiguration({ provider: ProviderID.make(provider), message }) })
