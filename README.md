@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start">Install</a> · <a href="#usage">Usage</a> · <a href="docs/usage.md">Docs</a> · <a href="#contributing">Contributing</a>
+  <a href="#quick-start">Install</a> · <a href="#usage">Usage</a> · <a href="docs/README.md">Docs</a> · <a href="#contributing">Contributing</a>
 </p>
 
 <!-- Demo placeholder: add docs/assets/demo.gif (a short terminal recording of one task) and show it here. -->
@@ -153,7 +153,8 @@ the folders in the table above and stop the search server with `scripts/searxng.
 
 ## Usage
 
-The full guide, with every command and key binding, is [docs/usage.md](docs/usage.md).
+The full documentation starts at [docs/README.md](docs/README.md): [getting started](docs/getting-started.md),
+[tutorials](docs/README.md#tutorials), [how the harness works](docs/harness/overview.md) and the [reference](docs/README.md#reference).
 
 ### First session
 
@@ -198,7 +199,8 @@ explains the choice. `/mode` switches between asking before each permission and 
 | `/backup`, `/restore`, `/stop-all` | Backups, restore, emergency stop |
 | `/keys`, `/help` | Key map, help |
 
-All 113 commands are listed in [docs/usage.md](docs/usage.md#every-slash-command).
+All 113 commands are in [docs/reference/commands.md](docs/reference/commands.md), and every key in
+[docs/reference/keybindings.md](docs/reference/keybindings.md).
 
 ### Skills
 
@@ -262,7 +264,7 @@ inside the sandbox. Before a result is accepted, the harness runs the checks its
 not see the first agent's claims. A failure is classified and then retried, sent to another model, or recovered from the run's
 saved state. Diagrams: [the whole harness](docs/assets/final-harness-architecture.svg) ·
 [evolution loop](docs/assets/autonomous-evolution-loop.png) · [durable execution](docs/assets/durable-execution-fsm.png) ·
-[Keel skill isolation](docs/assets/keel-architecture.svg). The written version is [docs/harness-architecture.md](docs/harness-architecture.md).
+[Keel skill isolation](docs/assets/keel-architecture.svg). The written explanation is [docs/harness/overview.md](docs/harness/overview.md).
 
 ## Project status
 
@@ -301,7 +303,7 @@ git -C ~/ghostty-web checkout e91e38a9ceb13c566ddfa15185a9393849f712a9
 # then add  "overrides": { "ghostty-web": "file:/home/<you>/ghostty-web" }  to package.json and run bun install
 ```
 
-More answers: [docs/faq.md](docs/faq.md).
+Causes and fixes in detail: [docs/troubleshooting.md](docs/troubleshooting.md). More answers: [docs/faq.md](docs/faq.md).
 
 ## FAQ
 
@@ -348,7 +350,19 @@ bun run typecheck:tsc && bun run lint
 Rust TUI, a secrets and licence check, and a clean install.
 
 **Worth reading**: [the truth matrix](docs/audit/TRUTH_MATRIX.md) (every feature with its evidence),
-[architecture](docs/audit/ARCHITECTURE.md), [the user guide](docs/harness-guide.md), [security model](SECURITY.md).
+[architecture as built](docs/audit/ARCHITECTURE.md), [how the harness works](docs/harness/overview.md), [security model](SECURITY.md).
+Planning and audit notes are in [docs/internal](docs/internal/README.md).
+
+## Documentation
+
+| Start | Learn | Look up |
+| --- | --- | --- |
+| [Docs home](docs/README.md) | [How the harness works](docs/harness/overview.md) | [Commands](docs/reference/commands.md) |
+| [Getting started](docs/getting-started.md) | [Verification](docs/harness/verification.md) | [Key bindings](docs/reference/keybindings.md) |
+| [Installation](docs/installation.md) | [Failures and recovery](docs/harness/failures-and-recovery.md) | [Settings](docs/reference/configuration.md) |
+| [Tutorials](docs/README.md#tutorials) | [Safety](docs/harness/safety.md) | [Feature flags](docs/reference/feature-flags.md) |
+| [Troubleshooting](docs/troubleshooting.md) | [Models and routing](docs/harness/models-and-routing.md) | [Command line](docs/reference/cli.md) |
+| [FAQ](docs/faq.md) | [Glossary](docs/glossary.md) | [Truth matrix](docs/audit/TRUTH_MATRIX.md) |
 
 ## Contributing
 

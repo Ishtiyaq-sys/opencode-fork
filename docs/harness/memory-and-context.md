@@ -21,6 +21,10 @@ The harness stays on the model you chose. When its quota runs out, the chat stop
 
 ## Memory between sessions
 
+Say "remember this for this project" or "for all my projects". The notes are plain files in `~/.local/share/opencode/files/memory`;
+you can read, change or delete them. They are shown to the model at the start of each session, and its work is checked against them.
+
+
 | Command | What it holds |
 | --- | --- |
 | `/memory` | Preferences, project decisions and lessons. Search, edit, forget |
