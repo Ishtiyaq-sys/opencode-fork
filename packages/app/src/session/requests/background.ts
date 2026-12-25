@@ -165,7 +165,10 @@ export function createSessionBackground(input: {
         return owner === info.id || descends(owner, info.id)
       })
 
-      const running = input.status(info.id) === "running"
+      // A lead idles while the agents it delegated to work; it is still working, so it stays listed.
+      const running =
+        input.status(info.id) === "running" ||
+        sessions.some((other) => input.status(other.id) === "running" && descends(other.id, info.id))
 
       if (!running && owned.length === 0) return []
 

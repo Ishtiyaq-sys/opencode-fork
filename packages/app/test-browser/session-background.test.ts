@@ -150,6 +150,24 @@ describe("createSessionBackground", () => {
     })
   })
 
+  test("keeps a lead listed while it idles and an agent it delegated to works", () => {
+    createRoot((dispose) => {
+      const [status, setStatus] = createSignal<Record<string, "idle" | "running">>({ lead: "idle", worker: "running" })
+      const background = createSessionBackground({
+        sessionID: () => "root",
+        messages: () => [],
+        sessions: () => [session("lead", "root", 1), session("worker", "lead", 2)],
+        status: (id) => status()[id] ?? "idle",
+        shells: () => [],
+      })
+
+      expect(background.tasks().map((task) => task.id)).toEqual(["lead", "worker"])
+      setStatus({ lead: "idle", worker: "idle" })
+      expect(background.tasks()).toEqual([])
+      dispose()
+    })
+  })
+
   test("keeps work in the order it was created, however the lists it reads are ordered", () => {
     createRoot((dispose) => {
       const [store, setStore] = createStore<{ sessions: SessionInfo[]; shells: ShellInfo[]; jobs: JobInfo[] }>({
