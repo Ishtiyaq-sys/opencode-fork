@@ -52,7 +52,7 @@ cd packages/desktop && pwsh scripts/dev-fast.ps1
 cd packages/desktop && pwsh scripts/web.ps1
 ```
 
-When compiling `packages/cli` (`cd packages/cli && bun run build` or `bun run build:node`), the build embeds the Rune Web bundle from `packages/desktop/target/web` (`index.html`, `boot.js`, `app.js`, `app_bg.wasm`). Build it first with `cd packages/desktop && pwsh scripts/web.ps1 -NoServe` (or point `OPENCODE_WEB_DIR` at a prebuilt bundle), or pass `--skip-web-ui` (`bun run script/build.ts --single --skip-web-ui`) for a headless CLI binary without embedded web UI assets.
+Compiling `packages/cli` (`cd packages/cli && bun run build --single`) builds and embeds this fork's own web app, `packages/app`. Set `OPENCODE_WEB_DIR` to embed a prebuilt Rune Web bundle of `packages/desktop` instead, or pass `--skip-web-ui`.
 
 ### Packages
 
