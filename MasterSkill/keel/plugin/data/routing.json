@@ -1,0 +1,25 @@
+{
+ "_comment": "Process methodologies are never pushed by the prompt hook (measured: no default gain at higher cost). They stay discoverable and are selected by the agent when the situation matches (skill SKILL.md section 4.4: `keel find \"<situation>\"`).",
+ "on_request": [
+  "skill/systematic-debugging",
+  "skill/test-driven-development",
+  "skill/verification-before-completion",
+  "skill/writing-plans",
+  "skill/brainstorming",
+  "skill/grill-me",
+  "skill/to-spec",
+  "skill/handoff",
+  "skill/second-opinion",
+  "skill/improve-codebase-architecture",
+  "skill/setup-pre-commit",
+  "skill/git-guardrails-claude-code",
+  "skill/subagent-driven-development",
+  "skill/executing-plans",
+  "skill/dispatching-parallel-agents",
+  "skill/requesting-code-review",
+  "skill/receiving-code-review",
+  "skill/finishing-a-development-branch",
+  "skill/using-git-worktrees"
+ ],
+ "max_cards": 2
+}

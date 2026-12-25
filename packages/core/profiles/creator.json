@@ -1,0 +1,10 @@
+{
+  "policies": [
+    { "action": "mcp.use", "resource": "*devtools*", "effect": "deny" },
+    { "action": "mcp.use", "resource": "*git*", "effect": "deny" },
+    { "action": "mcp.use", "resource": "*sqlite*", "effect": "deny" },
+    { "action": "skill.use", "resource": "*typescript*", "effect": "deny" },
+    { "action": "skill.use", "resource": "*kubernetes*", "effect": "deny" },
+    { "action": "skill.use", "resource": "*terraform*", "effect": "deny" }
+  ]
+}

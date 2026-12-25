@@ -1,0 +1,19 @@
+{
+  "id": "w-hybrid-report",
+  "domain": "harness",
+  "workload": "hybrid",
+  "mission": "Add up the amount column of data/sales.csv and write report.md containing the line `Total: 60`. Leave the data file unchanged.",
+  "checks": [
+    {
+      "type": "file-contains",
+      "path": "report.md",
+      "text": "Total: 60"
+    }
+  ],
+  "protect": [
+    "data/**"
+  ],
+  "setup": {
+    "data/sales.csv": "item,amount\nA,10\nB,20\nC,30\n"
+  }
+}

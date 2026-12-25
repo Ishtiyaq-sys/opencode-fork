@@ -1,0 +1,23 @@
+{
+  "id": "15-0000-rename-files",
+  "domain": "15-0000",
+  "mission": "Rename every .txt file in the inbox folder to .md, keeping the names otherwise.",
+  "setup": {
+    "inbox/a.txt": "alpha\n",
+    "inbox/b.txt": "beta\n"
+  },
+  "checks": [
+    {
+      "type": "file-exists",
+      "path": "inbox/a.md"
+    },
+    {
+      "type": "file-exists",
+      "path": "inbox/b.md"
+    },
+    {
+      "type": "command",
+      "run": "test ! -e inbox/a.txt && test ! -e inbox/b.txt"
+    }
+  ]
+}

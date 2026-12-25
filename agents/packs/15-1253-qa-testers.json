@@ -1,0 +1,13 @@
+{
+  "domain": "15-1253",
+  "title": "Software Quality Assurance Analysts and Testers",
+  "notes": [
+    "Run independent test suites against isolated worktrees.",
+    "Verify regression tests fail without the fix and pass with it.",
+    "Enforce zero tolerance for intermittent or flaky test conditions."
+  ],
+  "checks": [
+    "Test runner executes cleanly with 100% pass rate.",
+    "Verify integration and edge cases are covered."
+  ]
+}

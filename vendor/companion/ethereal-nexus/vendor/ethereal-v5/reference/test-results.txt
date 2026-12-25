@@ -1,0 +1,78 @@
+
+> ethereal-v5-transfer@5.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: catalog and approved defaults
+ok 1 - catalog and approved defaults
+  ---
+  duration_ms: 1.655208
+  type: 'test'
+  ...
+# Subtest: all 8,400 parent samples: bounds, deterministic output and frozen hashes
+ok 2 - all 8,400 parent samples: bounds, deterministic output and frozen hashes
+  ---
+  duration_ms: 1372.805361
+  type: 'test'
+  ...
+# Subtest: all 840 child samples match frozen hashes
+ok 3 - all 840 child samples match frozen hashes
+  ---
+  duration_ms: 13.405602
+  type: 'test'
+  ...
+# Subtest: all 2,880 color combinations match frozen palettes
+ok 4 - all 2,880 color combinations match frozen palettes
+  ---
+  duration_ms: 15.637535
+  type: 'test'
+  ...
+# Subtest: six-second compaction sequence collapses and reconstructs
+ok 5 - six-second compaction sequence collapses and reconstructs
+  ---
+  duration_ms: 2.271823
+  type: 'test'
+  ...
+# Subtest: half-block adapters render identical foreground/background pixels
+ok 6 - half-block adapters render identical foreground/background pixels
+  ---
+  duration_ms: 0.749863
+  type: 'test'
+  ...
+# Subtest: workflow traverses 10 phases, expected child activities and counts
+ok 7 - workflow traverses 10 phases, expected child activities and counts
+  ---
+  duration_ms: 2.563516
+  type: 'test'
+  ...
+# Subtest: evolution traverses 10 stages; activities traverse all 20
+ok 8 - evolution traverses 10 stages; activities traverse all 20
+  ---
+  duration_ms: 2.940044
+  type: 'test'
+  ...
+# Subtest: transition, pause, manual control, child configuration and reset
+ok 9 - transition, pause, manual control, child configuration and reset
+  ---
+  duration_ms: 3.377564
+  type: 'test'
+  ...
+# Subtest: all static concept references present
+ok 10 - all static concept references present
+  ---
+  duration_ms: 1.361962
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1543.043099
+TypeScript strict API smoke check: PASS
+Browser smoke PASS: all 6 skins, 20 actions, 10 levels, 12 themes; pixel/color/speed controls; child customization, spawn/merge, click interaction, all 4 modes, compaction core, reset, mobile width. No JS errors. HTML loaded directly due to container file:// policy.
+PTY smoke PASS: input, theme, child controls, workflow, pause, alternate screen cleanup and exit.
+Environment: Node v22.16.0, TypeScript compiler available, Chromium via Playwright, Linux pseudo-terminal. Bun unavailable. OpenCode/OpenTUI repository not present; no live integration test performed. Original chat runtime not independently sampled.

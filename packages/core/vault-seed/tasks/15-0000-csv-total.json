@@ -1,0 +1,22 @@
+{
+  "id": "15-0000-csv-total",
+  "domain": "15-0000",
+  "mission": "Sum the amount column of data/sales.csv and write the total, as a number with one decimal, to out/total.txt.",
+  "setup": {
+    "data/sales.csv": "id,amount\n1,100.5\n2,1000\n3,134\n"
+  },
+  "checks": [
+    {
+      "type": "file-exists",
+      "path": "out/total.txt"
+    },
+    {
+      "type": "file-contains",
+      "path": "out/total.txt",
+      "text": "1234.5"
+    }
+  ],
+  "protect": [
+    "data/*"
+  ]
+}

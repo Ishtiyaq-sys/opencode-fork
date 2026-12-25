@@ -1,0 +1,11 @@
+{
+  "policies": [
+    { "action": "mcp.use", "resource": "*figma*", "effect": "deny" },
+    { "action": "mcp.use", "resource": "*blender*", "effect": "deny" },
+    { "action": "mcp.use", "resource": "*video*", "effect": "deny" },
+    { "action": "mcp.use", "resource": "*image*", "effect": "deny" },
+    { "action": "skill.use", "resource": "*video*", "effect": "deny" },
+    { "action": "skill.use", "resource": "*image*", "effect": "deny" },
+    { "action": "skill.use", "resource": "*music*", "effect": "deny" }
+  ]
+}

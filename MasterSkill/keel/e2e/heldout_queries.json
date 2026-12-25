@@ -1,0 +1,1533 @@
+[
+ {
+  "id": 0,
+  "split": "dev",
+  "q": "my compose list stutters when I scroll fast",
+  "expect": [
+   [
+    "skill/jetpack-compose-performance"
+   ]
+  ]
+ },
+ {
+  "id": 1,
+  "split": "test",
+  "q": "app content draws under the status bar on android 15",
+  "expect": [
+   [
+    "skill/edge-to-edge"
+   ]
+  ]
+ },
+ {
+  "id": 2,
+  "split": "dev",
+  "q": "our proguard keep rules are enormous, can they be trimmed",
+  "expect": [
+   [
+    "skill/r8-analyzer"
+   ]
+  ]
+ },
+ {
+  "id": 3,
+  "split": "test",
+  "q": "convert my old XML layouts into compose screens",
+  "expect": [
+   [
+    "skill/migrate-xml-views-to-jetpack-compose"
+   ]
+  ]
+ },
+ {
+  "id": 4,
+  "split": "dev",
+  "q": "set up espresso and unit tests for the android project",
+  "expect": [
+   [
+    "skill/testing-setup"
+   ]
+  ]
+ },
+ {
+  "id": 5,
+  "split": "test",
+  "q": "adopt the new compose navigation library",
+  "expect": [
+   [
+    "skill/navigation-3"
+   ]
+  ]
+ },
+ {
+  "id": 6,
+  "split": "dev",
+  "q": "install an apk on my phone over usb",
+  "expect": [
+   [
+    "cli/adb"
+   ]
+  ]
+ },
+ {
+  "id": 7,
+  "split": "test",
+  "q": "create android emulators from the terminal",
+  "expect": [
+   [
+    "skill/android-cli"
+   ]
+  ]
+ },
+ {
+  "id": 8,
+  "split": "dev",
+  "q": "file based routes and nested layouts in expo",
+  "expect": [
+   [
+    "skill/expo-router"
+   ]
+  ]
+ },
+ {
+  "id": 9,
+  "split": "test",
+  "q": "my expo app must fetch from an api and cache responses",
+  "expect": [
+   [
+    "skill/expo-data-fetching"
+   ]
+  ]
+ },
+ {
+  "id": 10,
+  "split": "dev",
+  "q": "get a dev build onto testers phones via testflight",
+  "expect": [
+   [
+    "skill/expo-dev-client"
+   ]
+  ]
+ },
+ {
+  "id": 11,
+  "split": "test",
+  "q": "bump the expo sdk and repair the broken packages",
+  "expect": [
+   [
+    "skill/expo-upgrade"
+   ]
+  ]
+ },
+ {
+  "id": 12,
+  "split": "dev",
+  "q": "how should I lay out folders in a brand new expo app",
+  "expect": [
+   [
+    "skill/expo-project-structure"
+   ]
+  ]
+ },
+ {
+  "id": 13,
+  "split": "test",
+  "q": "expo screens that feel like real iOS apps",
+  "expect": [
+   [
+    "skill/expo-native-ui",
+    "skill/expo-ui"
+   ]
+  ]
+ },
+ {
+  "id": 14,
+  "split": "dev",
+  "q": "wrangler deploy keeps failing with a config error",
+  "expect": [
+   [
+    "skill/wrangler"
+   ]
+  ]
+ },
+ {
+  "id": 15,
+  "split": "test",
+  "q": "best practices before shipping a cloudflare worker to prod",
+  "expect": [
+   [
+    "skill/workers-best-practices"
+   ]
+  ]
+ },
+ {
+  "id": 16,
+  "split": "dev",
+  "q": "a stateful coordination object that survives restarts on cloudflare",
+  "expect": [
+   [
+    "skill/durable-objects"
+   ]
+  ]
+ },
+ {
+  "id": 17,
+  "split": "test",
+  "q": "which cloudflare product should hold uploaded files and queue jobs",
+  "expect": [
+   [
+    "skill/cloudflare"
+   ]
+  ]
+ },
+ {
+  "id": 18,
+  "split": "dev",
+  "q": "row level security policies for my supabase tables",
+  "expect": [
+   [
+    "skill/supabase",
+    "skill/supabase-postgres-best-practices"
+   ]
+  ]
+ },
+ {
+  "id": 19,
+  "split": "test",
+  "q": "postgres queries are slow, what indexes do I need",
+  "expect": [
+   [
+    "skill/supabase-postgres-best-practices"
+   ]
+  ]
+ },
+ {
+  "id": 20,
+  "split": "dev",
+  "q": "take card payments and recurring billing in my app",
+  "expect": [
+   [
+    "skill/stripe-best-practices"
+   ]
+  ]
+ },
+ {
+  "id": 21,
+  "split": "test",
+  "q": "build a server that lets claude talk to our internal api",
+  "expect": [
+   [
+    "skill/mcp-builder"
+   ]
+  ]
+ },
+ {
+  "id": 22,
+  "split": "dev",
+  "q": "scan the repo for vulnerabilities using static rules",
+  "expect": [
+   [
+    "skill/semgrep",
+    "skill/codeql"
+   ]
+  ]
+ },
+ {
+  "id": 23,
+  "split": "test",
+  "q": "dataflow taint analysis to find injection bugs",
+  "expect": [
+   [
+    "skill/codeql"
+   ]
+  ]
+ },
+ {
+  "id": 24,
+  "split": "dev",
+  "q": "review this pull request for security regressions",
+  "expect": [
+   [
+    "skill/differential-review"
+   ]
+  ]
+ },
+ {
+  "id": 25,
+  "split": "test",
+  "q": "is this scanner alert real or a false alarm",
+  "expect": [
+   [
+    "skill/fp-check"
+   ]
+  ]
+ },
+ {
+  "id": 26,
+  "split": "dev",
+  "q": "I found one bug, are there other places with the same flaw",
+  "expect": [
+   [
+    "skill/variant-analysis"
+   ]
+  ]
+ },
+ {
+  "id": 27,
+  "split": "test",
+  "q": "are any of our dependencies compromised or abandoned",
+  "expect": [
+   [
+    "skill/supply-chain-risk-auditor"
+   ]
+  ]
+ },
+ {
+  "id": 28,
+  "split": "dev",
+  "q": "work out how severe this vulnerability is on the cvss scale",
+  "expect": [
+   [
+    "skill/cvss-scoring"
+   ]
+  ]
+ },
+ {
+  "id": 29,
+  "split": "test",
+  "q": "which external functions in this solidity contract change state",
+  "expect": [
+   [
+    "skill/entry-point-analyzer"
+   ]
+  ]
+ },
+ {
+  "id": 30,
+  "split": "dev",
+  "q": "apis that are easy to misuse and invite security mistakes",
+  "expect": [
+   [
+    "skill/sharp-edges"
+   ]
+  ]
+ },
+ {
+  "id": 31,
+  "split": "test",
+  "q": "get to know this codebase deeply before I hunt for bugs",
+  "expect": [
+   [
+    "skill/audit-context-building"
+   ]
+  ]
+ },
+ {
+  "id": 32,
+  "split": "dev",
+  "q": "disassemble this firmware binary and tell me what it does",
+  "expect": [
+   [
+    "skill/reverse-engineering",
+    "skill/binary-triage",
+    "skill/deep-analysis"
+   ]
+  ]
+ },
+ {
+  "id": 33,
+  "split": "test",
+  "q": "script chrome to fill a form and click submit",
+  "expect": [
+   [
+    "cli/playwright-cli",
+    "skill/playwright-cli"
+   ]
+  ]
+ },
+ {
+  "id": 34,
+  "split": "dev",
+  "q": "end to end test my local web app",
+  "expect": [
+   [
+    "skill/webapp-testing",
+    "skill/playwright-cli"
+   ]
+  ]
+ },
+ {
+  "id": 35,
+  "split": "test",
+  "q": "largest contentful paint is slow on my homepage",
+  "expect": [
+   [
+    "skill/debug-optimize-lcp"
+   ]
+  ]
+ },
+ {
+  "id": 36,
+  "split": "dev",
+  "q": "screen reader and contrast problems on my site",
+  "expect": [
+   [
+    "skill/a11y-debugging",
+    "validator/web"
+   ]
+  ]
+ },
+ {
+  "id": 37,
+  "split": "test",
+  "q": "look at network requests and console in the browser",
+  "expect": [
+   [
+    "skill/chrome-devtools"
+   ]
+  ]
+ },
+ {
+  "id": 38,
+  "split": "dev",
+  "q": "this landing page looks like generic ai slop, make it distinctive",
+  "expect": [
+   [
+    "skill/design-taste-frontend",
+    "skill/impeccable",
+    "skill/frontend-design"
+   ]
+  ]
+ },
+ {
+  "id": 39,
+  "split": "test",
+  "q": "redesign my admin dashboard ui",
+  "expect": [
+   [
+    "skill/impeccable",
+    "skill/ui-ux-pro-max",
+    "skill/frontend-design"
+   ]
+  ]
+ },
+ {
+  "id": 40,
+  "split": "dev",
+  "q": "apply one consistent theme across my slides and docs",
+  "expect": [
+   [
+    "skill/theme-factory"
+   ]
+  ]
+ },
+ {
+  "id": 41,
+  "split": "test",
+  "q": "build an interactive react widget with shadcn components",
+  "expect": [
+   [
+    "skill/web-artifacts-builder"
+   ]
+  ]
+ },
+ {
+  "id": 42,
+  "split": "dev",
+  "q": "generative art with seeded randomness in p5",
+  "expect": [
+   [
+    "skill/algorithmic-art"
+   ]
+  ]
+ },
+ {
+  "id": 43,
+  "split": "test",
+  "q": "design a poster as a png",
+  "expect": [
+   [
+    "skill/canvas-design"
+   ]
+  ]
+ },
+ {
+  "id": 44,
+  "split": "dev",
+  "q": "tidy the messy columns in this spreadsheet",
+  "expect": [
+   [
+    "skill/clean-data-xls"
+   ]
+  ]
+ },
+ {
+  "id": 45,
+  "split": "test",
+  "q": "check my excel model for broken formulas and mistakes",
+  "expect": [
+   [
+    "skill/audit-xls",
+    "validator/xlsx"
+   ]
+  ]
+ },
+ {
+  "id": 46,
+  "split": "dev",
+  "q": "value this company from projected free cash flows",
+  "expect": [
+   [
+    "skill/dcf-model"
+   ]
+  ]
+ },
+ {
+  "id": 47,
+  "split": "test",
+  "q": "compare the company with its peers on valuation multiples",
+  "expect": [
+   [
+    "skill/comps-analysis"
+   ]
+  ]
+ },
+ {
+  "id": 48,
+  "split": "dev",
+  "q": "fill in the income statement balance sheet and cash flow template",
+  "expect": [
+   [
+    "skill/3-statement-model"
+   ]
+  ]
+ },
+ {
+  "id": 49,
+  "split": "test",
+  "q": "write up the quarterly earnings update for analysts",
+  "expect": [
+   [
+    "skill/earnings-analysis"
+   ]
+  ]
+ },
+ {
+  "id": 50,
+  "split": "dev",
+  "q": "what should we charge for our saas",
+  "expect": [
+   [
+    "skill/pricing"
+   ]
+  ]
+ },
+ {
+  "id": 51,
+  "split": "test",
+  "q": "plan the go to market for the new product",
+  "expect": [
+   [
+    "skill/marketing-plan"
+   ]
+  ]
+ },
+ {
+  "id": 52,
+  "split": "dev",
+  "q": "did the green button really win, is the result significant",
+  "expect": [
+   [
+    "skill/ab-testing"
+   ]
+  ]
+ },
+ {
+  "id": 53,
+  "split": "test",
+  "q": "which blog topics should we write first",
+  "expect": [
+   [
+    "skill/content-strategy"
+   ]
+  ]
+ },
+ {
+  "id": 54,
+  "split": "dev",
+  "q": "get our brand recommended in chatgpt and perplexity answers",
+  "expect": [
+   [
+    "skill/ai-seo"
+   ]
+  ]
+ },
+ {
+  "id": 55,
+  "split": "test",
+  "q": "generate thousands of seo pages from a template and a dataset",
+  "expect": [
+   [
+    "skill/programmatic-seo"
+   ]
+  ]
+ },
+ {
+  "id": 56,
+  "split": "dev",
+  "q": "what do our rivals charge and how do they position",
+  "expect": [
+   [
+    "skill/competitor-profiling"
+   ]
+  ]
+ },
+ {
+  "id": 57,
+  "split": "test",
+  "q": "make sense of these customer interview transcripts",
+  "expect": [
+   [
+    "skill/customer-research"
+   ]
+  ]
+ },
+ {
+  "id": 58,
+  "split": "dev",
+  "q": "people sign up and then never come back",
+  "expect": [
+   [
+    "skill/onboarding"
+   ]
+  ]
+ },
+ {
+  "id": 59,
+  "split": "test",
+  "q": "are we ready to launch next week",
+  "expect": [
+   [
+    "skill/launch"
+   ]
+  ]
+ },
+ {
+  "id": 60,
+  "split": "dev",
+  "q": "tighten the copy on our pricing page",
+  "expect": [
+   [
+    "skill/copy-editing",
+    "skill/copywriting"
+   ]
+  ]
+ },
+ {
+  "id": 61,
+  "split": "test",
+  "q": "write a punchy homepage headline",
+  "expect": [
+   [
+    "skill/copywriting"
+   ]
+  ]
+ },
+ {
+  "id": 62,
+  "split": "dev",
+  "q": "is our signup conversion metric even calculated correctly",
+  "expect": [
+   [
+    "skill/analytics"
+   ]
+  ]
+ },
+ {
+  "id": 63,
+  "split": "test",
+  "q": "announce the reorg to the whole company",
+  "expect": [
+   [
+    "skill/internal-comms"
+   ]
+  ]
+ },
+ {
+  "id": 64,
+  "split": "dev",
+  "q": "this reads like chatgpt wrote it, make it sound like me",
+  "expect": [
+   [
+    "skill/humanizer",
+    "skill/no-ai-slop"
+   ]
+  ]
+ },
+ {
+  "id": 65,
+  "split": "test",
+  "q": "write good instructions for an agent skill file",
+  "expect": [
+   [
+    "skill/writing-for-agents"
+   ]
+  ]
+ },
+ {
+  "id": 66,
+  "split": "dev",
+  "q": "the tests fail and I have no idea why",
+  "expect": [
+   [
+    "skill/systematic-debugging"
+   ]
+  ]
+ },
+ {
+  "id": 67,
+  "split": "test",
+  "q": "add this feature test first",
+  "expect": [
+   [
+    "skill/test-driven-development"
+   ]
+  ]
+ },
+ {
+  "id": 68,
+  "split": "dev",
+  "q": "turn this spec into a step by step implementation plan",
+  "expect": [
+   [
+    "skill/writing-plans"
+   ]
+  ]
+ },
+ {
+  "id": 69,
+  "split": "test",
+  "q": "explore ideas before we build anything",
+  "expect": [
+   [
+    "skill/brainstorming"
+   ]
+  ]
+ },
+ {
+  "id": 70,
+  "split": "dev",
+  "q": "interrogate my design until the holes show",
+  "expect": [
+   [
+    "skill/grill-me"
+   ]
+  ]
+ },
+ {
+  "id": 71,
+  "split": "test",
+  "q": "summarise our session so another agent can continue",
+  "expect": [
+   [
+    "skill/handoff"
+   ]
+  ]
+ },
+ {
+  "id": 72,
+  "split": "dev",
+  "q": "turn this discussion into a ticket for the tracker",
+  "expect": [
+   [
+    "skill/to-spec"
+   ]
+  ]
+ },
+ {
+  "id": 73,
+  "split": "test",
+  "q": "find shallow modules and tangled architecture in this repo",
+  "expect": [
+   [
+    "skill/improve-codebase-architecture"
+   ]
+  ]
+ },
+ {
+  "id": 74,
+  "split": "dev",
+  "q": "get an independent review of my uncommitted changes",
+  "expect": [
+   [
+    "skill/second-opinion"
+   ]
+  ]
+ },
+ {
+  "id": 75,
+  "split": "test",
+  "q": "lint and format on every commit with husky",
+  "expect": [
+   [
+    "skill/setup-pre-commit"
+   ]
+  ]
+ },
+ {
+  "id": 76,
+  "split": "dev",
+  "q": "stop the agent from force pushing or resetting hard",
+  "expect": [
+   [
+    "skill/git-guardrails-claude-code"
+   ]
+  ]
+ },
+ {
+  "id": 77,
+  "split": "test",
+  "q": "hypothesis style tests with generated inputs",
+  "expect": [
+   [
+    "skill/property-based-testing"
+   ]
+  ]
+ },
+ {
+  "id": 78,
+  "split": "dev",
+  "q": "node service memory keeps climbing until it dies",
+  "expect": [
+   [
+    "skill/memory-leak-debugging"
+   ]
+  ]
+ },
+ {
+  "id": 79,
+  "split": "test",
+  "q": "what is the current api for this library version",
+  "expect": [
+   [
+    "skill/find-docs"
+   ]
+  ]
+ },
+ {
+  "id": 80,
+  "split": "dev",
+  "q": "turn this documentation site into a reusable skill",
+  "expect": [
+   [
+    "skill/skill-builder"
+   ]
+  ]
+ },
+ {
+  "id": 81,
+  "split": "test",
+  "q": "fine tune a model with preference optimisation",
+  "expect": [
+   [
+    "skill/fine-tuning-with-trl"
+   ]
+  ]
+ },
+ {
+  "id": 82,
+  "split": "dev",
+  "q": "how does my model score on mmlu and gsm8k",
+  "expect": [
+   [
+    "skill/evaluating-llms-harness"
+   ]
+  ]
+ },
+ {
+  "id": 83,
+  "split": "test",
+  "q": "run a quantised llama model on a laptop cpu",
+  "expect": [
+   [
+    "skill/llama-cpp"
+   ]
+  ]
+ },
+ {
+  "id": 84,
+  "split": "dev",
+  "q": "nearest neighbour search over millions of embeddings",
+  "expect": [
+   [
+    "skill/faiss"
+   ]
+  ]
+ },
+ {
+  "id": 85,
+  "split": "test",
+  "q": "publication quality figures for my paper",
+  "expect": [
+   [
+    "skill/academic-plotting"
+   ]
+  ]
+ },
+ {
+  "id": 86,
+  "split": "dev",
+  "q": "help me come up with new research directions",
+  "expect": [
+   [
+    "skill/brainstorming-research-ideas",
+    "skill/creative-thinking-for-research"
+   ]
+  ]
+ },
+ {
+  "id": 87,
+  "split": "test",
+  "q": "wikilinks callouts and properties in my notes",
+  "expect": [
+   [
+    "skill/obsidian-markdown"
+   ]
+  ]
+ },
+ {
+  "id": 88,
+  "split": "dev",
+  "q": "a database style view over my notes with filters",
+  "expect": [
+   [
+    "skill/obsidian-bases"
+   ]
+  ]
+ },
+ {
+  "id": 89,
+  "split": "test",
+  "q": "search and create notes in my vault from the terminal",
+  "expect": [
+   [
+    "skill/obsidian-cli"
+   ]
+  ]
+ },
+ {
+  "id": 90,
+  "split": "dev",
+  "q": "a visual canvas of connected cards",
+  "expect": [
+   [
+    "skill/json-canvas"
+   ]
+  ]
+ },
+ {
+  "id": 91,
+  "split": "test",
+  "q": "quiz me on what I just studied",
+  "expect": [
+   [
+    "skill/tutor"
+   ]
+  ]
+ },
+ {
+  "id": 92,
+  "split": "dev",
+  "q": "turn this textbook pdf into a study vault",
+  "expect": [
+   [
+    "skill/tutor-setup"
+   ]
+  ]
+ },
+ {
+  "id": 93,
+  "split": "test",
+  "q": "lights automation yaml for home assistant",
+  "expect": [
+   [
+    "skill/home-assistant-best-practices"
+   ]
+  ]
+ },
+ {
+  "id": 94,
+  "split": "dev",
+  "q": "transcribe this meeting recording",
+  "expect": [
+   [
+    "cli/whisper-cli",
+    "cli/keel-captions"
+   ]
+  ]
+ },
+ {
+  "id": 95,
+  "split": "test",
+  "q": "add subtitles to my video",
+  "expect": [
+   [
+    "cli/keel-captions"
+   ]
+  ]
+ },
+ {
+  "id": 96,
+  "split": "dev",
+  "q": "read this paragraph out loud as an audio file",
+  "expect": [
+   [
+    "cli/keel-tts"
+   ]
+  ]
+ },
+ {
+  "id": 97,
+  "split": "test",
+  "q": "does this citation or doi actually exist",
+  "expect": [
+   [
+    "cli/keel-scholar"
+   ]
+  ]
+ },
+ {
+  "id": 98,
+  "split": "dev",
+  "q": "convert my mov into an mp4 that plays everywhere",
+  "expect": [
+   [
+    "recipe/video-to-mp4",
+    "cli/ffmpeg"
+   ]
+  ]
+ },
+ {
+  "id": 99,
+  "split": "test",
+  "q": "make a short gif out of this clip",
+  "expect": [
+   [
+    "recipe/video-to-gif"
+   ]
+  ]
+ },
+ {
+  "id": 100,
+  "split": "dev",
+  "q": "pull the soundtrack out of this video",
+  "expect": [
+   [
+    "recipe/audio-extract-wav",
+    "cli/ffmpeg"
+   ]
+  ]
+ },
+ {
+  "id": 101,
+  "split": "test",
+  "q": "shrink this photo to half size",
+  "expect": [
+   [
+    "recipe/image-resize"
+   ]
+  ]
+ },
+ {
+  "id": 102,
+  "split": "dev",
+  "q": "turn the png into webp",
+  "expect": [
+   [
+    "recipe/image-convert"
+   ]
+  ]
+ },
+ {
+  "id": 103,
+  "split": "test",
+  "q": "read the text off this scanned receipt",
+  "expect": [
+   [
+    "recipe/ocr-image"
+   ]
+  ]
+ },
+ {
+  "id": 104,
+  "split": "dev",
+  "q": "turn my markdown notes into a word document",
+  "expect": [
+   [
+    "recipe/pandoc-convert",
+    "workflow/document-make-and-render"
+   ]
+  ]
+ },
+ {
+  "id": 105,
+  "split": "test",
+  "q": "get the text out of this pdf",
+  "expect": [
+   [
+    "recipe/pdf-text"
+   ]
+  ]
+ },
+ {
+  "id": 106,
+  "split": "dev",
+  "q": "show me what these pdf pages look like as pictures",
+  "expect": [
+   [
+    "recipe/pdf-to-png"
+   ]
+  ]
+ },
+ {
+  "id": 107,
+  "split": "test",
+  "q": "compile this typst file",
+  "expect": [
+   [
+    "recipe/typst-compile"
+   ]
+  ]
+ },
+ {
+  "id": 108,
+  "split": "dev",
+  "q": "script blender to model and render a chair",
+  "expect": [
+   [
+    "recipe/blender-python",
+    "workflow/3d-make-and-render"
+   ]
+  ]
+ },
+ {
+  "id": 109,
+  "split": "test",
+  "q": "take a screenshot of my desktop",
+  "expect": [
+   [
+    "recipe/spectacle-screenshot"
+   ]
+  ]
+ },
+ {
+  "id": 110,
+  "split": "dev",
+  "q": "what codec and resolution is this video file",
+  "expect": [
+   [
+    "recipe/ffprobe-info"
+   ]
+  ]
+ },
+ {
+  "id": 111,
+  "split": "test",
+  "q": "crunch this csv with pandas and chart it",
+  "expect": [
+   [
+    "recipe/python-script",
+    "cli/python-science",
+    "workflow/data-analysis"
+   ]
+  ]
+ },
+ {
+  "id": 112,
+  "split": "dev",
+  "q": "check that the srt timings are sane",
+  "expect": [
+   [
+    "validator/subtitle"
+   ]
+  ]
+ },
+ {
+  "id": 113,
+  "split": "test",
+  "q": "make sure every id in the csv is unique and nothing is blank",
+  "expect": [
+   [
+    "validator/data"
+   ]
+  ]
+ },
+ {
+  "id": 114,
+  "split": "dev",
+  "q": "check this stl mesh is watertight",
+  "expect": [
+   [
+    "validator/geometry",
+    "validator/three-d"
+   ]
+  ]
+ },
+ {
+  "id": 115,
+  "split": "test",
+  "q": "did the edit sneak in new claims or numbers",
+  "expect": [
+   [
+    "validator/added-claims",
+    "validator/prose"
+   ]
+  ]
+ },
+ {
+  "id": 116,
+  "split": "dev",
+  "q": "build a pptx deck and make sure it renders",
+  "expect": [
+   [
+    "workflow/presentation-make-and-render"
+   ]
+  ]
+ },
+ {
+  "id": 117,
+  "split": "test",
+  "q": "my compse list is scroling janky",
+  "expect": [
+   [
+    "skill/jetpack-compose-performance"
+   ]
+  ]
+ },
+ {
+  "id": 118,
+  "split": "dev",
+  "q": "transcibe the audio recoding",
+  "expect": [
+   [
+    "cli/whisper-cli",
+    "cli/keel-captions"
+   ]
+  ]
+ },
+ {
+  "id": 119,
+  "split": "test",
+  "q": "acessibility audit of my webpage",
+  "expect": [
+   [
+    "skill/a11y-debugging",
+    "validator/web"
+   ]
+  ]
+ },
+ {
+  "id": 120,
+  "split": "dev",
+  "q": "optimise postgress quries",
+  "expect": [
+   [
+    "skill/supabase-postgres-best-practices"
+   ]
+  ]
+ },
+ {
+  "id": 121,
+  "split": "test",
+  "q": "make a narrated product video with captions and check it plays",
+  "expect": [
+   [
+    "cli/keel-tts"
+   ],
+   [
+    "cli/keel-captions",
+    "validator/subtitle"
+   ],
+   [
+    "workflow/video-make-and-verify",
+    "validator/video"
+   ]
+  ]
+ },
+ {
+  "id": 122,
+  "split": "dev",
+  "q": "build a landing page and verify it works on mobile widths",
+  "expect": [
+   [
+    "skill/design-taste-frontend",
+    "skill/impeccable",
+    "skill/frontend-design"
+   ],
+   [
+    "validator/web",
+    "workflow/webpage-make-and-verify"
+   ]
+  ]
+ },
+ {
+  "id": 123,
+  "split": "test",
+  "q": "write a financial model and double check the formulas",
+  "expect": [
+   [
+    "skill/3-statement-model",
+    "skill/dcf-model",
+    "workflow/spreadsheet-make-and-verify"
+   ],
+   [
+    "skill/audit-xls",
+    "validator/xlsx"
+   ]
+  ]
+ },
+ {
+  "id": 124,
+  "split": "dev",
+  "q": "review this contract-heavy pdf and extract the text first",
+  "expect": [
+   [
+    "recipe/pdf-text"
+   ]
+  ]
+ },
+ {
+  "id": 125,
+  "split": "test",
+  "q": "security review the android app and its build rules",
+  "expect": [
+   [
+    "skill/differential-review",
+    "skill/semgrep"
+   ],
+   [
+    "skill/r8-analyzer"
+   ]
+  ]
+ },
+ {
+  "id": 126,
+  "split": "dev",
+  "q": "edit my blog post to sound human but keep every statistic",
+  "expect": [
+   [
+    "skill/humanizer",
+    "skill/no-ai-slop"
+   ],
+   [
+    "validator/prose",
+    "validator/added-claims"
+   ]
+  ]
+ },
+ {
+  "id": 127,
+  "split": "test",
+  "q": "users keep complaining the screen jumps while I scroll the feed on android",
+  "expect": [
+   [
+    "skill/jetpack-compose-performance"
+   ]
+  ]
+ },
+ {
+  "id": 128,
+  "split": "dev",
+  "q": "our bills are too high and I think a deploy leaks memory",
+  "expect": [
+   [
+    "skill/memory-leak-debugging"
+   ]
+  ]
+ },
+ {
+  "id": 129,
+  "split": "test",
+  "q": "my boss wants to know if the new tier price makes sense",
+  "expect": [
+   [
+    "skill/pricing"
+   ]
+  ]
+ },
+ {
+  "id": 130,
+  "split": "dev",
+  "q": "rename this variable throughout the file",
+  "expect": []
+ },
+ {
+  "id": 131,
+  "split": "test",
+  "q": "what is a closure in javascript",
+  "expect": []
+ },
+ {
+  "id": 132,
+  "split": "dev",
+  "q": "add a null check before this call",
+  "expect": []
+ },
+ {
+  "id": 133,
+  "split": "test",
+  "q": "explain this stack trace",
+  "expect": []
+ },
+ {
+  "id": 134,
+  "split": "dev",
+  "q": "fix the typo in line 4 of the readme",
+  "expect": []
+ },
+ {
+  "id": 135,
+  "split": "test",
+  "q": "write a function that reverses a string",
+  "expect": []
+ },
+ {
+  "id": 136,
+  "split": "dev",
+  "q": "commit my changes with a sensible message",
+  "expect": []
+ },
+ {
+  "id": 137,
+  "split": "test",
+  "q": "what does this regex match",
+  "expect": []
+ },
+ {
+  "id": 138,
+  "split": "dev",
+  "q": "summarise this paragraph in two sentences",
+  "expect": []
+ },
+ {
+  "id": 139,
+  "split": "test",
+  "q": "thanks, that works",
+  "expect": []
+ },
+ {
+  "id": 140,
+  "split": "dev",
+  "q": "make the button blue",
+  "expect": []
+ },
+ {
+  "id": 141,
+  "split": "test",
+  "q": "why is my python loop slow",
+  "expect": []
+ },
+ {
+  "id": 142,
+  "split": "dev",
+  "q": "convert this json to yaml",
+  "expect": []
+ },
+ {
+  "id": 143,
+  "split": "test",
+  "q": "what is the capital of france",
+  "expect": []
+ },
+ {
+  "id": 144,
+  "split": "dev",
+  "q": "undo the last edit",
+  "expect": []
+ },
+ {
+  "id": 145,
+  "split": "test",
+  "q": "Transform my existing Keel Claude Code harness into the strongest practical portable universal master skill used across compatible AI harnesses. Research current portable agent skills, retrieval, failure prevention, architecture. Preserve working installation, use Linux and Claude Pro, optimize verified work per usage, read all project files, build installers, tests and adapters, and report limitations honestly.",
+  "expect": []
+ },
+ {
+  "id": 146,
+  "split": "dev",
+  "q": "I have a large Android codebase written in Compose. Users on mid range phones report that the product feed visibly janks when they scroll quickly and the profiler shows a lot of recomposition in the item cards. We also recently upgraded targetSdk and the status bar now overlaps content on some devices. I need you to look at the list implementation, find what is recomposing needlessly, and fix it without changing behaviour. Please also keep the existing tests green and tell me what you changed.",
+  "expect": [
+   [
+    "skill/jetpack-compose-performance"
+   ],
+   [
+    "skill/edge-to-edge"
+   ]
+  ]
+ },
+ {
+  "id": 147,
+  "split": "test",
+  "q": "We are preparing to launch a developer tool next month. I need a plan for what to charge, how to position against two competitors, and which content we should publish before launch. Our analytics are a mess and I am not sure the activation numbers are right, so check how we measure that too. Keep the plan realistic for a team of three.",
+  "expect": [
+   [
+    "skill/pricing"
+   ],
+   [
+    "skill/competitor-profiling",
+    "skill/marketing-plan"
+   ],
+   [
+    "skill/analytics"
+   ]
+  ]
+ },
+ {
+  "id": 148,
+  "split": "test",
+  "q": "fix a kubernetes pod crashloop",
+  "expect": []
+ },
+ {
+  "id": 149,
+  "split": "test",
+  "q": "compile a verilog fpga design",
+  "expect": []
+ },
+ {
+  "id": 150,
+  "split": "test",
+  "q": "order me a pizza",
+  "expect": []
+ },
+ {
+  "id": 151,
+  "split": "test",
+  "q": "convert this mov to an mp4 for the web",
+  "expect": [
+   [
+    "recipe/video-to-mp4",
+    "cli/ffmpeg"
+   ]
+  ]
+ },
+ {
+  "id": 152,
+  "split": "test",
+  "q": "build a dcf valuation spreadsheet",
+  "expect": [
+   [
+    "skill/dcf-model"
+   ]
+  ]
+ },
+ {
+  "id": 153,
+  "split": "test",
+  "q": "fine tune a small llm with lora",
+  "expect": [
+   [
+    "skill/fine-tuning-with-trl"
+   ]
+  ]
+ }
+]

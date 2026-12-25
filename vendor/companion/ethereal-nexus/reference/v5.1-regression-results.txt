@@ -1,0 +1,158 @@
+
+> ethereal-v5-transfer@5.1.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: settings validation: defaults, invalid enums, bounds, no extra config injection
+ok 1 - settings validation: defaults, invalid enums, bounds, no extra config injection
+  ---
+  duration_ms: 1.405476
+  type: 'test'
+  ...
+# Subtest: no invented session, stale revision or other session state; session isolation
+ok 2 - no invented session, stale revision or other session state; session isolation
+  ---
+  duration_ms: 4.086915
+  type: 'test'
+  ...
+# Subtest: compaction waits indefinitely for validated actual commit; no invented progress
+ok 3 - compaction waits indefinitely for validated actual commit; no invented progress
+  ---
+  duration_ms: 4.092455
+  type: 'test'
+  ...
+# Subtest: compaction failure, permission, verification and cancellation
+ok 4 - compaction failure, permission, verification and cancellation
+  ---
+  duration_ms: 3.209002
+  type: 'test'
+  ...
+# Subtest: repair and evolution cannot finish before operation confirmation
+ok 5 - repair and evolution cannot finish before operation confirmation
+  ---
+  duration_ms: 2.718155
+  type: 'test'
+  ...
+# Subtest: stable child IDs, pagination, independent activity, selection, sanitized text
+ok 6 - stable child IDs, pagination, independent activity, selection, sanitized text
+  ---
+  duration_ms: 7.013049
+  type: 'test'
+  ...
+# Subtest: reduced motion, dormancy and independent child activity
+ok 7 - reduced motion, dormancy and independent child activity
+  ---
+  duration_ms: 1.149346
+  type: 'test'
+  ...
+# Subtest: responsive layout bounds and ASCII fallback for all placements and sizes
+ok 8 - responsive layout bounds and ASCII fallback for all placements and sizes
+  ---
+  duration_ms: 120.631917
+  type: 'test'
+  ...
+# Subtest: diff writes only changes; invalidation redraws
+ok 9 - diff writes only changes; invalidation redraws
+  ---
+  duration_ms: 1.065421
+  type: 'test'
+  ...
+# Subtest: OpenTUI cell sink translates exact char and RGB, caches conversions
+ok 10 - OpenTUI cell sink translates exact char and RGB, caches conversions
+  ---
+  duration_ms: 0.678828
+  type: 'test'
+  ...
+# Subtest: mount lifecycle: one timer, hide/resume, actual session switch, callbacks, persistence, cleanup
+ok 11 - mount lifecycle: one timer, hide/resume, actual session switch, callbacks, persistence, cleanup
+  ---
+  duration_ms: 3.91463
+  type: 'test'
+  ...
+# Subtest: all experimental parent combinations and enhanced child roles produce safe frames
+ok 12 - all experimental parent combinations and enhanced child roles produce safe frames
+  ---
+  duration_ms: 675.255436
+  type: 'test'
+  ...
+# Subtest: Q&A is cancelled on session switch; late answer is never returned
+ok 13 - Q&A is cancelled on session switch; late answer is never returned
+  ---
+  duration_ms: 0.897213
+  type: 'test'
+  ...
+# Subtest: mount isolates renderer errors and cleanup remains possible
+ok 14 - mount isolates renderer errors and cleanup remains possible
+  ---
+  duration_ms: 0.394476
+  type: 'test'
+  ...
+# Subtest: catalog and approved defaults
+ok 15 - catalog and approved defaults
+  ---
+  duration_ms: 1.114254
+  type: 'test'
+  ...
+# Subtest: all 8,400 parent samples: bounds, deterministic output and frozen hashes
+ok 16 - all 8,400 parent samples: bounds, deterministic output and frozen hashes
+  ---
+  duration_ms: 1626.03502
+  type: 'test'
+  ...
+# Subtest: all 840 child samples match frozen hashes
+ok 17 - all 840 child samples match frozen hashes
+  ---
+  duration_ms: 10.343101
+  type: 'test'
+  ...
+# Subtest: all 2,880 color combinations match frozen palettes
+ok 18 - all 2,880 color combinations match frozen palettes
+  ---
+  duration_ms: 19.198043
+  type: 'test'
+  ...
+# Subtest: six-second compaction sequence collapses and reconstructs
+ok 19 - six-second compaction sequence collapses and reconstructs
+  ---
+  duration_ms: 3.169027
+  type: 'test'
+  ...
+# Subtest: half-block adapters render identical foreground/background pixels
+ok 20 - half-block adapters render identical foreground/background pixels
+  ---
+  duration_ms: 0.75384
+  type: 'test'
+  ...
+# Subtest: workflow traverses 10 phases, expected child activities and counts
+ok 21 - workflow traverses 10 phases, expected child activities and counts
+  ---
+  duration_ms: 2.884324
+  type: 'test'
+  ...
+# Subtest: evolution traverses 10 stages; activities traverse all 20
+ok 22 - evolution traverses 10 stages; activities traverse all 20
+  ---
+  duration_ms: 5.31909
+  type: 'test'
+  ...
+# Subtest: transition, pause, manual control, child configuration and reset
+ok 23 - transition, pause, manual control, child configuration and reset
+  ---
+  duration_ms: 3.698213
+  type: 'test'
+  ...
+# Subtest: all static concept references present
+ok 24 - all static concept references present
+  ---
+  duration_ms: 1.911028
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1790.678474

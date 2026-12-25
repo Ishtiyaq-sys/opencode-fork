@@ -1,0 +1,329 @@
+import { Context } from "effect"
+import { HttpApi, HttpApiGroup, HttpApiMiddleware, OpenApi } from "effect/http-api"
+import { SchemaErrorMiddleware } from "./middleware/schema-error.js"
+import { GenerateGroup } from "./groups/generate.js"
+import { ExperimentalGroup } from "./groups/experimental.js"
+import { VoiceGroup } from "./groups/voice.js"
+import { MessageGroup } from "./groups/message.js"
+import { ModelGroup } from "./groups/model.js"
+import { ProviderGroup } from "./groups/provider.js"
+import { makeSessionGroup } from "./groups/session.js"
+import { makePermissionGroup } from "./groups/permission.js"
+import { FileSystemGroup } from "./groups/fs.js"
+import { makeFormGroup } from "./groups/form.js"
+import { CommandGroup } from "./groups/command.js"
+import { SkillGroup } from "./groups/skill.js"
+import { RpcGroup } from "./groups/rpc.js"
+import { EventGroup, makeEventGroup } from "./groups/event.js"
+import type { Definition } from "@opencode/schema/event"
+import { AgentGroup } from "./groups/agent.js"
+import { PluginGroup } from "./groups/plugin.js"
+import { ServerGroup } from "./groups/server.js"
+import { DebugGroup } from "./groups/debug.js"
+import { makePtyGroup } from "./groups/pty.js"
+import { ShellGroup } from "./groups/shell.js"
+import { ReferenceGroup } from "./groups/reference.js"
+import { Authorization } from "./middleware/authorization.js"
+import { makeLocationGroup } from "./groups/location.js"
+import { IntegrationGroup } from "./groups/integration.js"
+import { WebSearchGroup } from "./groups/websearch.js"
+import { UsageGroup } from "./groups/usage.js"
+import { AdmissionGroup } from "./groups/admission.js"
+import { BlockGroup } from "./groups/block.js"
+import { AuthGroup } from "./groups/auth.js"
+import { ChainGroup } from "./groups/chain.js"
+import { ChangeGroup } from "./groups/change.js"
+import { GatewayGroup } from "./groups/gateway.js"
+import { PacksGroup } from "./groups/packs.js"
+import { SkillPoolGroup } from "./groups/skillpool.js"
+import { MemoryGroup, SetupGroup } from "./groups/memory.js"
+import { RuntimeGroup } from "./groups/runtime.js"
+import { VersionsGroup } from "./groups/versions.js"
+import { FindGroup } from "./groups/find.js"
+import { OrchestrationGroup } from "./groups/orchestration.js"
+import { KnowledgeGroup } from "./groups/knowledge.js"
+import { LearningGroup } from "./groups/learning.js"
+import { EvolutionGroup } from "./groups/evolution.js"
+import { ControlGroup } from "./groups/control.js"
+import { ContextGroup } from "./groups/context.js"
+import { IntelligenceGroup } from "./groups/intelligence.js"
+import { FlagGroup } from "./groups/flag.js"
+import { HarnessGroup } from "./groups/harness.js"
+import { makeMcpGroup } from "./groups/mcp.js"
+import { CredentialGroup } from "./groups/credential.js"
+import { ProjectGroup } from "./groups/project.js"
+import { WorktreeGroup } from "./groups/worktree.js"
+import { VcsGroup } from "./groups/vcs.js"
+import { MigrationGroup } from "./groups/migration.js"
+import { ConfigGroup } from "./groups/config.js"
+
+type LocationGroups<LocationId extends HttpApiMiddleware.AnyId> =
+  | HttpApiGroup.AddMiddleware<typeof AgentGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof PluginGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof ModelGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof ProviderGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof IntegrationGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof WebSearchGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof UsageGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof OrchestrationGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof KnowledgeGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof LearningGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof EvolutionGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof ControlGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof ContextGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof IntelligenceGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof GatewayGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof FlagGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof HarnessGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof FileSystemGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof CommandGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof SkillGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof RpcGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof ShellGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof ReferenceGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof VcsGroup, LocationId>
+  | HttpApiGroup.AddMiddleware<typeof ConfigGroup, LocationId>
+
+type PtyGroups<LocationId extends HttpApiMiddleware.AnyId, LocationService> = ReturnType<
+  typeof makePtyGroup<LocationId, LocationService>
+>
+
+type McpGroups<LocationId extends HttpApiMiddleware.AnyId, LocationService> = ReturnType<
+  typeof makeMcpGroup<LocationId, LocationService>
+>
+
+type SessionGroups<
+  SessionLocationId extends HttpApiMiddleware.AnyId,
+  SessionLocationService,
+  FormLocationId extends HttpApiMiddleware.AnyId,
+  FormLocationService,
+> =
+  | ReturnType<typeof makeSessionGroup<SessionLocationId, SessionLocationService, FormLocationId, FormLocationService>>
+  | typeof MessageGroup
+
+type FormGroups<LocationId extends HttpApiMiddleware.AnyId, LocationService> = ReturnType<
+  typeof makeFormGroup<LocationId, LocationService>
+>
+
+type LocationGroup<LocationId extends HttpApiMiddleware.AnyId, LocationService> = ReturnType<
+  typeof makeLocationGroup<LocationId, LocationService>
+>
+
+type MixedMiddlewareGroups<
+  LocationId extends HttpApiMiddleware.AnyId,
+  LocationService,
+  SessionLocationId extends HttpApiMiddleware.AnyId,
+  SessionLocationService,
+> = ReturnType<typeof makePermissionGroup<LocationId, LocationService, SessionLocationId, SessionLocationService>>
+
+type ApiGroups<
+  LocationId extends HttpApiMiddleware.AnyId,
+  LocationService,
+  FormLocationId extends HttpApiMiddleware.AnyId,
+  FormLocationService,
+  SessionLocationId extends HttpApiMiddleware.AnyId,
+  SessionLocationService,
+  Event extends HttpApiGroup.Constraint,
+> =
+  | typeof ServerGroup
+  | typeof DebugGroup
+  | typeof MigrationGroup
+  | typeof AdmissionGroup
+  | typeof BlockGroup
+  | typeof AuthGroup
+  | typeof ChainGroup
+  | typeof ChangeGroup
+  | typeof VersionsGroup
+  | typeof PacksGroup
+  | typeof SkillPoolGroup
+  | typeof MemoryGroup
+  | typeof RuntimeGroup
+  | typeof SetupGroup
+  | typeof FindGroup
+  | typeof WorktreeGroup
+  | typeof GenerateGroup
+  | typeof VoiceGroup
+  | typeof ExperimentalGroup
+  | typeof CredentialGroup
+  | typeof ProjectGroup
+  | LocationGroups<LocationId>
+  | LocationGroup<LocationId, LocationService>
+  | PtyGroups<LocationId, LocationService>
+  | McpGroups<LocationId, LocationService>
+  | FormGroups<LocationId, LocationService>
+  | SessionGroups<SessionLocationId, SessionLocationService, FormLocationId, FormLocationService>
+  | MixedMiddlewareGroups<LocationId, LocationService, SessionLocationId, SessionLocationService>
+  | Event
+
+type EventGroupFor<Definitions extends ReadonlyArray<Definition>> = ReturnType<typeof makeEventGroup<Definitions>>
+
+export type Api<
+  LocationId extends HttpApiMiddleware.AnyId,
+  LocationService,
+  FormLocationId extends HttpApiMiddleware.AnyId,
+  FormLocationService,
+  SessionLocationId extends HttpApiMiddleware.AnyId,
+  SessionLocationService,
+  Event extends HttpApiGroup.Constraint,
+> = HttpApi.HttpApi<
+  "server",
+  HttpApiGroup.AddMiddleware<
+    HttpApiGroup.AddMiddleware<
+      ApiGroups<
+        LocationId,
+        LocationService,
+        FormLocationId,
+        FormLocationService,
+        SessionLocationId,
+        SessionLocationService,
+        Event
+      >,
+      Authorization
+    >,
+    SchemaErrorMiddleware
+  >
+>
+
+// Protocol owns middleware placement, while Server injects concrete keys so Core service identities stay downstream.
+const makeApiFromGroup = <
+  const Group extends HttpApiGroup.Constraint,
+  LocationId extends HttpApiMiddleware.AnyId,
+  LocationService,
+  FormLocationId extends HttpApiMiddleware.AnyId,
+  FormLocationService,
+  SessionLocationId extends HttpApiMiddleware.AnyId,
+  SessionLocationService,
+>(
+  eventGroup: Group,
+  locationMiddleware: Context.Key<LocationId, LocationService>,
+  formLocationMiddleware: Context.Key<FormLocationId, FormLocationService>,
+  sessionLocationMiddleware: Context.Key<SessionLocationId, SessionLocationService>,
+): Api<
+  LocationId,
+  LocationService,
+  FormLocationId,
+  FormLocationService,
+  SessionLocationId,
+  SessionLocationService,
+  Group
+> =>
+  HttpApi.make("server")
+    .add(ServerGroup)
+    .add(makeLocationGroup(locationMiddleware))
+    .add(AgentGroup.middleware(locationMiddleware))
+    .add(PluginGroup.middleware(locationMiddleware))
+    .add(makeSessionGroup(sessionLocationMiddleware, formLocationMiddleware))
+    .add(MessageGroup)
+    .add(ModelGroup.middleware(locationMiddleware))
+    .add(GenerateGroup)
+    .add(VoiceGroup)
+    .add(ProviderGroup.middleware(locationMiddleware))
+    .add(IntegrationGroup.middleware(locationMiddleware))
+    .add(makeMcpGroup(locationMiddleware))
+    .add(CredentialGroup)
+    .add(ProjectGroup)
+    .add(makeFormGroup(locationMiddleware))
+    .add(makePermissionGroup(locationMiddleware, sessionLocationMiddleware))
+    .add(FileSystemGroup.middleware(locationMiddleware))
+    .add(CommandGroup.middleware(locationMiddleware))
+    .add(SkillGroup.middleware(locationMiddleware))
+    .add(RpcGroup.middleware(locationMiddleware))
+    .add(eventGroup)
+    .add(makePtyGroup(locationMiddleware))
+    .add(ExperimentalGroup)
+    .add(ShellGroup.middleware(locationMiddleware))
+    .add(ReferenceGroup.middleware(locationMiddleware))
+    .add(WorktreeGroup)
+    .add(VcsGroup.middleware(locationMiddleware))
+    .add(DebugGroup)
+    .add(MigrationGroup)
+    .add(AdmissionGroup)
+    .add(BlockGroup)
+    .add(AuthGroup)
+    .add(ChainGroup)
+    .add(ChangeGroup)
+    .add(VersionsGroup)
+    .add(PacksGroup)
+    .add(SkillPoolGroup)
+    .add(MemoryGroup)
+    .add(RuntimeGroup)
+    .add(SetupGroup)
+    .add(FindGroup)
+    .add(WebSearchGroup.middleware(locationMiddleware))
+    .add(UsageGroup.middleware(locationMiddleware))
+    .add(OrchestrationGroup.middleware(locationMiddleware))
+    .add(KnowledgeGroup.middleware(locationMiddleware))
+    .add(LearningGroup.middleware(locationMiddleware))
+    .add(EvolutionGroup.middleware(locationMiddleware))
+    .add(ControlGroup.middleware(locationMiddleware))
+    .add(ContextGroup.middleware(locationMiddleware))
+    .add(IntelligenceGroup.middleware(locationMiddleware))
+    .add(GatewayGroup.middleware(locationMiddleware))
+    .add(FlagGroup.middleware(locationMiddleware))
+    .add(HarnessGroup.middleware(locationMiddleware))
+    .add(ConfigGroup.middleware(locationMiddleware))
+    .annotateMerge(
+      OpenApi.annotations({
+        title: "opencode HttpApi",
+        version: "0.0.1",
+        description: "Experimental HttpApi surface for selected instance routes.",
+      }),
+    )
+    .middleware(Authorization)
+    .middleware(SchemaErrorMiddleware)
+
+export const makeApi = <
+  const Definitions extends ReadonlyArray<Definition>,
+  LocationId extends HttpApiMiddleware.AnyId,
+  LocationService,
+  FormLocationId extends HttpApiMiddleware.AnyId,
+  FormLocationService,
+  SessionLocationId extends HttpApiMiddleware.AnyId,
+  SessionLocationService,
+>(options: {
+  readonly definitions: Definitions
+  readonly locationMiddleware: Context.Key<LocationId, LocationService>
+  readonly formLocationMiddleware: Context.Key<FormLocationId, FormLocationService>
+  readonly sessionLocationMiddleware: Context.Key<SessionLocationId, SessionLocationService>
+}): Api<
+  LocationId,
+  LocationService,
+  FormLocationId,
+  FormLocationService,
+  SessionLocationId,
+  SessionLocationService,
+  EventGroupFor<Definitions>
+> =>
+  makeApiFromGroup(
+    makeEventGroup(options.definitions),
+    options.locationMiddleware,
+    options.formLocationMiddleware,
+    options.sessionLocationMiddleware,
+  )
+
+export const makeDefaultApi = <
+  LocationId extends HttpApiMiddleware.AnyId,
+  LocationService,
+  FormLocationId extends HttpApiMiddleware.AnyId,
+  FormLocationService,
+  SessionLocationId extends HttpApiMiddleware.AnyId,
+  SessionLocationService,
+>(options: {
+  readonly locationMiddleware: Context.Key<LocationId, LocationService>
+  readonly formLocationMiddleware: Context.Key<FormLocationId, FormLocationService>
+  readonly sessionLocationMiddleware: Context.Key<SessionLocationId, SessionLocationService>
+}): Api<
+  LocationId,
+  LocationService,
+  FormLocationId,
+  FormLocationService,
+  SessionLocationId,
+  SessionLocationService,
+  typeof EventGroup
+> =>
+  makeApiFromGroup(
+    EventGroup,
+    options.locationMiddleware,
+    options.formLocationMiddleware,
+    options.sessionLocationMiddleware,
+  )

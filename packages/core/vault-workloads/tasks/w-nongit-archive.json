@@ -1,0 +1,24 @@
+{
+  "id": "w-nongit-archive",
+  "domain": "harness",
+  "workload": "non-git",
+  "mission": "Move every .txt file from inbox/ into archive/ with the same name. Nothing may be left in inbox/.",
+  "checks": [
+    {
+      "type": "file-exists",
+      "path": "archive/a.txt"
+    },
+    {
+      "type": "file-exists",
+      "path": "archive/b.txt"
+    },
+    {
+      "type": "command",
+      "run": "test ! -e inbox/a.txt && test ! -e inbox/b.txt"
+    }
+  ],
+  "setup": {
+    "inbox/a.txt": "alpha\n",
+    "inbox/b.txt": "beta\n"
+  }
+}

@@ -1,0 +1,248 @@
+[
+ {
+  "q": "A test in my project fails intermittently and I cannot find the root cause of this bug",
+  "expect": [
+   "skill/systematic-debugging"
+  ]
+ },
+ {
+  "q": "The build crashes randomly in CI and I need to track down why before changing anything",
+  "expect": [
+   "skill/systematic-debugging"
+  ]
+ },
+ {
+  "q": "Debug this stack trace, the service keeps throwing a null error after deploy",
+  "expect": [
+   "skill/systematic-debugging"
+  ]
+ },
+ {
+  "q": "Write the failing tests first and then implement the feature using TDD",
+  "expect": [
+   "skill/test-driven-development"
+  ]
+ },
+ {
+  "q": "I want test-driven development for this new parser module",
+  "expect": [
+   "skill/test-driven-development"
+  ]
+ },
+ {
+  "q": "Before you say it is done, prove it works with actual command output",
+  "expect": [
+   "skill/verification-before-completion"
+  ]
+ },
+ {
+  "q": "Make sure you verify everything works before claiming the task is complete",
+  "expect": [
+   "skill/verification-before-completion"
+  ]
+ },
+ {
+  "q": "Turn this approved design into a step by step implementation plan",
+  "expect": [
+   "skill/writing-plans"
+  ]
+ },
+ {
+  "q": "Write an implementation plan with tasks for adding OAuth login",
+  "expect": [
+   "skill/writing-plans"
+  ]
+ },
+ {
+  "q": "Explore the design options with me before building anything, one question at a time",
+  "expect": [
+   "skill/brainstorming"
+  ]
+ },
+ {
+  "q": "Let's brainstorm what this feature should do before we write code",
+  "expect": [
+   "skill/brainstorming"
+  ]
+ },
+ {
+  "q": "This paragraph sounds like AI wrote it, make it read naturally without changing facts",
+  "expect": [
+   "skill/humanizer"
+  ]
+ },
+ {
+  "q": "Remove the AI tells from my blog post draft and humanize the tone",
+  "expect": [
+   "skill/humanizer"
+  ]
+ },
+ {
+  "q": "Edit this email so it does not sound machine generated",
+  "expect": [
+   "skill/humanizer"
+  ]
+ },
+ {
+  "q": "Polish the typography and spacing of this landing page and critique the visual design",
+  "expect": [
+   "skill/impeccable"
+  ]
+ },
+ {
+  "q": "Make this UI look professional, fix the hierarchy and layout of the page",
+  "expect": [
+   "skill/impeccable"
+  ]
+ },
+ {
+  "q": "Build a distinctive landing page with a strong art direction for a coffee brand",
+  "expect": [
+   "skill/frontend-design",
+   "skill/design-taste-frontend",
+   "skill/impeccable"
+  ]
+ },
+ {
+  "q": "Design a modern company website with real imagery and tasteful micro-interactions",
+  "expect": [
+   "skill/design-taste-frontend",
+   "skill/impeccable",
+   "skill/frontend-design"
+  ]
+ },
+ {
+  "q": "Create a frontend component with intentional aesthetic choices, not generic templates",
+  "expect": [
+   "skill/frontend-design",
+   "skill/impeccable",
+   "skill/design-taste-frontend"
+  ]
+ },
+ {
+  "q": "I keep getting a flaky failing test, investigate the root cause systematically",
+  "expect": [
+   "skill/systematic-debugging"
+  ]
+ },
+ {
+  "q": "Rename this variable across the file",
+  "expect": []
+ },
+ {
+  "q": "What does this regular expression do",
+  "expect": []
+ },
+ {
+  "q": "List the files in the current directory",
+  "expect": []
+ },
+ {
+  "q": "What is the capital of France",
+  "expect": []
+ },
+ {
+  "q": "Convert this temperature from Celsius to Fahrenheit",
+  "expect": []
+ },
+ {
+  "q": "Add a docstring to this function",
+  "expect": []
+ },
+ {
+  "q": "Commit these changes with a good message",
+  "expect": []
+ },
+ {
+  "q": "Why is my git push rejected",
+  "expect": []
+ },
+ {
+  "q": "Show me the contents of package.json",
+  "expect": []
+ },
+ {
+  "q": "How many lines of code are in src",
+  "expect": []
+ },
+ {
+  "q": "Summarize this paragraph in two sentences",
+  "expect": []
+ },
+ {
+  "q": "Translate this sentence into Spanish",
+  "expect": []
+ },
+ {
+  "q": "Fix the typo in the README title",
+  "expect": []
+ },
+ {
+  "q": "What is 17 times 23",
+  "expect": []
+ },
+ {
+  "q": "Run the unit tests and tell me the result",
+  "expect": []
+ },
+ {
+  "q": "Explain how async await works in JavaScript",
+  "expect": []
+ },
+ {
+  "q": "Install the dependencies and start the dev server",
+  "expect": []
+ },
+ {
+  "q": "Create a new directory called build",
+  "expect": []
+ },
+ {
+  "q": "Find all TODO comments in the repository",
+  "expect": []
+ },
+ {
+  "q": "What version of node is installed",
+  "expect": []
+ },
+ {
+  "q": "Compare these two JSON files and tell me the differences",
+  "expect": []
+ },
+ {
+  "q": "Write a bash one-liner to count words in a file",
+  "expect": []
+ },
+ {
+  "q": "Update the copyright year in the footer",
+  "expect": []
+ },
+ {
+  "q": "Open the config file and change the port to 8080",
+  "expect": []
+ },
+ {
+  "q": "Give me a recipe for banana bread",
+  "expect": []
+ },
+ {
+  "q": "Schedule a reminder for tomorrow morning",
+  "expect": []
+ },
+ {
+  "q": "Extract the audio from this video file",
+  "expect": []
+ },
+ {
+  "q": "Resize these images to 800px wide",
+  "expect": []
+ },
+ {
+  "q": "Plot a bar chart of this CSV data",
+  "expect": []
+ },
+ {
+  "q": "Draft a polite reply declining this invitation",
+  "expect": []
+ }
+]

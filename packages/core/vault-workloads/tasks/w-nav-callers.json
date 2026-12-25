@@ -1,0 +1,28 @@
+{
+  "id": "w-nav-callers",
+  "domain": "harness",
+  "workload": "navigation",
+  "mission": "List the files that call parseConfig, one path per line, in callers.txt. Do not list the file that defines it.",
+  "checks": [
+    {
+      "type": "file-contains",
+      "path": "callers.txt",
+      "text": "src/a.js"
+    },
+    {
+      "type": "file-contains",
+      "path": "callers.txt",
+      "text": "src/b.js"
+    },
+    {
+      "type": "command",
+      "run": "! grep -q 'src/config.js' callers.txt && ! grep -q 'src/c.js' callers.txt"
+    }
+  ],
+  "setup": {
+    "src/config.js": "exports.parseConfig = (text) => JSON.parse(text)\n",
+    "src/a.js": "const { parseConfig } = require('./config')\nexports.a = () => parseConfig('{}')\n",
+    "src/b.js": "const { parseConfig } = require('./config')\nexports.b = () => parseConfig('[]')\n",
+    "src/c.js": "exports.c = () => 'parseConfigs is only a word in this comment'\n"
+  }
+}

@@ -1,0 +1,1170 @@
+{
+ "skills": [
+  {
+   "src": "anthropics__skills/skills/skill-creator",
+   "name": "skill-creator",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "docs",
+    "design"
+   ],
+   "repo": "anthropics__skills"
+  },
+  {
+   "src": "anthropics__skills/skills/mcp-builder",
+   "name": "mcp-builder",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "docs",
+    "design"
+   ],
+   "repo": "anthropics__skills"
+  },
+  {
+   "src": "anthropics__skills/skills/webapp-testing",
+   "name": "webapp-testing",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "docs",
+    "design"
+   ],
+   "repo": "anthropics__skills"
+  },
+  {
+   "src": "anthropics__skills/skills/algorithmic-art",
+   "name": "algorithmic-art",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "docs",
+    "design"
+   ],
+   "repo": "anthropics__skills"
+  },
+  {
+   "src": "anthropics__skills/skills/canvas-design",
+   "name": "canvas-design",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "docs",
+    "design"
+   ],
+   "repo": "anthropics__skills"
+  },
+  {
+   "src": "anthropics__skills/skills/doc-coauthoring",
+   "name": "doc-coauthoring",
+   "tier": "T0",
+   "license": null,
+   "tags": [
+    "docs",
+    "design"
+   ],
+   "repo": "anthropics__skills"
+  },
+  {
+   "src": "anthropics__skills/skills/theme-factory",
+   "name": "theme-factory",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "docs",
+    "design"
+   ],
+   "repo": "anthropics__skills"
+  },
+  {
+   "src": "anthropics__skills/skills/web-artifacts-builder",
+   "name": "web-artifacts-builder",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "docs",
+    "design"
+   ],
+   "repo": "anthropics__skills"
+  },
+  {
+   "src": "anthropics__skills/skills/internal-comms",
+   "name": "internal-comms",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "docs",
+    "design"
+   ],
+   "repo": "anthropics__skills"
+  },
+  {
+   "src": "trailofbits__skills/plugins/differential-review/skills/differential-review",
+   "name": "differential-review",
+   "tier": "T1",
+   "license": "CC-BY-SA-4.0",
+   "tags": [
+    "security"
+   ],
+   "repo": "trailofbits__skills"
+  },
+  {
+   "src": "trailofbits__skills/plugins/audit-context-building/skills/audit-context-building",
+   "name": "audit-context-building",
+   "tier": "T1",
+   "license": "CC-BY-SA-4.0",
+   "tags": [
+    "security"
+   ],
+   "repo": "trailofbits__skills"
+  },
+  {
+   "src": "trailofbits__skills/plugins/entry-point-analyzer/skills/entry-point-analyzer",
+   "name": "entry-point-analyzer",
+   "tier": "T1",
+   "license": "CC-BY-SA-4.0",
+   "tags": [
+    "security"
+   ],
+   "repo": "trailofbits__skills"
+  },
+  {
+   "src": "trailofbits__skills/plugins/fp-check/skills/fp-check",
+   "name": "fp-check",
+   "tier": "T1",
+   "license": "CC-BY-SA-4.0",
+   "tags": [
+    "security"
+   ],
+   "repo": "trailofbits__skills"
+  },
+  {
+   "src": "trailofbits__skills/plugins/cvss-scoring/skills/cvss-scoring",
+   "name": "cvss-scoring",
+   "tier": "T1",
+   "license": "CC-BY-SA-4.0",
+   "tags": [
+    "security"
+   ],
+   "repo": "trailofbits__skills"
+  },
+  {
+   "src": "trailofbits__skills/plugins/static-analysis/skills/codeql",
+   "name": "codeql",
+   "tier": "T1",
+   "license": "CC-BY-SA-4.0",
+   "tags": [
+    "security"
+   ],
+   "repo": "trailofbits__skills"
+  },
+  {
+   "src": "trailofbits__skills/plugins/static-analysis/skills/semgrep",
+   "name": "semgrep",
+   "tier": "T1",
+   "license": "CC-BY-SA-4.0",
+   "tags": [
+    "security"
+   ],
+   "repo": "trailofbits__skills"
+  },
+  {
+   "src": "trailofbits__skills/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor",
+   "name": "supply-chain-risk-auditor",
+   "tier": "T1",
+   "license": "CC-BY-SA-4.0",
+   "tags": [
+    "security"
+   ],
+   "repo": "trailofbits__skills"
+  },
+  {
+   "src": "trailofbits__skills/plugins/sharp-edges/skills/sharp-edges",
+   "name": "sharp-edges",
+   "tier": "T1",
+   "license": "CC-BY-SA-4.0",
+   "tags": [
+    "security"
+   ],
+   "repo": "trailofbits__skills"
+  },
+  {
+   "src": "trailofbits__skills/plugins/variant-analysis/skills/variant-analysis",
+   "name": "variant-analysis",
+   "tier": "T1",
+   "license": "CC-BY-SA-4.0",
+   "tags": [
+    "security"
+   ],
+   "repo": "trailofbits__skills"
+  },
+  {
+   "src": "trailofbits__skills/plugins/property-based-testing/skills/property-based-testing",
+   "name": "property-based-testing",
+   "tier": "T1",
+   "license": "CC-BY-SA-4.0",
+   "tags": [
+    "security"
+   ],
+   "repo": "trailofbits__skills"
+  },
+  {
+   "src": "trailofbits__skills/plugins/second-opinion/skills/second-opinion",
+   "name": "second-opinion",
+   "tier": "T1",
+   "license": "CC-BY-SA-4.0",
+   "tags": [
+    "security"
+   ],
+   "repo": "trailofbits__skills"
+  },
+  {
+   "src": "microsoft__playwright-cli/skills/playwright-cli",
+   "name": "playwright-cli",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "browser",
+    "web"
+   ],
+   "repo": "microsoft__playwright-cli"
+  },
+  {
+   "src": "ChromeDevTools__chrome-devtools-mcp/skills/a11y-debugging",
+   "name": "a11y-debugging",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "browser",
+    "web",
+    "performance"
+   ],
+   "repo": "ChromeDevTools__chrome-devtools-mcp"
+  },
+  {
+   "src": "ChromeDevTools__chrome-devtools-mcp/skills/debug-optimize-lcp",
+   "name": "debug-optimize-lcp",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "browser",
+    "web",
+    "performance"
+   ],
+   "repo": "ChromeDevTools__chrome-devtools-mcp"
+  },
+  {
+   "src": "ChromeDevTools__chrome-devtools-mcp/skills/chrome-devtools",
+   "name": "chrome-devtools",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "browser",
+    "web",
+    "performance"
+   ],
+   "repo": "ChromeDevTools__chrome-devtools-mcp"
+  },
+  {
+   "src": "ChromeDevTools__chrome-devtools-mcp/skills/memory-leak-debugging",
+   "name": "memory-leak-debugging",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "browser",
+    "web",
+    "performance"
+   ],
+   "repo": "ChromeDevTools__chrome-devtools-mcp"
+  },
+  {
+   "src": "upstash__context7/skills/find-docs",
+   "name": "find-docs",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "docs",
+    "library"
+   ],
+   "repo": "upstash__context7"
+  },
+  {
+   "src": "obsidianmd__obsidian-skills/plugins/obsidian/skills/obsidian-markdown",
+   "name": "obsidian-markdown",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "notes",
+    "personal"
+   ],
+   "repo": "obsidianmd__obsidian-skills"
+  },
+  {
+   "src": "obsidianmd__obsidian-skills/plugins/obsidian/skills/obsidian-cli",
+   "name": "obsidian-cli",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "notes",
+    "personal"
+   ],
+   "repo": "obsidianmd__obsidian-skills"
+  },
+  {
+   "src": "obsidianmd__obsidian-skills/plugins/obsidian/skills/json-canvas",
+   "name": "json-canvas",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "notes",
+    "personal"
+   ],
+   "repo": "obsidianmd__obsidian-skills"
+  },
+  {
+   "src": "obsidianmd__obsidian-skills/plugins/obsidian/skills/obsidian-bases",
+   "name": "obsidian-bases",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "notes",
+    "personal"
+   ],
+   "repo": "obsidianmd__obsidian-skills"
+  },
+  {
+   "src": "android__skills/jetpack-compose/jetpack-compose-performance",
+   "name": "jetpack-compose-performance",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "mobile",
+    "android"
+   ],
+   "repo": "android__skills"
+  },
+  {
+   "src": "android__skills/system/edge-to-edge",
+   "name": "edge-to-edge",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "mobile",
+    "android"
+   ],
+   "repo": "android__skills"
+  },
+  {
+   "src": "android__skills/navigation/navigation-3",
+   "name": "navigation-3",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "mobile",
+    "android"
+   ],
+   "repo": "android__skills"
+  },
+  {
+   "src": "android__skills/testing/testing-setup",
+   "name": "testing-setup",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "mobile",
+    "android"
+   ],
+   "repo": "android__skills"
+  },
+  {
+   "src": "android__skills/devtools/android-cli",
+   "name": "android-cli",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "mobile",
+    "android"
+   ],
+   "repo": "android__skills"
+  },
+  {
+   "src": "android__skills/performance/r8-analyzer",
+   "name": "r8-analyzer",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "mobile",
+    "android"
+   ],
+   "repo": "android__skills"
+  },
+  {
+   "src": "android__skills/jetpack-compose/migration/migrate-xml-views-to-jetpack-compose",
+   "name": "migrate-xml-views-to-jetpack-compose",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "mobile",
+    "android"
+   ],
+   "repo": "android__skills"
+  },
+  {
+   "src": "expo__skills/plugins/expo/skills/expo-router",
+   "name": "expo-router",
+   "tier": "T0",
+   "license": "MIT",
+   "tags": [
+    "mobile",
+    "react-native"
+   ],
+   "repo": "expo__skills"
+  },
+  {
+   "src": "expo__skills/plugins/expo/skills/expo-ui",
+   "name": "expo-ui",
+   "tier": "T0",
+   "license": "MIT",
+   "tags": [
+    "mobile",
+    "react-native"
+   ],
+   "repo": "expo__skills"
+  },
+  {
+   "src": "expo__skills/plugins/expo/skills/expo-data-fetching",
+   "name": "expo-data-fetching",
+   "tier": "T0",
+   "license": "MIT",
+   "tags": [
+    "mobile",
+    "react-native"
+   ],
+   "repo": "expo__skills"
+  },
+  {
+   "src": "expo__skills/plugins/expo/skills/expo-dev-client",
+   "name": "expo-dev-client",
+   "tier": "T0",
+   "license": "MIT",
+   "tags": [
+    "mobile",
+    "react-native"
+   ],
+   "repo": "expo__skills"
+  },
+  {
+   "src": "expo__skills/plugins/expo/skills/expo-project-structure",
+   "name": "expo-project-structure",
+   "tier": "T0",
+   "license": "MIT",
+   "tags": [
+    "mobile",
+    "react-native"
+   ],
+   "repo": "expo__skills"
+  },
+  {
+   "src": "expo__skills/plugins/expo/skills/expo-upgrade",
+   "name": "expo-upgrade",
+   "tier": "T0",
+   "license": "MIT",
+   "tags": [
+    "mobile",
+    "react-native"
+   ],
+   "repo": "expo__skills"
+  },
+  {
+   "src": "expo__skills/plugins/expo/skills/expo-native-ui",
+   "name": "expo-native-ui",
+   "tier": "T0",
+   "license": "MIT",
+   "tags": [
+    "mobile",
+    "react-native"
+   ],
+   "repo": "expo__skills"
+  },
+  {
+   "src": "cloudflare__skills/skills/cloudflare",
+   "name": "cloudflare",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "backend",
+    "cloud"
+   ],
+   "repo": "cloudflare__skills"
+  },
+  {
+   "src": "cloudflare__skills/skills/workers-best-practices",
+   "name": "workers-best-practices",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "backend",
+    "cloud"
+   ],
+   "repo": "cloudflare__skills"
+  },
+  {
+   "src": "cloudflare__skills/skills/wrangler",
+   "name": "wrangler",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "backend",
+    "cloud"
+   ],
+   "repo": "cloudflare__skills"
+  },
+  {
+   "src": "cloudflare__skills/skills/durable-objects",
+   "name": "durable-objects",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "backend",
+    "cloud"
+   ],
+   "repo": "cloudflare__skills"
+  },
+  {
+   "src": "supabase__agent-skills/skills/supabase",
+   "name": "supabase",
+   "tier": "T0",
+   "license": "MIT",
+   "tags": [
+    "backend",
+    "database"
+   ],
+   "repo": "supabase__agent-skills"
+  },
+  {
+   "src": "supabase__agent-skills/skills/supabase-postgres-best-practices",
+   "name": "supabase-postgres-best-practices",
+   "tier": "T0",
+   "license": "MIT",
+   "tags": [
+    "backend",
+    "database"
+   ],
+   "repo": "supabase__agent-skills"
+  },
+  {
+   "src": "stripe__ai/providers/agent-plugins/plugin/skills/stripe-best-practices",
+   "name": "stripe-best-practices",
+   "tier": "T0",
+   "license": "MIT",
+   "tags": [
+    "backend",
+    "payments"
+   ],
+   "repo": "stripe__ai"
+  },
+  {
+   "src": "vercel-labs__agent-skills/skills/react-best-practices",
+   "name": "vercel-react-best-practices",
+   "tier": "T0",
+   "license": null,
+   "tags": [
+    "web",
+    "frontend"
+   ],
+   "repo": "vercel-labs__agent-skills"
+  },
+  {
+   "src": "vercel-labs__agent-skills/skills/web-design-guidelines",
+   "name": "web-design-guidelines",
+   "tier": "T0",
+   "license": null,
+   "tags": [
+    "web",
+    "frontend"
+   ],
+   "repo": "vercel-labs__agent-skills"
+  },
+  {
+   "src": "vercel-labs__agent-skills/skills/composition-patterns",
+   "name": "vercel-composition-patterns",
+   "tier": "T0",
+   "license": null,
+   "tags": [
+    "web",
+    "frontend"
+   ],
+   "repo": "vercel-labs__agent-skills"
+  },
+  {
+   "src": "nextlevelbuilder__ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max",
+   "name": "ui-ux-pro-max",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "design",
+    "frontend"
+   ],
+   "repo": "nextlevelbuilder__ui-ux-pro-max-skill"
+  },
+  {
+   "src": "coreyhaines31__marketingskills/skills/copywriting",
+   "name": "copywriting",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "marketing",
+    "business"
+   ],
+   "repo": "coreyhaines31__marketingskills"
+  },
+  {
+   "src": "coreyhaines31__marketingskills/skills/copy-editing",
+   "name": "copy-editing",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "marketing",
+    "business"
+   ],
+   "repo": "coreyhaines31__marketingskills"
+  },
+  {
+   "src": "coreyhaines31__marketingskills/skills/content-strategy",
+   "name": "content-strategy",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "marketing",
+    "business"
+   ],
+   "repo": "coreyhaines31__marketingskills"
+  },
+  {
+   "src": "coreyhaines31__marketingskills/skills/pricing",
+   "name": "pricing",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "marketing",
+    "business"
+   ],
+   "repo": "coreyhaines31__marketingskills"
+  },
+  {
+   "src": "coreyhaines31__marketingskills/skills/product-marketing",
+   "name": "product-marketing",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "marketing",
+    "business"
+   ],
+   "repo": "coreyhaines31__marketingskills"
+  },
+  {
+   "src": "coreyhaines31__marketingskills/skills/marketing-plan",
+   "name": "marketing-plan",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "marketing",
+    "business"
+   ],
+   "repo": "coreyhaines31__marketingskills"
+  },
+  {
+   "src": "coreyhaines31__marketingskills/skills/ab-testing",
+   "name": "ab-testing",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "marketing",
+    "business"
+   ],
+   "repo": "coreyhaines31__marketingskills"
+  },
+  {
+   "src": "coreyhaines31__marketingskills/skills/analytics",
+   "name": "analytics",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "marketing",
+    "business"
+   ],
+   "repo": "coreyhaines31__marketingskills"
+  },
+  {
+   "src": "coreyhaines31__marketingskills/skills/customer-research",
+   "name": "customer-research",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "marketing",
+    "business"
+   ],
+   "repo": "coreyhaines31__marketingskills"
+  },
+  {
+   "src": "coreyhaines31__marketingskills/skills/competitor-profiling",
+   "name": "competitor-profiling",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "marketing",
+    "business"
+   ],
+   "repo": "coreyhaines31__marketingskills"
+  },
+  {
+   "src": "coreyhaines31__marketingskills/skills/launch",
+   "name": "launch",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "marketing",
+    "business"
+   ],
+   "repo": "coreyhaines31__marketingskills"
+  },
+  {
+   "src": "coreyhaines31__marketingskills/skills/ai-seo",
+   "name": "ai-seo",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "marketing",
+    "business"
+   ],
+   "repo": "coreyhaines31__marketingskills"
+  },
+  {
+   "src": "coreyhaines31__marketingskills/skills/programmatic-seo",
+   "name": "programmatic-seo",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "marketing",
+    "business"
+   ],
+   "repo": "coreyhaines31__marketingskills"
+  },
+  {
+   "src": "coreyhaines31__marketingskills/skills/onboarding",
+   "name": "onboarding",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "marketing",
+    "business"
+   ],
+   "repo": "coreyhaines31__marketingskills"
+  },
+  {
+   "src": "anthropics__financial-services/plugins/agent-plugins/model-builder/skills/3-statement-model",
+   "name": "3-statement-model",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "finance",
+    "business"
+   ],
+   "repo": "anthropics__financial-services"
+  },
+  {
+   "src": "anthropics__financial-services/plugins/agent-plugins/model-builder/skills/dcf-model",
+   "name": "dcf-model",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "finance",
+    "business"
+   ],
+   "repo": "anthropics__financial-services"
+  },
+  {
+   "src": "anthropics__financial-services/plugins/agent-plugins/market-researcher/skills/comps-analysis",
+   "name": "comps-analysis",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "finance",
+    "business"
+   ],
+   "repo": "anthropics__financial-services"
+  },
+  {
+   "src": "anthropics__financial-services/plugins/agent-plugins/earnings-reviewer/skills/audit-xls",
+   "name": "audit-xls",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "finance",
+    "business"
+   ],
+   "repo": "anthropics__financial-services"
+  },
+  {
+   "src": "anthropics__financial-services/plugins/vertical-plugins/financial-analysis/skills/clean-data-xls",
+   "name": "clean-data-xls",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "finance",
+    "business"
+   ],
+   "repo": "anthropics__financial-services"
+  },
+  {
+   "src": "anthropics__financial-services/plugins/agent-plugins/earnings-reviewer/skills/earnings-analysis",
+   "name": "earnings-analysis",
+   "tier": "T0",
+   "license": "Apache-2.0",
+   "tags": [
+    "finance",
+    "business"
+   ],
+   "repo": "anthropics__financial-services"
+  },
+  {
+   "src": "homeassistant-ai__skills/skills/home-assistant-best-practices",
+   "name": "home-assistant-best-practices",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "smart-home",
+    "personal"
+   ],
+   "repo": "homeassistant-ai__skills"
+  },
+  {
+   "src": "cyberkaida__reverse-engineering-assistant/ReVa/skills/binary-triage",
+   "name": "binary-triage",
+   "tier": "T1",
+   "license": "Apache-2.0",
+   "tags": [
+    "security",
+    "reverse-engineering"
+   ],
+   "repo": "cyberkaida__reverse-engineering-assistant"
+  },
+  {
+   "src": "cyberkaida__reverse-engineering-assistant/ReVa/skills/reverse-engineering",
+   "name": "reverse-engineering",
+   "tier": "T1",
+   "license": "Apache-2.0",
+   "tags": [
+    "security",
+    "reverse-engineering"
+   ],
+   "repo": "cyberkaida__reverse-engineering-assistant"
+  },
+  {
+   "src": "cyberkaida__reverse-engineering-assistant/ReVa/skills/verifying-findings",
+   "name": "verifying-findings",
+   "tier": "T1",
+   "license": "Apache-2.0",
+   "tags": [
+    "security",
+    "reverse-engineering"
+   ],
+   "repo": "cyberkaida__reverse-engineering-assistant"
+  },
+  {
+   "src": "cyberkaida__reverse-engineering-assistant/ReVa/skills/deep-analysis",
+   "name": "deep-analysis",
+   "tier": "T1",
+   "license": "Apache-2.0",
+   "tags": [
+    "security",
+    "reverse-engineering"
+   ],
+   "repo": "cyberkaida__reverse-engineering-assistant"
+  },
+  {
+   "src": "yusufkaraaslan__Skill_Seekers/distribution/claude-plugin/skills/skill-builder",
+   "name": "skill-builder",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "skills",
+    "docs"
+   ],
+   "repo": "yusufkaraaslan__Skill_Seekers"
+  },
+  {
+   "src": "bevibing__tutor-skills/skills/tutor",
+   "name": "tutor",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "education"
+   ],
+   "repo": "bevibing__tutor-skills"
+  },
+  {
+   "src": "bevibing__tutor-skills/skills/tutor-setup",
+   "name": "tutor-setup",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "education"
+   ],
+   "repo": "bevibing__tutor-skills"
+  },
+  {
+   "src": "Orchestra-Research__AI-Research-SKILLs/20-ml-paper-writing/academic-plotting",
+   "name": "academic-plotting",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "research",
+    "ml"
+   ],
+   "repo": "Orchestra-Research__AI-Research-SKILLs"
+  },
+  {
+   "src": "Orchestra-Research__AI-Research-SKILLs/21-research-ideation/brainstorming-research-ideas",
+   "name": "brainstorming-research-ideas",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "research",
+    "ml"
+   ],
+   "repo": "Orchestra-Research__AI-Research-SKILLs"
+  },
+  {
+   "src": "Orchestra-Research__AI-Research-SKILLs/21-research-ideation/creative-thinking-for-research",
+   "name": "creative-thinking-for-research",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "research",
+    "ml"
+   ],
+   "repo": "Orchestra-Research__AI-Research-SKILLs"
+  },
+  {
+   "src": "Orchestra-Research__AI-Research-SKILLs/11-evaluation/lm-evaluation-harness",
+   "name": "evaluating-llms-harness",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "research",
+    "ml"
+   ],
+   "repo": "Orchestra-Research__AI-Research-SKILLs"
+  },
+  {
+   "src": "Orchestra-Research__AI-Research-SKILLs/06-post-training/trl-fine-tuning",
+   "name": "fine-tuning-with-trl",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "research",
+    "ml"
+   ],
+   "repo": "Orchestra-Research__AI-Research-SKILLs"
+  },
+  {
+   "src": "Orchestra-Research__AI-Research-SKILLs/12-inference-serving/llama-cpp",
+   "name": "llama-cpp",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "research",
+    "ml"
+   ],
+   "repo": "Orchestra-Research__AI-Research-SKILLs"
+  },
+  {
+   "src": "Orchestra-Research__AI-Research-SKILLs/15-rag/faiss",
+   "name": "faiss",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "research",
+    "ml"
+   ],
+   "repo": "Orchestra-Research__AI-Research-SKILLs"
+  },
+  {
+   "src": "mattpocock__skills/skills/productivity/grill-me",
+   "name": "grill-me",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "software",
+    "process"
+   ],
+   "repo": "mattpocock__skills"
+  },
+  {
+   "src": "mattpocock__skills/skills/engineering/to-spec",
+   "name": "to-spec",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "software",
+    "process"
+   ],
+   "repo": "mattpocock__skills"
+  },
+  {
+   "src": "mattpocock__skills/skills/productivity/handoff",
+   "name": "handoff",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "software",
+    "process"
+   ],
+   "repo": "mattpocock__skills"
+  },
+  {
+   "src": "mattpocock__skills/skills/engineering/improve-codebase-architecture",
+   "name": "improve-codebase-architecture",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "software",
+    "process"
+   ],
+   "repo": "mattpocock__skills"
+  },
+  {
+   "src": "mattpocock__skills/skills/misc/git-guardrails-claude-code",
+   "name": "git-guardrails-claude-code",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "software",
+    "process"
+   ],
+   "repo": "mattpocock__skills"
+  },
+  {
+   "src": "mattpocock__skills/skills/misc/setup-pre-commit",
+   "name": "setup-pre-commit",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "software",
+    "process"
+   ],
+   "repo": "mattpocock__skills"
+  },
+  {
+   "src": "mattpocock__skills/skills/productivity/writing-for-agents",
+   "name": "writing-for-agents",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "software",
+    "process"
+   ],
+   "repo": "mattpocock__skills"
+  },
+  {
+   "src": "obra__superpowers/skills/subagent-driven-development",
+   "name": "subagent-driven-development",
+   "tier": "T2",
+   "license": "MIT",
+   "tags": [
+    "software",
+    "process"
+   ],
+   "repo": "obra__superpowers"
+  },
+  {
+   "src": "obra__superpowers/skills/executing-plans",
+   "name": "executing-plans",
+   "tier": "T2",
+   "license": "MIT",
+   "tags": [
+    "software",
+    "process"
+   ],
+   "repo": "obra__superpowers"
+  },
+  {
+   "src": "obra__superpowers/skills/dispatching-parallel-agents",
+   "name": "dispatching-parallel-agents",
+   "tier": "T2",
+   "license": "MIT",
+   "tags": [
+    "software",
+    "process"
+   ],
+   "repo": "obra__superpowers"
+  },
+  {
+   "src": "obra__superpowers/skills/requesting-code-review",
+   "name": "requesting-code-review",
+   "tier": "T2",
+   "license": "MIT",
+   "tags": [
+    "software",
+    "process"
+   ],
+   "repo": "obra__superpowers"
+  },
+  {
+   "src": "obra__superpowers/skills/receiving-code-review",
+   "name": "receiving-code-review",
+   "tier": "T2",
+   "license": "MIT",
+   "tags": [
+    "software",
+    "process"
+   ],
+   "repo": "obra__superpowers"
+  },
+  {
+   "src": "obra__superpowers/skills/finishing-a-development-branch",
+   "name": "finishing-a-development-branch",
+   "tier": "T2",
+   "license": "MIT",
+   "tags": [
+    "software",
+    "process"
+   ],
+   "repo": "obra__superpowers"
+  },
+  {
+   "src": "obra__superpowers/skills/using-git-worktrees",
+   "name": "using-git-worktrees",
+   "tier": "T2",
+   "license": "MIT",
+   "tags": [
+    "software",
+    "process"
+   ],
+   "repo": "obra__superpowers"
+  },
+  {
+   "src": "Graphify-Labs__graphify/skills/graphify",
+   "name": "graphify",
+   "tier": "T1",
+   "license": "Apache-2.0",
+   "tags": [
+    "software",
+    "knowledge-graph"
+   ],
+   "repo": "Graphify-Labs__graphify"
+  },
+  {
+   "src": "petergyang__no-ai-slop/skills/no-ai-slop",
+   "name": "no-ai-slop",
+   "tier": "T1",
+   "license": "MIT",
+   "tags": [
+    "writing"
+   ],
+   "repo": "petergyang__no-ai-slop"
+  }
+ ]
+}

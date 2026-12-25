@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "keel-cm": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/keel-cm",
+      "args": [],
+      "env": {"KEEL_HOME": "${KEEL_HOME:-}"}
+    }
+  }
+}

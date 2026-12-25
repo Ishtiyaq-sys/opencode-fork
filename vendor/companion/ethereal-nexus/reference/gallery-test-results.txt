@@ -1,0 +1,1 @@
+PASS: 17 embedded PNGs byte-identical to source; all decoded with Pillow and rendered in offline Chromium; collapse/expand and mobile layout passed.

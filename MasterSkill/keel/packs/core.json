@@ -1,0 +1,167 @@
+{
+ "_comment": "Curated approvals. source is relative to research/repos. Decisions follow docs/ARCHITECTURE.md section 11 (one owner per domain, using-superpowers excluded).",
+ "skills": [
+  {
+   "src": "obra__superpowers/skills/systematic-debugging",
+   "name": "systematic-debugging",
+   "domains": [
+    "process.debugging"
+   ],
+   "provides": [
+    "debugging",
+    "root-cause"
+   ],
+   "triggers": [
+    "bug",
+    "failing test",
+    "intermittent",
+    "crash",
+    "root cause"
+   ]
+  },
+  {
+   "src": "obra__superpowers/skills/test-driven-development",
+   "name": "test-driven-development",
+   "domains": [
+    "process.testing"
+   ],
+   "provides": [
+    "testing",
+    "tdd"
+   ],
+   "triggers": [
+    "write tests first",
+    "tdd",
+    "failing test then implementation"
+   ]
+  },
+  {
+   "src": "obra__superpowers/skills/verification-before-completion",
+   "name": "verification-before-completion",
+   "domains": [],
+   "provides": [
+    "verification"
+   ],
+   "triggers": [
+    "before claiming done",
+    "prove it works"
+   ]
+  },
+  {
+   "src": "obra__superpowers/skills/writing-plans",
+   "name": "writing-plans",
+   "domains": [
+    "process.planning"
+   ],
+   "provides": [
+    "planning"
+   ],
+   "triggers": [
+    "implementation plan",
+    "step by step plan"
+   ]
+  },
+  {
+   "src": "obra__superpowers/skills/brainstorming",
+   "name": "brainstorming",
+   "domains": [
+    "process.design-exploration"
+   ],
+   "provides": [
+    "design",
+    "planning"
+   ],
+   "triggers": [
+    "explore options",
+    "design before building"
+   ]
+  },
+  {
+   "src": "blader__humanizer",
+   "name": "humanizer",
+   "domains": [
+    "prose.style"
+   ],
+   "provides": [
+    "writing",
+    "editing"
+   ],
+   "triggers": [
+    "sounds like AI",
+    "humanize",
+    "rewrite naturally",
+    "remove AI tells"
+   ]
+  },
+  {
+   "src": "pbakaus__impeccable/plugin/skills/impeccable",
+   "name": "impeccable",
+   "domains": [
+    "ui.visual-system"
+   ],
+   "provides": [
+    "web",
+    "design",
+    "ui"
+   ],
+   "conflicts": [
+    "skill/design-taste-frontend",
+    "skill/frontend-design"
+   ],
+   "triggers": [
+    "landing page",
+    "polish the UI",
+    "typography",
+    "design critique"
+   ]
+  },
+  {
+   "src": "Leonxlnx__taste-skill/skills/taste-skill",
+   "name": "design-taste-frontend",
+   "domains": [
+    "ui.visual-system"
+   ],
+   "provides": [
+    "web",
+    "design",
+    "ui"
+   ],
+   "conflicts": [
+    "skill/impeccable",
+    "skill/frontend-design"
+   ],
+   "triggers": [
+    "art direction",
+    "reference screenshots",
+    "design taste"
+   ]
+  },
+  {
+   "src": "anthropics__claude-plugins-official/plugins/frontend-design/skills/frontend-design",
+   "name": "frontend-design",
+   "domains": [
+    "ui.visual-system"
+   ],
+   "provides": [
+    "web",
+    "design",
+    "ui"
+   ],
+   "conflicts": [
+    "skill/impeccable",
+    "skill/design-taste-frontend"
+   ],
+   "triggers": [
+    "build a distinctive frontend",
+    "web component",
+    "html css"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "id": "skill/using-superpowers",
+   "reason": "mandates invoking a skill at 1% chance before any response; contradicts the direct-path requirement"
+  }
+ ]
+}

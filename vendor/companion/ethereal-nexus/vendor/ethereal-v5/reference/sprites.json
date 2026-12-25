@@ -1,0 +1,641 @@
+{
+  "lineup": [
+    {
+      "name": "ETHEREAL",
+      "color": "#a4d4c6",
+      "lines": [
+        "   ▄████▄   ",
+        " ▄██▀  ▀██▄ ",
+        " ██ ▪  ▪ ██ ",
+        " ▀██▄▄▄▄██▀ ",
+        "   ▀████▄   ",
+        "      ▀██▄  "
+      ],
+      "description": ""
+    },
+    {
+      "name": "WRAITH",
+      "color": "#b3b9d3",
+      "lines": [
+        "    ▄██▄    ",
+        "  ▄██████▄  ",
+        " ██▀ ▪▪ ▀██ ",
+        "▐████▄▄████▌",
+        "██▀ ▀██▀ ▀██",
+        "▀     ▀    ▀"
+      ],
+      "description": ""
+    },
+    {
+      "name": "SERAPH",
+      "color": "#dfd3ae",
+      "lines": [
+        "    ▀▀▀▀    ",
+        "    ▄██▄    ",
+        "▄▄▄██▪▪██▄▄▄",
+        "▀██████████▀",
+        " ▄█▀▐██▌▀█▄ ",
+        "     ▀▀     "
+      ],
+      "description": ""
+    },
+    {
+      "name": "VESPER",
+      "color": "#c2a8e4",
+      "lines": [
+        "  ▄█████▄  ",
+        " ██▀    ▀█ ",
+        "██    ▪  ▀ ",
+        "██       ▄ ",
+        " ▀██▄▄▄██▀ ",
+        "   ▀██▀    "
+      ],
+      "description": ""
+    },
+    {
+      "name": "RELIC",
+      "color": "#d0d0bb",
+      "lines": [
+        "   ▄████▄   ",
+        " ▄██▀▀▀▀██▄ ",
+        " ██ ▣  ▪ ██ ",
+        " ▀██▄▾▄██▀  ",
+        "   █ █ █    ",
+        "   ▀▀▀▀▀    "
+      ],
+      "description": ""
+    },
+    {
+      "name": "AEON",
+      "color": "#9dbfdc",
+      "lines": [
+        "   ▄████▄   ",
+        " ▄█▀    ▀█▄ ",
+        " █▌  ▄▄  ▐█ ",
+        " █▌  ██  ▐█ ",
+        " ▀█▄    ▄█▀ ",
+        "   ▀████▀   "
+      ],
+      "description": ""
+    }
+  ],
+  "evolution": [
+    {
+      "name": "01 · Origin",
+      "color": "#6d9890",
+      "lines": [
+        "   ▄▄   ",
+        "  ▐██▌  ",
+        "   ▀▀   "
+      ],
+      "description": "A dormant energy core."
+    },
+    {
+      "name": "02 · Awakening",
+      "color": "#8db9ad",
+      "lines": [
+        "  ▄██▄  ",
+        " ██▪▪██ ",
+        "  ▀██▀  ",
+        "    ▀▄  "
+      ],
+      "description": "Develops eyes and basic consciousness."
+    },
+    {
+      "name": "03 · Manifestation",
+      "color": "#a4d4c6",
+      "lines": [
+        "  ▄████▄  ",
+        " ██▀  ▀██ ",
+        " ██ ▪▪ ██ ",
+        "  ▀████▀  ",
+        "     ▀█▄  "
+      ],
+      "description": "Acquires its recognizable physical identity."
+    },
+    {
+      "name": "04 · Adaptation",
+      "color": "#a7ced5",
+      "lines": [
+        " ▄  ▄██▄  ▄ ",
+        " ▀███▪▪███▀ ",
+        "    ▀██▀    ",
+        "  ▄▀ ██ ▀▄  ",
+        "  ▀  ▀▀  ▀  "
+      ],
+      "description": "Develops temporary limbs and sensory appendages."
+    },
+    {
+      "name": "05 · Neural expansion",
+      "color": "#b0badf",
+      "lines": [
+        " ▄▀ ▄██▄ ▀▄ ",
+        " █▄██▪▪██▄█ ",
+        "   ▀████▀   ",
+        " ▄▀  ██  ▀▄ ",
+        " ▀   ▀▀   ▀ "
+      ],
+      "description": "Adds external processing structures."
+    },
+    {
+      "name": "06 · Distributed mind",
+      "color": "#b7a7df",
+      "lines": [
+        "   ▄████▄   ",
+        " ▄██ ▪▪ ██▄ ",
+        "  ▀██████▀  ",
+        "  ▄  ██  ▄  ",
+        " ▐█▌▐██▌▐█▌ ",
+        "  ▀  ▀▀  ▀  "
+      ],
+      "description": "Supports independent child organisms."
+    },
+    {
+      "name": "07 · Guardian",
+      "color": "#abcbdc",
+      "lines": [
+        "  ▄██████▄  ",
+        " █▀ ▄██▄ ▀█ ",
+        "▐█ ██▪▪██ █▌",
+        " █▄ ▀██▀ ▄█ ",
+        "  ▀██████▀  "
+      ],
+      "description": "Deploys an external protective shell."
+    },
+    {
+      "name": "08 · Ascendant",
+      "color": "#c2c2e6",
+      "lines": [
+        " ▄  ▄██▄  ▄ ",
+        " ██▄█▪▪█▄██ ",
+        " ▀████████▀ ",
+        "▄█▀ ▐██▌ ▀█▄",
+        "▀   ▐██▌   ▀"
+      ],
+      "description": "Develops additional neural pathways and appendages."
+    },
+    {
+      "name": "09 · Transcendence",
+      "color": "#d2cfed",
+      "lines": [
+        " ▪ ▄ ▄▄ ▄ ▪ ",
+        " ▀█▄████▄█▀ ",
+        "██▀ ▪  ▪ ▀██",
+        " █▄██████▄█ ",
+        " ▀█▀▐██▌▀█▀ ",
+        "     ▀▀     "
+      ],
+      "description": "Develops a crown and multiple energy structures."
+    },
+    {
+      "name": "10 · Singularity",
+      "color": "#d9ece6",
+      "lines": [
+        "  ▄  ▄█▄  ▄  ",
+        " ▀██▄███▄██▀ ",
+        "▄██▀ ▪ ▪ ▀██▄",
+        " ███▄ ▄▄ ▄███ ",
+        "▄▀▀████████▀▀▄",
+        "▀  ▐██████▌  ▀",
+        "  ▄▀ ▐██▌ ▀▄  ",
+        "      ▀▀      "
+      ],
+      "description": "The most elaborate physical form."
+    }
+  ],
+  "stage10": [
+    {
+      "name": "ETHEREAL",
+      "color": "#a4d4c6",
+      "lines": [
+        " ▄   ▄██▄   ▄ ",
+        " ▀█▄██████▄█▀ ",
+        "▄▄██▀ ▪▪ ▀██▄▄",
+        "▀███▄    ▄███▀",
+        "  ▀████████▀  ",
+        "▄█▀  ▐██▌  ▀█▄",
+        "▀    ▐██▌    ▀",
+        "      ▀█▄     ",
+        "        ▀     "
+      ],
+      "description": "Omni-organism"
+    },
+    {
+      "name": "WRAITH",
+      "color": "#b3b9d3",
+      "lines": [
+        " ▄    ▄██▄    ▄ ",
+        " ██▄████████▄██ ",
+        " ███▀ ▪  ▪ ▀███ ",
+        "█████▄    ▄█████",
+        "██▀██████████▀██",
+        "█ ▄█▀████▀█▄ █",
+        "▀ ▀  ▐██▌  ▀ ▀",
+        "     ▐██▌      ",
+        "      ▀▀       "
+      ],
+      "description": "Dark sovereign"
+    },
+    {
+      "name": "SERAPH",
+      "color": "#e3d8ac",
+      "lines": [
+        "   ▀▀▀▀▀▀▀▀   ",
+        " ▄    ▄██▄    ▄ ",
+        " ███▄██▪▪██▄███ ",
+        "▄▄▀██████████▀▄▄",
+        "██▄▀████████▀▄██",
+        "▀▀ ▄▀▐████▌▀▄ ▀▀",
+        "  ▀  ▐████▌  ▀  ",
+        "      ▐██▌      ",
+        "       ▀▀       "
+      ],
+      "description": "Celestial sovereign"
+    },
+    {
+      "name": "VESPER",
+      "color": "#c2a8e4",
+      "lines": [
+        "   ▄██████▄   ",
+        " ▄██▀    ▀██▄ ",
+        "▄██▀   ▄▄   ▀ ",
+        "██    ▐██▌    ",
+        "██  ▪  ▀▀     ",
+        "▀██▄     ▄██▄ ",
+        "  ▀████████▀  ",
+        " ▄▀  ▐██▌  ▀▄ ",
+        "     ▀▀       "
+      ],
+      "description": "Infinite crescent"
+    },
+    {
+      "name": "RELIC",
+      "color": "#d0d0bb",
+      "lines": [
+        " ▄   ▄██▄   ▄ ",
+        " ██▄██████▄██ ",
+        "▄███▀ ▣▪ ▀███▄",
+        "██▐██▄ ▾▄██▌██",
+        "▀█▄ ▀████▀ ▄█▀",
+        " ▐█ ▐█╫╫█▌ █▌ ",
+        " ▐█  ▀▀▀▀  █▌ ",
+        " ▀▀ ▄████▄ ▀▀ ",
+        "    ▀████▀    "
+      ],
+      "description": "Ancient machine god"
+    },
+    {
+      "name": "AEON",
+      "color": "#a5c9e4",
+      "lines": [
+        "    ▄████▄    ",
+        " ▄██▀    ▀██▄ ",
+        "▄█▀ ▄████▄ ▀█▄",
+        "█▌ █▀ ▄▄ ▀█ ▐█",
+        "█▌ █ ▐██▌ █ ▐█",
+        "▀█▄▀█▄▀▀▄█▀▄█▀",
+        " ▀██▄▀▀▀▀▄██▀ ",
+        "   ▀██████▀   ",
+        "       ▪      "
+      ],
+      "description": "Living singularity"
+    }
+  ],
+  "compaction": [
+    {
+      "name": "01 · Full context",
+      "color": "#9faee3",
+      "lines": [
+        "  ▄  ▄████▄  ▄  ",
+        "  ▀███▪▪███▀  ",
+        "     ▀████▀     ",
+        "  ▄▀  ▐██▌  ▀▄  ",
+        "  ▀    ▀▀    ▀  "
+      ],
+      "description": ""
+    },
+    {
+      "name": "02 · Retract appendages",
+      "color": "#9faee3",
+      "lines": [
+        "  ▪  ▄████▄  ▪  ",
+        "    ██▪▪██     ",
+        "  ▪  ▀██▀  ▪   ",
+        "     ▐██▌       ",
+        "      ▀▀        "
+      ],
+      "description": ""
+    },
+    {
+      "name": "03 · Pull information inward",
+      "color": "#9faee3",
+      "lines": [
+        " ▄   ▪    ▪   ▄ ",
+        "  ▀▄  ▄█▄  ▄▀  ",
+        " ▪  ▀▐███▌▀  ▪ ",
+        "  ▄▀  ▀█▀  ▀▄  ",
+        " ▀     ▪      ▀ "
+      ],
+      "description": ""
+    },
+    {
+      "name": "04 · Concentrated memory core",
+      "color": "#d4d9ff",
+      "lines": [
+        "               ",
+        "      ▄▄▄      ",
+        "     ▐███▌     ",
+        "      ▀▀▀      ",
+        "               "
+      ],
+      "description": ""
+    },
+    {
+      "name": "05 · Reconstruct from retained context",
+      "color": "#9faee3",
+      "lines": [
+        "     ▄████▄     ",
+        "   ▄██▀  ▀██▄   ",
+        "  ▐██ ▪  ▪ ██▌  ",
+        "   ▀████████▀   ",
+        "      ▀██▄      "
+      ],
+      "description": ""
+    }
+  ],
+  "children": [
+    {
+      "name": "WRAITH",
+      "color": "#87d5b0",
+      "lines": [
+        " ▄██▄ ",
+        "██▪▪██",
+        "▀████▀",
+        " ▀  ▀ "
+      ],
+      "description": "Implementation"
+    },
+    {
+      "name": "AEON",
+      "color": "#91bce9",
+      "lines": [
+        " ▄██▄ ",
+        "█▌▪ ▐█",
+        " ▀██▀ ",
+        "▪    ▪"
+      ],
+      "description": "Research"
+    },
+    {
+      "name": "SERAPH",
+      "color": "#e5d29a",
+      "lines": [
+        " ▀▀▀▀ ",
+        "▄██▪██▄",
+        "▀█████▀",
+        "  ▀▀  "
+      ],
+      "description": "Verification"
+    },
+    {
+      "name": "RELIC",
+      "color": "#dcb18b",
+      "lines": [
+        " ▄██▄ ",
+        "██▪▣██",
+        " ▀██▀ ",
+        "  ╫╫  "
+      ],
+      "description": "Recovery"
+    }
+  ],
+  "experimental": [
+    {
+      "name": "Hive consciousness",
+      "color": "#b6a8df",
+      "lines": [
+        "    ▄████▄    ",
+        "   ██▪  ▪██   ",
+        "    ▀████▀    ",
+        "  ▄   ██   ▄  ",
+        " ▐█▌ ▐██▌ ▐█▌ ",
+        "  ▀   ▀▀   ▀  "
+      ],
+      "description": "One organism separates into several coordinated entities."
+    },
+    {
+      "name": "Neural bloom",
+      "color": "#beaedf",
+      "lines": [
+        " ▄   ▄█▄   ▄ ",
+        " ▀█▄█████▄█▀ ",
+        "▄▄██ ▪ ▪ ██▄▄",
+        "▀███▄   ▄███▀",
+        " ▄▀▀█████▀▀▄ ",
+        "▀     ▀     ▀"
+      ],
+      "description": "External structures unfold like digital petals during complex reasoning."
+    },
+    {
+      "name": "Shadow traversal",
+      "color": "#a6aec7",
+      "lines": [
+        " ▄████▄       ",
+        " ██▪▪██ ▪     ",
+        " ▀████▀  ▄ ▪  ",
+        "    ▀██▄  ▀▄  ",
+        "       ▀  ▪ ▪ "
+      ],
+      "description": "Wraith dissolves into shadow blocks and materializes at another panel."
+    },
+    {
+      "name": "Celestial shield",
+      "color": "#e4d4a5",
+      "lines": [
+        "    ▀▀▀▀    ",
+        " ▄████████▄ ",
+        "██▀▄██▄ ▀██",
+        "██ ██▪▪██ ██",
+        "▀█▄▀████▀▄█▀",
+        "  ▀██████▀  "
+      ],
+      "description": "Seraph extends wings and forms a protective barrier."
+    },
+    {
+      "name": "Model reconstruction",
+      "color": "#a8bce4",
+      "lines": [
+        "   ▄████▄   ",
+        " ▄██ ▪▪ ██▄ ",
+        "  ▀██████▀  ",
+        "    ▐██▌    ",
+        " ▄▄  ▀▀  ▄▄ ",
+        " ▀▀      ▀▀ "
+      ],
+      "description": "Detaches its processing core and replaces it during model switching."
+    },
+    {
+      "name": "Memory orbit",
+      "color": "#91d2d4",
+      "lines": [
+        " ▄    ▪    ▄ ",
+        " ▀  ▄██▄   ▀ ",
+        "▪  ██▪▪██  ▪",
+        "   ▀████▀   ",
+        " ▄   ▀█▄   ▄ ",
+        " ▀    ▪    ▀ "
+      ],
+      "description": "Retrieved knowledge forms blocks that orbit the organism before absorption."
+    },
+    {
+      "name": "Agent fusion",
+      "color": "#a8d5be",
+      "lines": [
+        " ▄▄  ▄██▄  ▄▄ ",
+        " ▀▀▄██▪▪██▄▀▀ ",
+        "    ▀████▀    ",
+        " ▄▄   ██   ▄▄ ",
+        "  ▀▀▄▐██▌▄▀▀  "
+      ],
+      "description": "Multiple child organisms converge and reconstruct the parent."
+    },
+    {
+      "name": "Transcendence burst",
+      "color": "#d2b9ef",
+      "lines": [
+        " ▪ ▄  ▄  ▄ ▪ ",
+        "  ▀█▄██▄█▀  ",
+        "▄██▀ ▪▪ ▀██▄",
+        " ▀████████▀ ",
+        " ▄▀ ▐██▌ ▀▄ ",
+        "▪    ▀▀    ▪"
+      ],
+      "description": "A completed and validated evolution briefly releases energy blocks."
+    }
+  ],
+  "layout": [
+    {
+      "name": "Living workspace · floating parent",
+      "color": "#a4d4c6",
+      "lines": [
+        " ▄  ▄██▄  ▄ ",
+        " ▀███▪▪███▀ ",
+        "    ▀██▀    ",
+        "  ▄▀ ██ ▀▄  ",
+        "  ▀  ▀▀  ▀  "
+      ],
+      "description": ""
+    },
+    {
+      "name": "Advanced intelligence monitor",
+      "color": "#b8b0df",
+      "lines": [
+        "     ▪    ▄██▄    ▪     ",
+        "  ▄   ▄████████▄   ▄  ",
+        "  ▀██▄██▀ ▪▪ ▀██▄██▀  ",
+        "▄▄██▀████▄  ▄████▀██▄▄",
+        "▀▀    ▀████████▀    ▀▀",
+        "  ▄█▀   ▐████▌   ▀█▄  ",
+        "  ▀     ▐████▌     ▀  ",
+        "         ▀██▀         "
+      ],
+      "description": ""
+    },
+    {
+      "name": "Child network · parent",
+      "color": "#b9addf",
+      "lines": [
+        "  ▄████▄  ",
+        " ██▀  ▀██ ",
+        "▄██ ▪▪ ██▄",
+        "▀████████▀",
+        "   ▐██▌   ",
+        "    ▀▀    "
+      ],
+      "description": ""
+    },
+    {
+      "name": "Child network · Aeon",
+      "color": "#91bce9",
+      "lines": [
+        " ▄██▄ ",
+        "█▌◎▐█",
+        " ▀██▀ ",
+        " ▪  ▪ "
+      ],
+      "description": ""
+    },
+    {
+      "name": "Child network · Seraph",
+      "color": "#e4d19a",
+      "lines": [
+        " ▀▀▀▀ ",
+        "▄██▪▪██▄",
+        "▀██████▀",
+        "  ▀▀  "
+      ],
+      "description": ""
+    },
+    {
+      "name": "Child network · sleeping Relic",
+      "color": "#8b969e",
+      "lines": [
+        " ▄██▄ ",
+        "██──██",
+        " ▀██▀ ",
+        "  ╫╫  "
+      ],
+      "description": ""
+    },
+    {
+      "name": "Child network · Wraith",
+      "color": "#87d5b0",
+      "lines": [
+        " ▄██▄ ",
+        "██▪▪██",
+        "▀████▀",
+        " ▀  ▀ "
+      ],
+      "description": ""
+    },
+    {
+      "name": "Child network diagram parent",
+      "color": "#a4d4c6",
+      "lines": [
+        "    ▄████▄    ",
+        " ▄██▀    ▀██▄ ",
+        " ██  ▪  ▪  ██ ",
+        " ▀██████████▀ ",
+        "    ▀████▀    ",
+        "      ▐█▌     "
+      ],
+      "description": ""
+    }
+  ],
+  "theme": [
+    {
+      "name": "Theme preview",
+      "color": "#a4d4c6",
+      "lines": [
+        "  ▄████▄  ",
+        " ██▀  ▀██ ",
+        " ██ ▪▪ ██ ",
+        " ▀██████▀ ",
+        "    ▀██▄  "
+      ],
+      "description": ""
+    }
+  ],
+  "task": [
+    {
+      "name": "Task color indicator",
+      "color": "#86d7b3",
+      "lines": [
+        "▄██▄",
+        "██▪▪██",
+        "▀████▀"
+      ],
+      "description": ""
+    }
+  ]
+}

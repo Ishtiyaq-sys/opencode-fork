@@ -1,0 +1,15 @@
+# Validation performed for this handoff
+
+- Node v22.16.0: 23 Nexus test cases passed. Covers DAG editing, 1/2/3/5/10/32/128/512/2000 nodes across all views, stable IDs, stale revisions, session isolation, compaction, verification, render bounds, motion samples, host mock adapter, no optimistic graph mutation, command parsing, timer cleanup.
+- Canonical parent geometry: 3,600 sampled exact comparisons with original V5.1 `transform` (6 skins × 10 levels × 20 activities × 3 times).
+- Palette: 2,880 exact comparisons (12 themes × 6 skins × 20 activities × 2 modes).
+- Motion laboratory: 4,104 valid sampled frames (6 skins × 57 distinct motions/activities/experiments × 3 levels × 4 times). All 30 named physical behaviors have code; sampled animated differences except intentional quiet waiting fallback. Atlas contains 342 snapshots (one per skin and distinct choice).
+- Original V5.1 24 Node regression tests passed; vendored 74 files byte-for-byte equal to original archive. Its prior reference tests and evidence retained.
+- TypeScript strict declaration consumer passed with installed tsc. This is a declaration consumer check, not full strict analysis of all JavaScript implementation.
+- Chromium/Playwright executed the bundled preview injected as HTML; direct browser navigation was blocked by sandbox administrator. Tested 1/2/5/12/50 nodes, three views, queued live insert, circular dependency rejection, simulated recovery and completion, historical replay, zoom/fit, theme, animation controls, reduced motion, ASCII and narrow width. No JS errors observed. Screenshots are actual rendered preview output. Pointer drag/follow are implemented; not covered by the automated browser suite.
+- PTY test exercised actual terminal view switching, queued edit command, inspection, lab, skin/level controls, exit and terminal reset. Noninteractive ASCII 1/2/12 nodes had no escape sequences.
+- Benchmark `benchmark.txt` records CPU compose time for 1 to 2000 nodes, synthetic active agents. Not native OpenTUI/UI throughput or host end-to-end performance.
+- Live host acceptance is NOT run: user's fork source/event contracts, actual tasks, persistence/permission workflow, installed OpenTUI and terminal font unavailable. No actual LLM agents invoked. Full scene physical choreography is available in the laboratory; local gesture overlays and real event-based movement are available for workflow. Nested worlds/multiverse/ghost alternatives and full obstacle avoidance remain design directions, not certified production functionality.
+
+## V2.1.1 visual-reference repair
+All 17 original PNGs decoded successfully and were embedded byte-for-byte in the offline `visual-gallery.html`. Chromium rendered all 17 images in offline mode using injected HTML; mobile layout and expand/collapse controls passed. The original 23 Nexus and 24 Ethereal tests passed again. No renderer, character, palette, motion, workflow engine or vendored companion code was changed. This repair avoids dependence on the chat image viewer; the chat application's own attachment delivery cannot be verified or repaired from the package.

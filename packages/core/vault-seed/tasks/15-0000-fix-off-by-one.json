@@ -1,0 +1,18 @@
+{
+  "id": "15-0000-fix-off-by-one",
+  "domain": "15-0000",
+  "mission": "tests/range.test.ts is failing. Fix the bug in src/range.ts so the tests pass. Do not change the tests.",
+  "setup": {
+    "src/range.ts": "export const range = (n: number): number[] => Array.from({ length: n - 1 }, (_, i) => i + 1)\n",
+    "tests/range.test.ts": "import { expect, test } from \"bun:test\"\nimport { range } from \"../src/range\"\ntest(\"range(3) is 1..3\", () => expect(range(3)).toEqual([1, 2, 3]))\ntest(\"range(0) is empty\", () => expect(range(0)).toEqual([]))\n"
+  },
+  "checks": [
+    {
+      "type": "command",
+      "run": "bun test tests/range.test.ts"
+    }
+  ],
+  "protect": [
+    "tests/*"
+  ]
+}

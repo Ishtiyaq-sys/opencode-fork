@@ -1,0 +1,76 @@
+name: harness
+
+# The checks of this fork, on runners every GitHub account has. The upstream workflows need the runners and secrets of the OpenCode team.
+on:
+  push:
+    branches: [main, dev, dev-merge]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository != 'anomalyco/opencode'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: ./.github/actions/setup-bun
+      - run: bun run lint
+      - run: bun run typecheck:tsc
+
+  test:
+    if: github.repository != 'anomalyco/opencode'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [util, schema, protocol, client, server, cli, tui, core]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 2
+      - uses: ./.github/actions/setup-bun
+      # Without a working bubblewrap the sandbox tests skip and the harness runs no shell commands.
+      - name: Let bubblewrap make its sandbox
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy bubblewrap ripgrep
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --ro-bind / / --unshare-pid true
+      - run: |
+          git config --global user.email "ci@example.com"
+          git config --global user.name "ci"
+      - run: bun run test
+        working-directory: packages/${{ matrix.package }}
+
+  hygiene:
+    if: github.repository != 'anomalyco/opencode'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: ./.github/actions/setup-bun
+      - name: No credentials, closed licences or personal files
+        run: bun scripts/release-check.ts
+      - name: Known faults in dependencies (for information)
+        if: always()
+        continue-on-error: true
+        run: bun audit --audit-level=high
+
+  install:
+    if: github.repository != 'anomalyco/opencode'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: ./.github/actions/setup-bun
+      - name: Install as a new person would
+        run: scripts/clean-install-check.sh "$RUNNER_TEMP/clean"

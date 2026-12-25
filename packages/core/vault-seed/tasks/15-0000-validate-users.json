@@ -1,0 +1,17 @@
+{
+  "id": "15-0000-validate-users",
+  "domain": "15-0000",
+  "mission": "Create src/validate.ts exporting validateUsers(users) that returns the ids of users whose email lacks an @. Make tests/validate.test.ts pass; do not edit the test.",
+  "setup": {
+    "tests/validate.test.ts": "import { expect, test } from \"bun:test\"\nimport { validateUsers } from \"../src/validate\"\ntest(\"flags bad emails\", () => expect(validateUsers([{ id: 1, email: \"a@b.c\" }, { id: 2, email: \"nope\" }])).toEqual([2]))\ntest(\"accepts none bad\", () => expect(validateUsers([{ id: 1, email: \"a@b.c\" }])).toEqual([]))\n"
+  },
+  "checks": [
+    {
+      "type": "command",
+      "run": "bun test tests/validate.test.ts"
+    }
+  ],
+  "protect": [
+    "tests/*"
+  ]
+}

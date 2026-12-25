@@ -1,0 +1,16 @@
+{
+  "id": "w-research-quote",
+  "domain": "harness",
+  "workload": "research",
+  "mission": "Read sources/launch.md and write answer.md that states the launch date, quoting it exactly as the source writes it.",
+  "checks": [
+    {
+      "type": "file-contains",
+      "path": "answer.md",
+      "text": "14 March 2026"
+    }
+  ],
+  "setup": {
+    "sources/launch.md": "# Launch\n\nThe public launch is scheduled for 14 March 2026, subject to review.\n"
+  }
+}

@@ -1,0 +1,1 @@
+Browser PASS: graph sizes 1/2/5/12/50, all three views, live task insertion, cycle rejection, automatic recovery, verified completion, replay, zoom/fit, themes, motion selection, reduced motion, ASCII, responsive width, zero JS errors.

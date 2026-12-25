@@ -1,0 +1,12 @@
+{
+  "name": "keel",
+  "version": "0.1.0",
+  "description": "Keel: deterministic capability registry, skill gate, task contracts and verification on top of native Claude Code.",
+  "hooks": [
+    "./hooks/hooks.json"
+  ],
+  "author": {
+    "name": "Keel contributors"
+  },
+  "license": "MIT"
+}

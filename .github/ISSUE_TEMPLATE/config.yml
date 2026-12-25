@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: OpenCode without the harness
+    url: https://github.com/anomalyco/opencode/issues
+    about: For faults that are also in the original OpenCode.

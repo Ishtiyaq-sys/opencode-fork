@@ -1,0 +1,152 @@
+
+> ethereal-nexus@2.1.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: 1, 2, 3, 5, 10, 32, 128, 512 and 2000 nodes in all three views
+ok 1 - 1, 2, 3, 5, 10, 32, 128, 512 and 2000 nodes in all three views
+  ---
+  duration_ms: 37.560431
+  type: 'test'
+  ...
+# Subtest: all graph layouts support arbitrary disconnected roots, no hardcoded plan
+ok 2 - all graph layouts support arbitrary disconnected roots, no hardcoded plan
+  ---
+  duration_ms: 0.337581
+  type: 'test'
+  ...
+# Subtest: invalid graph, duplicates, self, dangling, cycle rejected
+ok 3 - invalid graph, duplicates, self, dangling, cycle rejected
+  ---
+  duration_ms: 0.470719
+  type: 'test'
+  ...
+# Subtest: atomic graph creation and delete rewiring
+ok 4 - atomic graph creation and delete rewiring
+  ---
+  duration_ms: 0.563166
+  type: 'test'
+  ...
+# Subtest: cycle, active edits and orphaned delivery rejected atomically
+ok 5 - cycle, active edits and orphaned delivery rejected atomically
+  ---
+  duration_ms: 0.665668
+  type: 'test'
+  ...
+# Subtest: session isolation, stale revisions, bounded history
+ok 6 - session isolation, stale revisions, bounded history
+  ---
+  duration_ms: 0.464439
+  type: 'test'
+  ...
+# Subtest: invalid agent endpoints, unknown transfers and unsafe text
+ok 7 - invalid agent endpoints, unknown transfers and unsafe text
+  ---
+  duration_ms: 1.258889
+  type: 'test'
+  ...
+# Subtest: camera transform roundtrip and path endpoints
+ok 8 - camera transform roundtrip and path endpoints
+  ---
+  duration_ms: 1.196857
+  type: 'test'
+  ...
+# Subtest: drag overrides do not mutate graph
+ok 9 - drag overrides do not mutate graph
+  ---
+  duration_ms: 0.467785
+  type: 'test'
+  ...
+# Subtest: canonical parent frames unchanged across every skin, level, activity
+ok 10 - canonical parent frames unchanged across every skin, level, activity
+  ---
+  duration_ms: 1112.199722
+  type: 'test'
+  ...
+# Subtest: all 12 palettes reused exactly
+ok 11 - all 12 palettes reused exactly
+  ---
+  duration_ms: 161.261463
+  type: 'test'
+  ...
+# Subtest: motion lab: every skin, behavior, stage and sampled time is valid
+ok 12 - motion lab: every skin, behavior, stage and sampled time is valid
+  ---
+  duration_ms: 639.801982
+  type: 'test'
+  ...
+# Subtest: all 30 physical behaviors have non-identical time samples (except static fallback)
+ok 13 - all 30 physical behaviors have non-identical time samples (except static fallback)
+  ---
+  duration_ms: 4.503496
+  type: 'test'
+  ...
+# Subtest: compaction remains at core until validated commit, failed operation not success
+ok 14 - compaction remains at core until validated commit, failed operation not success
+  ---
+  duration_ms: 0.744996
+  type: 'test'
+  ...
+# Subtest: simulated recovery branch, retries, handoff and fusion
+ok 15 - simulated recovery branch, retries, handoff and fusion
+  ---
+  duration_ms: 2.569004
+  type: 'test'
+  ...
+# Subtest: 1 node and 2 nodes complete without fabricated verification
+ok 16 - 1 node and 2 nodes complete without fabricated verification
+  ---
+  duration_ms: 0.671577
+  type: 'test'
+  ...
+# Subtest: live edits during simulated execution use new graph and finish
+ok 17 - live edits during simulated execution use new graph and finish
+  ---
+  duration_ms: 0.806978
+  type: 'test'
+  ...
+# Subtest: rendering all views and narrow / wide sizes, ASCII fallback
+ok 18 - rendering all views and narrow / wide sizes, ASCII fallback
+  ---
+  duration_ms: 26.740321
+  type: 'test'
+  ...
+# Subtest: stable agent routing, no clock dependency for host state
+ok 19 - stable agent routing, no clock dependency for host state
+  ---
+  duration_ms: 0.439963
+  type: 'test'
+  ...
+# Subtest: diff emits only changed cells
+ok 20 - diff emits only changed cells
+  ---
+  duration_ms: 1.512285
+  type: 'test'
+  ...
+# Subtest: host edit is validated, revisioned, no optimistic mutation; timer lifecycle
+ok 21 - host edit is validated, revisioned, no optimistic mutation; timer lifecycle
+  ---
+  duration_ms: 4.059618
+  type: 'test'
+  ...
+# Subtest: typed terminal command parser never evaluates input
+ok 22 - typed terminal command parser never evaluates input
+  ---
+  duration_ms: 0.436108
+  type: 'test'
+  ...
+# Subtest: behavior terminal composition bounds
+ok 23 - behavior terminal composition bounds
+  ---
+  duration_ms: 22.265197
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2148.494389

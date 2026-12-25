@@ -1,0 +1,1 @@
+{"name":"ethereal-nexus","version":"2.1.0","private":true,"type":"module","engines":{"node":">=18"},"scripts":{"test":"node --test tests/*.test.mjs","demo":"node terminal-demo.mjs","preview":"node scripts/serve.mjs","build":"node scripts/build-preview.mjs","test:browser":"python tests/browser.py"},"exports":{".":"./src/index.mjs"}}

@@ -1,0 +1,34 @@
+import type {Skin,Activity,Theme,ColorMode,Pixel,Cell} from '../vendor/ethereal-v5/src/index.mjs';
+export type State='queued'|'running'|'waiting'|'blocked'|'failed'|'completed'|'cancelled';
+export type View='Colony'|'Neural universe'|'Living graph';
+export type Kind='Planning'|'Research'|'Implementation'|'Verification'|'Recovery'|'Memory'|'Computer'|'Documents'|'Creative'|'Analysis'|'Browser'|'Security'|'Deployment'|'Collaboration'|'Checkpoint'|'Output';
+export interface NodeInput {id:string;name?:string;kind?:Kind;deps:string[];state?:State;progress?:number|null;verified?:boolean;required?:boolean;model?:string;parentId?:string|null;retry?:number;artifactIds?:string[]}
+export interface Motion {name:string;id?:string;targetTaskId?:string|null;artifactId?:string|null;progress?:number|null}
+export interface Agent {id:string;taskId?:string|null;skin?:Skin;role?:string;activity?:Activity;state?:State;level?:number;parent?:boolean;verified?:boolean;model?:string;motion?:Motion|null;operation?:{id:string;phase:'running'|'committed'|'failed';validated?:boolean}|null}
+export interface Transfer {id:string;from:string;to:string;label?:string;state?:'sending'|'delivered'|'failed';progress?:number|null}
+export interface Snapshot {sessionId:string;revision:number;nodes:NodeInput[];agents?:Agent[];transfers?:Transfer[];events?:string[];status?:State;verified?:boolean}
+export interface NormalizedNode extends NodeInput {name:string;kind:Kind;state:State;progress:number|null;verified:boolean;required:boolean;model:string;parentId:string|null;retry:number;artifactIds:string[]}
+export interface NormalizedAgent extends Agent {taskId:string|null;skin:Skin;role:string;activity:Activity;state:State;level:number;parent:boolean;verified:boolean;model:string}
+export interface NormalizedSnapshot extends Snapshot {nodes:NormalizedNode[];agents:NormalizedAgent[];transfers:Transfer[];events:string[];status:State;verified:boolean}
+export type Edit={type:'add';node:NodeInput;before?:string|null}|{type:'connect'|'disconnect';from:string;to:string}|{type:'remove';id:string}|{type:'rename';id:string;name:string};
+export interface Point {x:number;y:number}
+export interface Settings {view:View;theme:Theme;colorMode:ColorMode;pixel:Pixel;fps:number;reducedMotion:boolean;ascii:boolean;zoom:number|null;x:number|null;y:number|null;overrides:Record<string,Point>;selected:string|null;follow:string|null}
+export interface Hit {kind:'node'|'agent';id:string;x:number;y:number;width:number;height:number}
+export interface Camera {zoom:number;cx:number;cy:number;map(p:Point):Point;unmap(p:Point):Point}
+export interface Frame {rows:Cell[][];width:number;height:number;hits?:Hit[];camera?:Camera|null;positions?:Map<string,Point>;visible?:number}
+export interface Sprite {g:Uint8Array;width:number;height:number;palette:string[];activity:Activity;behavior?:string}
+export interface BehaviorOptions {skin?:Skin;behavior?:string;level?:number;t?:number;theme?:Theme;colorMode?:ColorMode;size?:Pixel;pointer?:Point;reducedMotion?:boolean;ascii?:boolean}
+export const KINDS:Record<Kind,[Skin,string,Activity,number]>;export const STATES:State[],VIEWS:View[],LIMIT:number,SKINS:Skin[],ACTS:Activity[],EXPERIMENTS:string[],BEHAVIORS:string[],MOTION_INFO:Record<string,string>,ACTIVITY_BY_BEHAVIOR:Record<string,Activity>;
+export function safe(v:unknown,n?:number):string;export function normalizeGraph(raw:NodeInput[]):NormalizedNode[];export function normalizeSnapshot(raw:Snapshot):NormalizedSnapshot;export function editGraph(raw:NodeInput[],edit:Edit):NormalizedNode[];export function topological(n:NodeInput[]):{order:string[];depth:Map<string,number>;by:Map<string,NodeInput>;out:Map<string,string[]>};
+export class Projection {constructor(limit?:number);sessionId:string|null;snapshot:NormalizedSnapshot|null;history:NormalizedSnapshot[];selectSession(id:string):void;ingest(s:Snapshot):boolean;replay(index:number):NormalizedSnapshot|null}
+export function layout(n:NodeInput[],view?:View,overrides?:Record<string,Point>):Map<string,Point>;export function bounds(p:Map<string,Point>):{minX:number;maxX:number;minY:number;maxY:number};export function camera(p:Map<string,Point>,w:number,h:number,opts?:Partial<{zoom:number;x:number;y:number}>):Camera;export function route(a:Point,b:Point,view:View):Point[];export function along(p:Point[],t:number):Point;
+export function gatedActivity(a:NormalizedAgent):Activity;export function canonicalFrame(a:NormalizedAgent,t:number,settings?:Partial<Settings>&{simulated?:boolean}):Sprite;export function behaviorFrame(o?:BehaviorOptions):Sprite;
+export function defaults():Settings;export function config(p?:Partial<Settings>):Settings;export class MotionTracker {clear():void;update(s:NormalizedSnapshot,now:number):void;arrange(p:Map<string,Point>,view:View,now:number,reduced?:boolean):Map<string,Point>;position(a:NormalizedAgent,p:Map<string,Point>,v:View,now:number,reduced?:boolean):{point:Point;moving:boolean;local:number;direction:number}|null}
+export function compose(s:NormalizedSnapshot|null,w:number,h:number,prefs?:Partial<Settings>,now?:number,tracker?:MotionTracker):Frame;export function composeBehavior(o:BehaviorOptions,w?:number,h?:number):Frame;
+export interface Sink{setCell(x:number,y:number,char:string,fg:string,bg:string):void;requestRender?():void}export class Diff{invalidate():void;draw(frame:Frame,sink:Sink):number}
+export interface Host extends Sink{getSize():{width:number;height:number};subscribe(fn:(s:Snapshot)=>void):()=>void;requestEdit?(request:{sessionId:string;expectedRevision:number;edit:Edit}):Promise<unknown>;onFrame?(frame:Frame,s:NormalizedSnapshot|null):void;onInspect?(hit:Hit,s:NormalizedSnapshot|null):void;onError?(e:unknown):void}
+export interface Handle {ingest(s:Snapshot):boolean;selectSession(id:string):void;configure(p:Partial<Settings>):Settings;resize():void;setVisible(v:boolean):void;inspect(x:number,y:number):Hit|null;setReplay(index:number|null):void;history():{revision:number;sessionId:string;status:State}[];edit(edit:Edit):Promise<unknown>;getSnapshot():NormalizedSnapshot|null;dispose():void}
+export function mountNexus(host:Host,options?:{settings?:Partial<Settings>;historyLimit?:number;clock?:()=>number;timer?:{set(fn:()=>void,ms:number):unknown;clear(id:unknown):void}}):Handle;
+export {openTuiCellSink} from '../vendor/ethereal-v5/src/host-adapter.mjs';
+export function sampleGraph(count?:number):NodeInput[];export class Simulation {constructor(n?:NodeInput[]);definition:NodeInput[];nodes:NormalizedNode[];failure:boolean;done:boolean;time:number;reset():this;tick(dt?:number):Snapshot;edit(e:Edit):Snapshot;snapshot():Snapshot}
+export type Command={type:'edit';edit:Edit}|{type:'configure';patch:Partial<Settings>}|{type:'move';id:string;x:number;y:number}|{type:'replay';index:number|null}|{type:'inspect';id:string};export function parseCommand(s:string):Command;

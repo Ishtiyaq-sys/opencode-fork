@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" width="1200" height="1080">
+  <defs>
+    <style>
+      .bg { fill: #090b10; }
+      .title { fill: #f8fafc; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 0.4px; }
+      .subtitle { fill: #94a3b8; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 13.5px; font-weight: 500; }
+      .tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; }
+      .box-title { fill: #f1f5f9; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 700; }
+      .box-sub { fill: #cbd5e1; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12.5px; font-weight: 400; }
+      .pill { fill: #e2e8f0; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 600; }
+      .mono { fill: #94a3b8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+      .arrow { stroke: #64748b; stroke-width: 2; fill: none; }
+      .dash-green { stroke: #10b981; stroke-width: 2; stroke-dasharray: 6 5; fill: none; }
+    </style>
+    <marker id="head-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+    </marker>
+    <marker id="head-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="1080" />
+
+  <!-- Header -->
+  <text x="600" y="40" text-anchor="middle" class="title">KEEL v2 — SKILL &amp; CAPABILITY ISOLATION ARCHITECTURE</text>
+  <text x="600" y="64" text-anchor="middle" class="subtitle">Permanent Rule: One Isolated Agent per Active Skill Allocation  •  Works Everywhere (Direct, Subagents, Orchestration, /evolve)</text>
+
+  <!-- 1. TASK CONTRACT -->
+  <rect x="110" y="88" width="980" height="66" rx="10" fill="#141829" stroke="#6366f1" stroke-width="1.5" />
+  <text x="132" y="110" class="tag" fill="#818cf8">STEP 1 · INPUT</text>
+  <text x="600" y="115" text-anchor="middle" class="box-title">Cognitive Executive &amp; Orchestration Task Contract</text>
+  <text x="600" y="138" text-anchor="middle" class="box-sub">Objective  •  Requirements  •  Risk Level  •  Expected Output  •  Write Scope</text>
+  <line x1="600" y1="154" x2="600" y2="180" class="arrow" marker-end="url(#head-slate)" />
+
+  <!-- 2. KEEL SERVICE (DISCOVER + RESOLVE) -->
+  <rect x="110" y="184" width="980" height="168" rx="12" fill="#0c1d1a" stroke="#10b981" stroke-width="1.8" />
+  <text x="132" y="206" class="tag" fill="#34d399">STEP 2 · KEEL INTELLIGENCE</text>
+  <text x="1068" y="206" text-anchor="end" class="tag" fill="#34d399">keel-service.ts · skill-isolation.ts</text>
+  <text x="600" y="232" text-anchor="middle" class="box-title">Discover Only Needed Skills  →  Resolve Dependencies &amp; Pick Topology</text>
+
+  <!-- 4 Topologies -->
+  <rect x="132" y="246" width="224" height="90" rx="8" fill="#102924" stroke="#059669" stroke-width="1.2" />
+  <text x="244" y="268" text-anchor="middle" class="pill" style="fill:#6ee7b7;">1. Single Skill</text>
+  <text x="244" y="288" text-anchor="middle" class="box-sub">Preferred (1 skill enough)</text>
+  <text x="244" y="308" text-anchor="middle" class="mono">1 agent · zero overhead</text>
+  <text x="244" y="324" text-anchor="middle" class="mono">fast Direct / Specialized</text>
+
+  <rect x="370" y="246" width="236" height="90" rx="8" fill="#13253d" stroke="#3b82f6" stroke-width="1.8" />
+  <text x="488" y="268" text-anchor="middle" class="pill" style="fill:#93c5fd;">2. Isolated Specialists ★</text>
+  <text x="488" y="288" text-anchor="middle" class="box-sub">DEFAULT for multi-domain</text>
+  <text x="488" y="308" text-anchor="middle" class="mono">1 agent per active skill</text>
+  <text x="488" y="324" text-anchor="middle" class="mono">same model · isolated ctx</text>
+
+  <rect x="620" y="246" width="224" height="90" rx="8" fill="#241c10" stroke="#d97706" stroke-width="1.2" />
+  <text x="732" y="268" text-anchor="middle" class="pill" style="fill:#fcd34d;">3. Sequential Switch</text>
+  <text x="732" y="288" text-anchor="middle" class="box-sub">Serial dependent phases</text>
+  <text x="732" y="308" text-anchor="middle" class="mono">Phase A → Blackboard</text>
+  <text x="732" y="324" text-anchor="middle" class="mono">clean unload → Phase B</text>
+
+  <rect x="858" y="246" width="210" height="90" rx="8" fill="#1e1b29" stroke="#64748b" stroke-width="1.1" />
+  <text x="963" y="268" text-anchor="middle" class="pill" style="fill:#cbd5e1;">4. Composition</text>
+  <text x="963" y="288" text-anchor="middle" class="box-sub">Exception only</text>
+  <text x="963" y="308" text-anchor="middle" class="mono">tiny, proven-compatible</text>
+  <text x="963" y="324" text-anchor="middle" class="mono">skills (e.g. UI + CSS)</text>
+
+  <!-- Split arrows to specialists -->
+  <path d="M 600 352 L 600 366" class="arrow" />
+  <path d="M 225 366 L 975 366" class="arrow" />
+  <line x1="225" y1="366" x2="225" y2="386" class="arrow" marker-end="url(#head-slate)" />
+  <line x1="475" y1="366" x2="475" y2="386" class="arrow" marker-end="url(#head-slate)" />
+  <line x1="725" y1="366" x2="725" y2="386" class="arrow" marker-end="url(#head-slate)" />
+  <line x1="975" y1="366" x2="975" y2="386" class="arrow" marker-end="url(#head-slate)" />
+
+  <!-- 3. ISOLATED SPECIALIST AGENTS -->
+  <rect x="110" y="390" width="230" height="196" rx="10" fill="#101726" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="225" y="414" text-anchor="middle" class="box-title">Agent A · Research</text>
+  <text x="225" y="434" text-anchor="middle" class="tag" fill="#60a5fa">ONE SKILL: RESEARCH</text>
+  <text x="128" y="460" class="box-sub">• Private context window</text>
+  <text x="128" y="482" class="box-sub">• Scoped tools (search, cite)</text>
+  <text x="128" y="504" class="box-sub">• Read-only FS boundary</text>
+  <text x="128" y="526" class="box-sub">• Untrusted web quarantine</text>
+  <text x="128" y="548" class="box-sub">• Isolated credentials</text>
+  <text x="225" y="572" text-anchor="middle" class="mono">Clean lifecycle unload</text>
+
+  <rect x="360" y="390" width="230" height="196" rx="10" fill="#101726" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="475" y="414" text-anchor="middle" class="box-title">Agent B · Finance</text>
+  <text x="475" y="434" text-anchor="middle" class="tag" fill="#60a5fa">ONE SKILL: FINANCE</text>
+  <text x="378" y="460" class="box-sub">• Private context window</text>
+  <text x="378" y="482" class="box-sub">• Scoped tools (calc, csv)</text>
+  <text x="378" y="504" class="box-sub">• Write scope locked</text>
+  <text x="378" y="526" class="box-sub">• Advisory gate (EXT-C4-13)</text>
+  <text x="378" y="548" class="box-sub">• Isolated runtime deps</text>
+  <text x="475" y="572" text-anchor="middle" class="mono">Independent retry/recover</text>
+
+  <rect x="610" y="390" width="230" height="196" rx="10" fill="#101726" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="725" y="414" text-anchor="middle" class="box-title">Agent C · Excel / PDF</text>
+  <text x="725" y="434" text-anchor="middle" class="tag" fill="#60a5fa">ONE SKILL: DOCUMENTS</text>
+  <text x="628" y="460" class="box-sub">• Private context window</text>
+  <text x="628" y="482" class="box-sub">• Scoped tools (ExcelJS/Typst)</text>
+  <text x="628" y="504" class="box-sub">• Worktree / sandbox jail</text>
+  <text x="628" y="526" class="box-sub">• Selective artifact_load</text>
+  <text x="628" y="548" class="box-sub">• Zero other skill rules</text>
+  <text x="725" y="572" text-anchor="middle" class="mono">Same or specialized model</text>
+
+  <rect x="860" y="390" width="230" height="196" rx="10" fill="#1f1710" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="975" y="414" text-anchor="middle" class="box-title">Agent D · Verifier</text>
+  <text x="975" y="434" text-anchor="middle" class="tag" fill="#fbbf24">ONE SKILL: VERIFICATION</text>
+  <text x="878" y="460" class="box-sub">• Independent fresh ctx</text>
+  <text x="878" y="482" class="box-sub">• Recalculates formulas</text>
+  <text x="878" y="504" class="box-sub">• Checks citations &amp; tests</text>
+  <text x="878" y="526" class="box-sub">• Cross-artifact match</text>
+  <text x="878" y="548" class="box-sub">• Writes VerificationEvidence</text>
+  <text x="975" y="572" text-anchor="middle" class="mono">No self-certification</text>
+
+  <!-- Merge arrows to Blackboard -->
+  <line x1="225" y1="586" x2="225" y2="614" class="arrow" />
+  <line x1="475" y1="586" x2="475" y2="614" class="arrow" />
+  <line x1="725" y1="586" x2="725" y2="614" class="arrow" />
+  <line x1="975" y1="586" x2="975" y2="614" class="arrow" />
+  <path d="M 225 614 L 975 614" class="arrow" />
+  <line x1="600" y1="614" x2="600" y2="638" class="arrow" marker-end="url(#head-slate)" />
+
+  <!-- 4. SHARED BLACKBOARD + ARTIFACT REGISTRY -->
+  <rect x="110" y="642" width="980" height="96" rx="10" fill="#111926" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="132" y="662" class="tag" fill="#38bdf8">STEP 4 · ZERO-COPY HANDOFFS</text>
+  <text x="1068" y="662" text-anchor="end" class="tag" fill="#38bdf8">blackboard.ts · artifact/registry.ts</text>
+  <text x="600" y="684" text-anchor="middle" class="box-title">Shared Blackboard  +  Artifact Registry (artifact_list · artifact_load)</text>
+  <text x="600" y="706" text-anchor="middle" class="box-sub">Authorized verified facts  •  Explicit assumptions[]  •  Versioned SHA-256 artifact handles  •  Selective slice loading</text>
+  <text x="600" y="726" text-anchor="middle" class="mono">Specialists never share raw chat history or overwrite each other's files</text>
+  <line x1="600" y1="738" x2="600" y2="758" class="arrow" marker-end="url(#head-slate)" />
+
+  <!-- 5. KEEL FIREWALL + KERNEL GATE -->
+  <rect x="110" y="762" width="980" height="86" rx="10" fill="#1c1218" stroke="#f43f5e" stroke-width="1.5" />
+  <text x="132" y="786" class="tag" fill="#fb7185">STEP 5 · KERNEL &amp; KEEL FIREWALL (keel.ts · kernel.ts · role-sandbox.ts)</text>
+  <text x="600" y="810" text-anchor="middle" class="box-title">Deterministic Enforcement &amp; Protected Keel Root Gate</text>
+  <text x="600" y="832" text-anchor="middle" class="box-sub">Blocks any model from editing ~/.local/share/keel, weakening gates, escaping write scopes, or claiming Done without Evidence</text>
+  <line x1="600" y1="848" x2="600" y2="874" class="arrow" marker-end="url(#head-slate)" />
+
+  <!-- 6. VERIFIED OUTPUT & FEEDBACK -->
+  <rect x="110" y="878" width="980" height="82" rx="10" fill="#0d2620" stroke="#10b981" stroke-width="1.6" />
+  <text x="132" y="898" class="tag" fill="#34d399">STEP 6 · VERIFIED COMPLETION &amp; LEARNING</text>
+  <text x="1068" y="898" text-anchor="end" class="tag" fill="#34d399">skill_performance (SQLite)</text>
+  <text x="600" y="922" text-anchor="middle" class="box-title" style="fill:#6ee7b7;">Verified Output  →  KeelService.recordOutcome() → skill_performance</text>
+  <text x="600" y="944" text-anchor="middle" class="box-sub">Records pass rate, retries, cost per verified task &amp; latency so future Keel retrieval picks better skills</text>
+
+  <!-- 7. FOOTER: WORKS EVERYWHERE -->
+  <rect x="110" y="974" width="980" height="68" rx="10" fill="#111622" stroke="#334155" stroke-width="1.3" />
+  <text x="600" y="1000" text-anchor="middle" class="tag" fill="#94a3b8">AVAILABLE EVERYWHERE IN OPENCODE HARNESS</text>
+  <text x="600" y="1024" text-anchor="middle" class="box-sub">Mode 1 (Direct SessionRunner)  •  Modes 2–4 (OrchestrationRun + AgentManager)  •  Child Subagents (subagent-job.ts)  •  Manual /evolve</text>
+
+  <!-- Feedback Loop Arrow: Step 6 -> Step 2 -->
+  <path d="M 1090 915 L 1146 915 L 1146 260 L 1094 260" class="dash-green" marker-end="url(#head-green)" />
+  <text x="1166" y="590" text-anchor="middle" transform="rotate(90 1166 590)" class="tag" fill="#10b981">SKILL PERFORMANCE FEEDBACK LOOP</text>
+</svg>

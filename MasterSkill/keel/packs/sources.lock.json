@@ -1,0 +1,338 @@
+{
+ "schema": 1,
+ "sources": {
+  "obra__superpowers": {
+   "url": "https://github.com/obra/superpowers.git",
+   "rev": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "license": "MIT",
+   "sparse": [
+    "skills/dispatching-parallel-agents",
+    "skills/executing-plans",
+    "skills/finishing-a-development-branch",
+    "skills/receiving-code-review",
+    "skills/requesting-code-review",
+    "skills/subagent-driven-development",
+    "skills/using-git-worktrees"
+   ],
+   "note": "curated2 (T2); skills: subagent-driven-development, executing-plans, dispatching-parallel-agents, requesting-code-review, receiving-code-review, finishing-a-development-branch, using-git-worktrees"
+  },
+  "blader__humanizer": {
+   "url": "https://github.com/blader/humanizer.git",
+   "rev": "a32f24407364c74c812b43c15926d638bee1e072",
+   "license": "MIT",
+   "sparse": null,
+   "note": "MIT, v4.0.0, 504-line SKILL.md (33KB). Explicit preservation checklist (facts, names, numbers, quotes, citations), file mode reads whole file. No executable diagnostics. Scanner: 1 low. Best instruction base found; 33KB is too large for always-on injection, so use a compact core plus on-demand full body."
+  },
+  "pbakaus__impeccable": {
+   "url": "https://github.com/pbakaus/impeccable.git",
+   "rev": "b5394650b94dbf5e6d03baa8765070bff6aa8d86",
+   "license": "Apache-2.0",
+   "sparse": [
+    "plugin"
+   ],
+   "note": "Apache-2.0. 1 main skill (12.7KB) + CLI/browser extension + many agent-specific dirs; large repo, sparse checkout only. Scanner: 1 high (instruction not to tell user to invoke 'craft'), 29 medium; not executed. Visual diagnostics need live browser inspection; verify per-task."
+  },
+  "Leonxlnx__taste-skill": {
+   "url": "https://github.com/Leonxlnx/taste-skill.git",
+   "rev": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+   "license": "MIT",
+   "sparse": [
+    "skills"
+   ],
+   "note": "MIT. Skill 31KB plus asset JS and shoot.mjs screenshot script. Scanner 251 critical are eval/child_process pattern hits in asset JS (e.g. WebGL compile); triaged sample benign, not exhaustively. Useful for screenshot-driven review."
+  },
+  "anthropics__claude-plugins-official": {
+   "url": "https://github.com/anthropics/claude-plugins-official.git",
+   "rev": "9555ab2ea7f859f614e6302923fc9a4b559c3f99",
+   "license": "Apache-2.0",
+   "sparse": [
+    "plugins/frontend-design"
+   ],
+   "note": "Apache-2.0. Contains plugins/frontend-design (the official Frontend Design plugin lives here, not in anthropics/claude-code) and a plugin catalog."
+  },
+  "anthropics__skills": {
+   "url": "https://github.com/anthropics/skills.git",
+   "rev": "6e83444ffacecd38b93d1be8381967de84a427f6",
+   "license": "per-skill",
+   "sparse": [
+    "skills/algorithmic-art",
+    "skills/canvas-design",
+    "skills/doc-coauthoring",
+    "skills/internal-comms",
+    "skills/mcp-builder",
+    "skills/skill-creator",
+    "skills/theme-factory",
+    "skills/web-artifacts-builder",
+    "skills/webapp-testing"
+   ],
+   "note": "curated2 (T0); skills: skill-creator, mcp-builder, webapp-testing, algorithmic-art, canvas-design, doc-coauthoring, theme-factory, web-artifacts-builder, internal-comms"
+  },
+  "trailofbits__skills": {
+   "url": "https://github.com/trailofbits/skills.git",
+   "rev": "149d7b21f4067765b82e67029730b42d228ef4b4",
+   "license": "CC-BY-SA-4.0",
+   "sparse": [
+    "plugins/audit-context-building/skills/audit-context-building",
+    "plugins/cvss-scoring/skills/cvss-scoring",
+    "plugins/differential-review/skills/differential-review",
+    "plugins/entry-point-analyzer/skills/entry-point-analyzer",
+    "plugins/fp-check/skills/fp-check",
+    "plugins/property-based-testing/skills/property-based-testing",
+    "plugins/second-opinion/skills/second-opinion",
+    "plugins/sharp-edges/skills/sharp-edges",
+    "plugins/static-analysis/skills/codeql",
+    "plugins/static-analysis/skills/semgrep",
+    "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor",
+    "plugins/variant-analysis/skills/variant-analysis"
+   ],
+   "note": "curated2 (T1); skills: differential-review, audit-context-building, entry-point-analyzer, fp-check, cvss-scoring, codeql, semgrep, static-analysis, insecure-defaults, supply-chain-risk-auditor, sharp-edges, variant-analysis, property-based-testing, second-opinion"
+  },
+  "microsoft__playwright-cli": {
+   "url": "https://github.com/microsoft/playwright-cli.git",
+   "rev": "bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2",
+   "license": "Apache-2.0",
+   "sparse": [
+    "skills/playwright-cli"
+   ],
+   "note": "curated2 (T0); skills: playwright-cli"
+  },
+  "ChromeDevTools__chrome-devtools-mcp": {
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp.git",
+   "rev": "5ed8a0f9cf20c3cab574c32ff0b913df85bff8e9",
+   "license": "Apache-2.0",
+   "sparse": [
+    "skills/a11y-debugging",
+    "skills/chrome-devtools",
+    "skills/debug-optimize-lcp",
+    "skills/memory-leak-debugging"
+   ],
+   "note": "curated2 (T0); skills: a11y-debugging, debug-optimize-lcp, chrome-devtools, memory-leak-debugging"
+  },
+  "upstash__context7": {
+   "url": "https://github.com/upstash/context7.git",
+   "rev": "41dfa8dd375c206810eefdfd5e06f235a729de19",
+   "license": "MIT",
+   "sparse": [
+    "skills/find-docs"
+   ],
+   "note": "curated2 (T1); skills: find-docs"
+  },
+  "obsidianmd__obsidian-skills": {
+   "url": "https://github.com/obsidianmd/obsidian-skills.git",
+   "rev": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+   "license": "MIT",
+   "sparse": [
+    "plugins/obsidian/skills/json-canvas",
+    "plugins/obsidian/skills/obsidian-bases",
+    "plugins/obsidian/skills/obsidian-cli",
+    "plugins/obsidian/skills/obsidian-markdown"
+   ],
+   "note": "curated2 (T1); skills: obsidian-markdown, obsidian-cli, json-canvas, obsidian-bases"
+  },
+  "android__skills": {
+   "url": "https://github.com/android/skills.git",
+   "rev": "7f7b21730a605d112ca9f79b6e40105ce7b670ee",
+   "license": "Apache-2.0",
+   "sparse": [
+    "devtools/android-cli",
+    "jetpack-compose/jetpack-compose-performance",
+    "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose",
+    "navigation/navigation-3",
+    "performance/r8-analyzer",
+    "system/edge-to-edge",
+    "testing/testing-setup"
+   ],
+   "note": "curated2 (T0); skills: jetpack-compose-performance, edge-to-edge, navigation-3, testing-setup, android-cli, r8-analyzer, migrate-xml-views-to-jetpack-compose"
+  },
+  "expo__skills": {
+   "url": "https://github.com/expo/skills.git",
+   "rev": "a857fb5364531d58c6e702b3398acfbf40bbaf4b",
+   "license": "MIT",
+   "sparse": [
+    "plugins/expo/skills/expo-data-fetching",
+    "plugins/expo/skills/expo-dev-client",
+    "plugins/expo/skills/expo-native-ui",
+    "plugins/expo/skills/expo-project-structure",
+    "plugins/expo/skills/expo-router",
+    "plugins/expo/skills/expo-ui",
+    "plugins/expo/skills/expo-upgrade"
+   ],
+   "note": "curated2 (T0); skills: expo-router, expo-ui, expo-data-fetching, expo-dev-client, expo-project-structure, expo-upgrade, expo-native-ui"
+  },
+  "cloudflare__skills": {
+   "url": "https://github.com/cloudflare/skills.git",
+   "rev": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+   "license": "Apache-2.0",
+   "sparse": [
+    "skills/cloudflare",
+    "skills/durable-objects",
+    "skills/workers-best-practices",
+    "skills/wrangler"
+   ],
+   "note": "curated2 (T0); skills: cloudflare, workers-best-practices, wrangler, durable-objects"
+  },
+  "supabase__agent-skills": {
+   "url": "https://github.com/supabase/agent-skills.git",
+   "rev": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+   "license": "MIT",
+   "sparse": [
+    "skills/supabase",
+    "skills/supabase-postgres-best-practices"
+   ],
+   "note": "curated2 (T0); skills: supabase, supabase-postgres-best-practices"
+  },
+  "stripe__ai": {
+   "url": "https://github.com/stripe/ai.git",
+   "rev": "1eb797a52a3e98f305f2098ce8e25fcba20e34a3",
+   "license": "MIT",
+   "sparse": [
+    "providers/agent-plugins/plugin/skills/stripe-best-practices"
+   ],
+   "note": "curated2 (T0); skills: stripe-best-practices"
+  },
+  "vercel-labs__agent-skills": {
+   "url": "https://github.com/vercel-labs/agent-skills.git",
+   "rev": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+   "license": "per-skill",
+   "sparse": [
+    "skills/composition-patterns",
+    "skills/react-best-practices",
+    "skills/web-design-guidelines"
+   ],
+   "note": "curated2 (T0); skills: vercel-react-best-practices, web-design-guidelines, vercel-composition-patterns"
+  },
+  "nextlevelbuilder__ui-ux-pro-max-skill": {
+   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+   "rev": "a242a3ed43da69dd0bcf265f54a6082111ec1988",
+   "license": "MIT",
+   "sparse": [
+    ".claude/skills/ui-ux-pro-max"
+   ],
+   "note": "curated2 (T1); skills: ui-ux-pro-max"
+  },
+  "coreyhaines31__marketingskills": {
+   "url": "https://github.com/coreyhaines31/marketingskills.git",
+   "rev": "68882ca594fc09dccb6385118df4b06ded66a26e",
+   "license": "MIT",
+   "sparse": [
+    "skills/ab-testing",
+    "skills/ai-seo",
+    "skills/analytics",
+    "skills/competitor-profiling",
+    "skills/content-strategy",
+    "skills/copy-editing",
+    "skills/copywriting",
+    "skills/customer-research",
+    "skills/launch",
+    "skills/marketing-plan",
+    "skills/onboarding",
+    "skills/pricing",
+    "skills/product-marketing",
+    "skills/programmatic-seo"
+   ],
+   "note": "curated2 (T1); skills: copywriting, copy-editing, content-strategy, pricing, product-marketing, marketing-plan, ab-testing, analytics, customer-research, competitor-profiling, launch, ai-seo, programmatic-seo, onboarding"
+  },
+  "anthropics__financial-services": {
+   "url": "https://github.com/anthropics/financial-services.git",
+   "rev": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "license": "Apache-2.0",
+   "sparse": [
+    "plugins/agent-plugins/earnings-reviewer/skills/audit-xls",
+    "plugins/agent-plugins/earnings-reviewer/skills/earnings-analysis",
+    "plugins/agent-plugins/market-researcher/skills/comps-analysis",
+    "plugins/agent-plugins/model-builder/skills/3-statement-model",
+    "plugins/agent-plugins/model-builder/skills/dcf-model",
+    "plugins/vertical-plugins/financial-analysis/skills/clean-data-xls"
+   ],
+   "note": "curated2 (T0); skills: 3-statement-model, dcf-model, comps-analysis, audit-xls, clean-data-xls, earnings-analysis"
+  },
+  "homeassistant-ai__skills": {
+   "url": "https://github.com/homeassistant-ai/skills.git",
+   "rev": "ba5f27a595984f6d8308e1eb6ee756edb749467f",
+   "license": "MIT",
+   "sparse": [
+    "skills/home-assistant-best-practices"
+   ],
+   "note": "curated2 (T1); skills: home-assistant-best-practices"
+  },
+  "cyberkaida__reverse-engineering-assistant": {
+   "url": "https://github.com/cyberkaida/reverse-engineering-assistant.git",
+   "rev": "2d4a6f12ceb287b4f2809997d73690167e1a5fef",
+   "license": "Apache-2.0",
+   "sparse": [
+    "ReVa/skills/binary-triage",
+    "ReVa/skills/deep-analysis",
+    "ReVa/skills/reverse-engineering",
+    "ReVa/skills/verifying-findings"
+   ],
+   "note": "curated2 (T1); skills: binary-triage, reverse-engineering, verifying-findings, deep-analysis"
+  },
+  "yusufkaraaslan__Skill_Seekers": {
+   "url": "https://github.com/yusufkaraaslan/Skill_Seekers.git",
+   "rev": "4aed91194d309e0323d5a5904f09a3ef0a3bf07e",
+   "license": "MIT",
+   "sparse": [
+    "distribution/claude-plugin/skills/skill-builder"
+   ],
+   "note": "curated2 (T1); skills: skill-builder"
+  },
+  "bevibing__tutor-skills": {
+   "url": "https://github.com/bevibing/tutor-skills.git",
+   "rev": "397110c9fefbc6bd5444277686600aec28063c05",
+   "license": "MIT",
+   "sparse": [
+    "skills/tutor",
+    "skills/tutor-setup"
+   ],
+   "note": "curated2 (T1); skills: tutor, tutor-setup"
+  },
+  "Orchestra-Research__AI-Research-SKILLs": {
+   "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs.git",
+   "rev": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+   "license": "MIT",
+   "sparse": [
+    "06-post-training/trl-fine-tuning",
+    "11-evaluation/lm-evaluation-harness",
+    "12-inference-serving/llama-cpp",
+    "15-rag/faiss",
+    "20-ml-paper-writing/academic-plotting",
+    "21-research-ideation/brainstorming-research-ideas",
+    "21-research-ideation/creative-thinking-for-research"
+   ],
+   "note": "curated2 (T1); skills: academic-plotting, brainstorming-research-ideas, creative-thinking-for-research, evaluating-llms-harness, fine-tuning-with-trl, llama-cpp, faiss"
+  },
+  "mattpocock__skills": {
+   "url": "https://github.com/mattpocock/skills.git",
+   "rev": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+   "license": "MIT",
+   "sparse": [
+    "skills/engineering/improve-codebase-architecture",
+    "skills/engineering/to-spec",
+    "skills/misc/git-guardrails-claude-code",
+    "skills/misc/setup-pre-commit",
+    "skills/productivity/grill-me",
+    "skills/productivity/handoff",
+    "skills/productivity/writing-for-agents"
+   ],
+   "note": "curated2 (T1); skills: grill-me, to-spec, handoff, improve-codebase-architecture, git-guardrails-claude-code, setup-pre-commit, writing-for-agents"
+  },
+  "petergyang__no-ai-slop": {
+   "url": "https://github.com/petergyang/no-ai-slop.git",
+   "rev": "000650b156983f5159695b441477f4e63b25dc85",
+   "license": "MIT",
+   "sparse": [
+    "skills/no-ai-slop"
+   ],
+   "note": "curated2 (T1); skills: no-ai-slop"
+  },
+  "Graphify-Labs__graphify": {
+   "url": "https://github.com/Graphify-Labs/graphify.git",
+   "rev": "d249de367088771edfe9acbc9613583899cafc89",
+   "license": "Apache-2.0",
+   "sparse": [
+    "skills/graphify"
+   ],
+   "note": "curated2 (T1); skills: graphify"
+  }
+ }
+}

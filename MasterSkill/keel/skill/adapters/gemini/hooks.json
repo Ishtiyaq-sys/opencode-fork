@@ -1,0 +1,9 @@
+{
+  "hooks": {
+    "SessionStart": [{"matcher": "startup|resume|clear", "hooks": [{"name": "keel", "type": "command", "command": "__KEEL__ host-hook --host gemini", "timeout": 20000}]}],
+    "BeforeAgent":  [{"matcher": "*", "hooks": [{"name": "keel", "type": "command", "command": "__KEEL__ host-hook --host gemini", "timeout": 20000}]}],
+    "BeforeTool":   [{"matcher": "write_file|replace|run_shell_command|activate_skill", "hooks": [{"name": "keel", "type": "command", "command": "__KEEL__ host-hook --host gemini", "timeout": 10000}]}],
+    "AfterAgent":   [{"matcher": "*", "hooks": [{"name": "keel", "type": "command", "command": "__KEEL__ host-hook --host gemini", "timeout": 10000}]}],
+    "PreCompress":  [{"matcher": "*", "hooks": [{"name": "keel", "type": "command", "command": "__KEEL__ host-hook --host gemini", "timeout": 10000}]}]
+  }
+}

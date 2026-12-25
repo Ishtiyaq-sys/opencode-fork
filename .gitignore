@@ -1,0 +1,67 @@
+.DS_Store
+node_modules
+.worktrees
+.env
+.env.local
+.idea
+.vscode
+.codex
+*~
+playground
+tmp
+dist
+dist-node
+ts-dist
+.turbo
+.typecheck-profiles
+**/.serena
+.serena/
+**/.omo
+.omo/
+/result
+refs
+Session.vim
+/opencode.json
+a.out
+target
+.scripts
+.cache
+.direnv/
+
+# Local dev files
+opencode-dev
+RELEASE_REVIEW.md
+logs/
+*.bun-build
+tsconfig.tsbuildinfo
+/artifacts/
+
+# Legal drafts pending review are kept outside the repository; never copy them in.
+legal-drafts-private/
+scripts/live-verify.report.txt
+scripts/finish.report.txt
+scripts/verify-all.report.txt
+
+# Keel local runtime/venv/cache (source files are tracked)
+MasterSkill/keel/dev/home/
+MasterSkill/keel/dev/project/
+MasterSkill/keel/codemode/.venv/
+MasterSkill/keel/.pytest_cache/
+**/__pycache__/
+*.pyc
+/opencode-local.db
+/sqlite_mcp_server.db
+/packages/cli/sqlite_mcp_server.db
+/packages/cli/.opencode/memory/vector_store.db
+/packages/cli/.agent_memory/scratch/last_command.log
+/packages/cli/incident-commander/incidents.db
+/packages/cli/incident-commander/incidents.db-shm
+/packages/cli/incident-commander/incidents.db-wal
+
+# What building vendor/omniroute leaves behind
+/vendor/omniroute/node_modules/
+/vendor/omniroute/.build/
+/vendor/omniroute/dist/
+
+# The public copy that scripts/export-fork.sh makes; a repository of its own
+/opencodefork/

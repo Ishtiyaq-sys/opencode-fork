@@ -1,0 +1,8 @@
+1 nodes, 1 agents; 120x48 cells, CPU compose median 1.11 ms, p95 1.85 ms
+2 nodes, 2 agents; 120x48 cells, CPU compose median 1.20 ms, p95 1.90 ms
+5 nodes, 3 agents; 120x48 cells, CPU compose median 1.13 ms, p95 1.93 ms
+32 nodes, 30 agents; 120x48 cells, CPU compose median 1.44 ms, p95 3.02 ms
+128 nodes, 126 agents; 120x48 cells, CPU compose median 3.90 ms, p95 5.37 ms
+512 nodes, 510 agents; 120x48 cells, CPU compose median 9.11 ms, p95 15.17 ms
+2000 nodes, 1998 agents; 120x48 cells, CPU compose median 33.60 ms, p95 43.61 ms
+CPU only. Does not measure browser, OpenTUI, GPU, transport, backend, or user hardware. Large workloads may require focusing a subgraph.

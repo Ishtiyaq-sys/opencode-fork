@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "name": "superpowers", "repo": "https://github.com/obra/superpowers.git", "commit": "22f0b463e7a5e579904dd6211a520321035526f7", "licence": "MIT",
+      "about": "Planning, debugging, test-first work, review", "folder": "skills", "recommended": true
+    },
+    {
+      "name": "office", "repo": "https://github.com/anthropics/skills.git", "commit": "6e83444ffacecd38b93d1be8381967de84a427f6", "licence": "Apache-2.0",
+      "about": "Word, Excel, slides, PDF, web design, browser tests, MCP servers", "folder": "skills", "recommended": true,
+      "only": ["docx", "xlsx", "pptx", "pdf", "frontend-design", "webapp-testing", "mcp-builder", "skill-creator"]
+    },
+    {
+      "name": "humanizer", "repo": "https://github.com/blader/humanizer.git", "commit": "a32f24407364c74c812b43c15926d638bee1e072", "licence": "MIT",
+      "about": "Text that does not sound like a machine", "folder": ".", "as": "humanizer", "recommended": true
+    },
+    {
+      "name": "ponytail", "repo": "https://github.com/DietrichGebert/ponytail.git", "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10", "licence": "MIT",
+      "about": "The smallest change that solves the task", "folder": "skills", "recommended": true
+    },
+    {
+      "name": "engineering", "repo": "https://github.com/mattpocock/skills.git", "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643", "licence": "MIT",
+      "about": "Specs, tickets, reviews, architecture (names begin with mp-)", "folder": "skills/engineering", "prefix": "mp-"
+    },
+    {
+      "name": "compound", "repo": "https://github.com/EveryInc/compound-engineering-plugin.git", "commit": "e0f0e825bed60dbbee0f3d3a2463e2c6975aea39", "licence": "MIT",
+      "about": "Plan, work, review and pull requests (names begin with ce-)", "folder": "skills"
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+{
+ "api": "keel/1",
+ "session_pattern": "^[A-Za-z0-9][A-Za-z0-9._:@-]{2,127}$",
+ "reserved_sessions": [
+  "cli",
+  "default",
+  "none",
+  "null",
+  "unknown"
+ ],
+ "envelope": {
+  "request": [
+   "api",
+   "id",
+   "method",
+   "session",
+   "params"
+  ],
+  "ok": [
+   "api",
+   "id",
+   "ok",
+   "result"
+  ],
+  "error": [
+   "api",
+   "id",
+   "ok",
+   "error{code,message,details}"
+  ],
+  "error_codes": [
+   "bad_request",
+   "unsupported_version",
+   "unknown_method",
+   "session_required",
+   "forbidden",
+   "not_found",
+   "refused",
+   "needs_human",
+   "blocked",
+   "internal"
+  ]
+ },
+ "methods": {
+  "ack": {
+   "summary": "Confirm the skill was read. verified_by=read_log when every required file was delivered in full through `deliver`; otherwise self (hash only). strict=true refuses self-attestation.",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "id": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "sha": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "strict": {
+     "type": "bool",
+     "required": false,
+     "default": false
+    }
+   }
+  },
+  "action.begin": {
+   "summary": "Claim an irreversible/external action key before doing it; a repeated key is refused (no duplicate sends).",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "key": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "kind": {
+     "type": "str",
+     "required": false,
+     "default": "external"
+    },
+    "task": {
+     "type": "str",
+     "required": false,
+     "default": ""
+    }
+   }
+  },
+  "action.end": {
+   "summary": "Record the outcome of a claimed action (done | failed | refused).",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "key": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "state": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "result": {
+     "type": "str",
+     "required": false,
+     "default": ""
+    }
+   }
+  },
+  "activate": {
+   "summary": "Open a skill (and its requirement closure) for this session: manifest of files with sha256, mandatory references flagged. A repeat call returns a compact already_active answer unless refresh=true.",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "id": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "refresh": {
+     "type": "bool",
+     "required": false,
+     "default": false
+    }
+   }
+  },
+  "context.restore": {
+   "summary": "Everything needed to rebuild context after compaction or in a fresh subagent: active skills (with delivery state), owners, open task digest.",
+   "writes": false,
+   "session_required": true,
+   "params": {
+    "max_chars": {
+     "type": "int",
+     "required": false,
+     "default": 4000
+    }
+   }
+  },
+  "criterion.set": {
+   "summary": "Mark a criterion met/failed/waived; `met` needs passing evidence ids.",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "task": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "criterion": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "status": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "evidence": {
+     "type": "list",
+     "required": false,
+     "default": null
+    }
+   }
+  },
+  "deliver": {
+   "summary": "One page of a file of an activated skill, from the verified vault copy; records a read receipt. Page until next_page is null.",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "id": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "rel": {
+     "type": "str",
+     "required": false,
+     "default": "SKILL.md"
+    },
+    "page": {
+     "type": "int",
+     "required": false,
+     "default": 1
+    },
+    "max_chars": {
+     "type": "int",
+     "required": false,
+     "default": 24000
+    }
+   }
+  },
+  "describe": {
+   "summary": "Runtime version, host, supported API versions, methods and live registry counts.",
+   "writes": false,
+   "session_required": false,
+   "params": {}
+  },
+  "evidence.add": {
+   "summary": "Attach evidence to a task and optionally map it to criteria.",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "task": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "kind": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "result": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "summary": {
+     "type": "str",
+     "required": false,
+     "default": ""
+    },
+    "artifact": {
+     "type": "str",
+     "required": false,
+     "default": null
+    },
+    "output_ref": {
+     "type": "str",
+     "required": false,
+     "default": null
+    },
+    "criteria": {
+     "type": "list",
+     "required": false,
+     "default": null
+    },
+    "complete": {
+     "type": "bool",
+     "required": false,
+     "default": true
+    }
+   }
+  },
+  "memory.add": {
+   "summary": "Store a durable fact. Secrets and injection patterns are refused; verified_outcome needs evidence ids.",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "text": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "kind": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "source": {
+     "type": "str",
+     "required": false,
+     "default": "inferred"
+    },
+    "key": {
+     "type": "str",
+     "required": false,
+     "default": null
+    },
+    "evidence": {
+     "type": "list",
+     "required": false,
+     "default": null
+    },
+    "project": {
+     "type": "str",
+     "required": false,
+     "default": null
+    },
+    "scope": {
+     "type": "str",
+     "required": false,
+     "default": "project"
+    },
+    "ttl_days": {
+     "type": "int",
+     "required": false,
+     "default": null
+    }
+   }
+  },
+  "memory.search": {
+   "summary": "Search project and global memory (stale entries hidden unless asked).",
+   "writes": false,
+   "session_required": true,
+   "params": {
+    "query": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "project": {
+     "type": "str",
+     "required": false,
+     "default": null
+    },
+    "kinds": {
+     "type": "list",
+     "required": false,
+     "default": null
+    },
+    "limit": {
+     "type": "int",
+     "required": false,
+     "default": 5
+    },
+    "stale": {
+     "type": "bool",
+     "required": false,
+     "default": false
+    }
+   }
+  },
+  "owner.switch": {
+   "summary": "Hand a decision domain to another skill from a step boundary on (supersession notice returned).",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "domain": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "id": {
+     "type": "str",
+     "required": true,
+     "default": null
+    }
+   }
+  },
+  "plan": {
+   "summary": "Split a request into intents, retrieve per intent, order confident picks by dependency, report conflicts and shared decision domains.",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "query": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "limit": {
+     "type": "int",
+     "required": false,
+     "default": 3
+    }
+   }
+  },
+  "retrieve": {
+   "summary": "Rank capabilities for ONE need (bands: confident | candidates | abstain).",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "query": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "limit": {
+     "type": "int",
+     "required": false,
+     "default": 5
+    },
+    "domains": {
+     "type": "list",
+     "required": false,
+     "default": null
+    },
+    "discover": {
+     "type": "bool",
+     "required": false,
+     "default": false
+    },
+    "ungated": {
+     "type": "bool",
+     "required": false,
+     "default": false
+    }
+   }
+  },
+  "step.add": {
+   "summary": "Add a step to the task DAG (cycles are refused).",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "id": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "title": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "after": {
+     "type": "list",
+     "required": false,
+     "default": null
+    },
+    "owners": {
+     "type": "list",
+     "required": false,
+     "default": null
+    },
+    "paths": {
+     "type": "list",
+     "required": false,
+     "default": null
+    }
+   }
+  },
+  "step.set": {
+   "summary": "Set a step status.",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "id": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "step": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "status": {
+     "type": "str",
+     "required": true,
+     "default": null
+    }
+   }
+  },
+  "task.adopt": {
+   "summary": "Attach an open task from an earlier session to this one (the only cross-session operation).",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "id": {
+     "type": "str",
+     "required": true,
+     "default": null
+    }
+   }
+  },
+  "task.close": {
+   "summary": "Close a task. `done` is refused while a criterion lacks passing evidence.",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "id": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "status": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "reason": {
+     "type": "str",
+     "required": false,
+     "default": ""
+    }
+   }
+  },
+  "task.get": {
+   "summary": "The contract (or its digest) of a task attached to this session; with no id, the session's latest open task.",
+   "writes": false,
+   "session_required": true,
+   "params": {
+    "id": {
+     "type": "str",
+     "required": false,
+     "default": null
+    },
+    "digest": {
+     "type": "bool",
+     "required": false,
+     "default": false
+    }
+   }
+  },
+  "task.open": {
+   "summary": "Open a contract for L2/L3 work. The request is stored verbatim and hashed.",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "request": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "level": {
+     "type": "str",
+     "required": false,
+     "default": "L2"
+    },
+    "criteria": {
+     "type": "list",
+     "required": false,
+     "default": null
+    },
+    "brief": {
+     "type": "str",
+     "required": false,
+     "default": ""
+    },
+    "assumptions": {
+     "type": "list",
+     "required": false,
+     "default": null
+    },
+    "project": {
+     "type": "str",
+     "required": false,
+     "default": null
+    }
+   }
+  },
+  "verify": {
+   "summary": "Run an objective check (see describe.checks) on an artifact; optionally record it as task evidence.",
+   "writes": true,
+   "session_required": true,
+   "params": {
+    "kind": {
+     "type": "str",
+     "required": true,
+     "default": null
+    },
+    "target": {
+     "type": "str",
+     "required": false,
+     "default": null
+    },
+    "args": {
+     "type": "list",
+     "required": false,
+     "default": null
+    },
+    "options": {
+     "type": "dict",
+     "required": false,
+     "default": null
+    },
+    "task": {
+     "type": "str",
+     "required": false,
+     "default": null
+    },
+    "criteria": {
+     "type": "list",
+     "required": false,
+     "default": null
+    }
+   }
+  }
+ }
+}

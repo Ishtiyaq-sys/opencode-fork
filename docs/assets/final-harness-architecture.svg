@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1440" width="1200" height="1440">
+  <defs>
+    <style>
+      .bg { fill: #090b10; }
+      .title { fill: #f8fafc; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 0.5px; }
+      .subtitle { fill: #94a3b8; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 500; }
+      .tier-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+      .box-title { fill: #f1f5f9; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 17px; font-weight: 700; }
+      .box-sub { fill: #cbd5e1; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 400; }
+      .pill-text { fill: #e2e8f0; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 500; }
+      .mono-small { fill: #94a3b8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+      .arrow { stroke: #64748b; stroke-width: 2; fill: none; }
+      .dash-amber { stroke: #d97706; stroke-width: 2; stroke-dasharray: 6 5; fill: none; }
+      .dash-violet { stroke: #8b5cf6; stroke-width: 2; stroke-dasharray: 6 5; fill: none; }
+    </style>
+    <marker id="head-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+    </marker>
+    <marker id="head-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+    </marker>
+    <marker id="head-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b5cf6" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect class="bg" x="0" y="0" width="1200" height="1440" />
+
+  <!-- Header -->
+  <text x="600" y="42" text-anchor="middle" class="title">OPENCODE FINAL HARNESS ARCHITECTURE (HARDENED 96/100)</text>
+  <text x="600" y="66" text-anchor="middle" class="subtitle">AI proposes intelligent actions  •  Deterministic code validates and executes authorized actions</text>
+
+  <!-- USER INTERACTION -->
+  <rect x="90" y="88" width="1020" height="74" rx="12" fill="#111622" stroke="#475569" stroke-width="1.5" />
+  <text x="600" y="114" text-anchor="middle" class="box-title">USER INTERACTION LAYER (Authoritative Read Projections)</text>
+  <text x="600" y="138" text-anchor="middle" class="box-sub">Terminal (packages/tui)  •  Web/Desktop (packages/app)  •  Ethereal V5 (&lt;=8 FPS)  •  Nexus V2  •  Needs-You Inbox</text>
+  <line x1="600" y1="162" x2="600" y2="188" class="arrow" marker-end="url(#head-slate)" />
+
+  <!-- 01 / INTELLIGENCE -->
+  <rect x="90" y="192" width="1020" height="132" rx="12" fill="#17132a" stroke="#7c3aed" stroke-width="1.6" />
+  <text x="114" y="216" class="tier-tag" fill="#a78bfa">01 / INTELLIGENCE</text>
+  <text x="1086" y="216" text-anchor="end" class="tier-tag" fill="#a78bfa">AI PROPOSES</text>
+  <text x="600" y="220" text-anchor="middle" class="box-title">Cognitive Executive</text>
+  <rect x="114" y="232" width="232" height="32" rx="6" fill="#221c3d" stroke="#5b21b6" stroke-width="1" />
+  <text x="230" y="252" text-anchor="middle" class="pill-text">Intent &amp; Ambiguity Expander</text>
+  <rect x="358" y="232" width="232" height="32" rx="6" fill="#221c3d" stroke="#5b21b6" stroke-width="1" />
+  <text x="474" y="252" text-anchor="middle" class="pill-text">3-Line Contract Preview</text>
+  <rect x="602" y="232" width="246" height="32" rx="6" fill="#221c3d" stroke="#5b21b6" stroke-width="1" />
+  <text x="725" y="252" text-anchor="middle" class="pill-text">4 Modes: Direct·Spec·Orch·QF</text>
+  <rect x="860" y="232" width="226" height="32" rx="6" fill="#221c3d" stroke="#5b21b6" stroke-width="1" />
+  <text x="973" y="252" text-anchor="middle" class="pill-text">assumptions[] &amp; /why</text>
+  <rect x="114" y="274" width="972" height="34" rx="8" fill="#2a214a" stroke="#8b5cf6" stroke-width="1.2" />
+  <text x="600" y="296" text-anchor="middle" class="pill-text" style="font-weight:700;">Existing Orchestration Spine (packages/core/src/orchestration/run.ts · router.ts · contract.ts)</text>
+  <line x1="600" y1="324" x2="600" y2="350" class="arrow" marker-end="url(#head-slate)" />
+
+  <!-- 02 / CONTROL -->
+  <rect x="90" y="354" width="1020" height="114" rx="12" fill="#13182b" stroke="#6366f1" stroke-width="1.6" />
+  <text x="114" y="378" class="tier-tag" fill="#818cf8">02 / CONTROL</text>
+  <text x="1086" y="378" text-anchor="end" class="tier-tag" fill="#818cf8">CODE ENFORCES</text>
+  <text x="600" y="382" text-anchor="middle" class="box-title">Deterministic Executive Kernel</text>
+  <rect x="114" y="396" width="184" height="28" rx="6" fill="#1d2542" stroke="#4338ca" stroke-width="1" />
+  <text x="206" y="414" text-anchor="middle" class="pill-text">Contract &amp; DAG Check</text>
+  <rect x="308" y="396" width="184" height="28" rx="6" fill="#1d2542" stroke="#4338ca" stroke-width="1" />
+  <text x="400" y="414" text-anchor="middle" class="pill-text">Permissions &amp; Bridges</text>
+  <rect x="502" y="396" width="194" height="28" rx="6" fill="#1d2542" stroke="#4338ca" stroke-width="1" />
+  <text x="599" y="414" text-anchor="middle" class="pill-text">Bounded Scheduler</text>
+  <rect x="706" y="396" width="184" height="28" rx="6" fill="#1d2542" stroke="#4338ca" stroke-width="1" />
+  <text x="798" y="414" text-anchor="middle" class="pill-text">ACID Transactions</text>
+  <rect x="900" y="396" width="186" height="28" rx="6" fill="#1d2542" stroke="#4338ca" stroke-width="1" />
+  <text x="993" y="414" text-anchor="middle" class="pill-text">Operation Ledger</text>
+  <text x="600" y="452" text-anchor="middle" class="mono-small">Durable FSM:  Queued → Allocated → Executing → Verifying → Verified completion  (Failure → Recovery &amp; Replanning ⇢ Executing)</text>
+
+  <!-- Split Arrows 02 -> 03 & 04 -->
+  <path d="M 340 468 L 340 494" class="arrow" marker-end="url(#head-slate)" />
+  <path d="M 860 468 L 860 494" class="arrow" marker-end="url(#head-slate)" />
+
+  <!-- 03 / CAPABILITIES -->
+  <rect x="90" y="498" width="498" height="176" rx="12" fill="#0d1f1c" stroke="#10b981" stroke-width="1.6" />
+  <text x="114" y="522" class="tier-tag" fill="#34d399">03 / CAPABILITIES</text>
+  <text x="114" y="546" class="box-title">Keel Intelligence &amp; 4-Mode Isolation</text>
+  <text x="114" y="572" class="box-sub">• Unified Skill Pool + Capability Registry</text>
+  <text x="114" y="594" class="box-sub">• Deterministic &amp; Semantic Conflict Resolver</text>
+  <text x="114" y="616" class="box-sub">• 4 Topologies: Single · Composed · Sequential · Isolated</text>
+  <text x="114" y="638" class="box-sub">• Workload Packs + Verified Skill Performance Feedback</text>
+  <text x="114" y="658" class="mono-small">keel.ts · skill-isolation.ts · skill-pool/ · packs.ts</text>
+
+  <!-- 04 / KNOWLEDGE -->
+  <rect x="612" y="498" width="498" height="176" rx="12" fill="#0d1f1c" stroke="#14b8a6" stroke-width="1.6" />
+  <text x="636" y="522" class="tier-tag" fill="#2dd4bf">04 / KNOWLEDGE</text>
+  <text x="636" y="546" class="box-title">Context Compiler &amp; Shared Blackboard</text>
+  <text x="636" y="572" class="box-sub">• PromptAssembler (&lt;8k startup, prefix-cached slots)</text>
+  <text x="636" y="594" class="box-sub">• MemoryStore + SQLite FTS5 + OrchestrationIndex</text>
+  <text x="636" y="616" class="box-sub">• Shared Blackboard (SQLite) &amp; Artifact Registry (artifact://)</text>
+  <text x="636" y="638" class="box-sub">• Optional Plugin MCPs: Graphiti KG · Deep Research</text>
+  <text x="636" y="658" class="mono-small">prompt-assembler.ts · memory/ · search-index.ts · blackboard.ts</text>
+
+  <!-- Merge Arrows 03/04 -> 05 -->
+  <path d="M 340 674 L 340 692 L 600 692 L 600 712" class="arrow" marker-end="url(#head-slate)" />
+  <path d="M 860 674 L 860 692 L 600 692" class="arrow" />
+
+  <!-- 05 / SPECIALIZATION -->
+  <rect x="90" y="716" width="1020" height="122" rx="12" fill="#0f1829" stroke="#3b82f6" stroke-width="1.6" />
+  <text x="114" y="740" class="tier-tag" fill="#60a5fa">05 / SPECIALIZATION</text>
+  <text x="600" y="744" text-anchor="middle" class="box-title">Adaptive Agent Execution (Model Router · Agent Manager · Escalation)</text>
+  <rect x="114" y="760" width="154" height="32" rx="6" fill="#172540" stroke="#2563eb" stroke-width="1" />
+  <text x="191" y="780" text-anchor="middle" class="pill-text">Engineer</text>
+  <rect x="278" y="760" width="154" height="32" rx="6" fill="#172540" stroke="#2563eb" stroke-width="1" />
+  <text x="355" y="780" text-anchor="middle" class="pill-text">Researcher</text>
+  <rect x="442" y="760" width="154" height="32" rx="6" fill="#172540" stroke="#2563eb" stroke-width="1" />
+  <text x="519" y="780" text-anchor="middle" class="pill-text">Finance</text>
+  <rect x="606" y="760" width="154" height="32" rx="6" fill="#172540" stroke="#2563eb" stroke-width="1" />
+  <text x="683" y="780" text-anchor="middle" class="pill-text">Documents</text>
+  <rect x="770" y="760" width="154" height="32" rx="6" fill="#172540" stroke="#2563eb" stroke-width="1" />
+  <text x="847" y="780" text-anchor="middle" class="pill-text">Designer / Media</text>
+  <rect x="934" y="760" width="152" height="32" rx="6" fill="#172540" stroke="#2563eb" stroke-width="1" />
+  <text x="1010" y="780" text-anchor="middle" class="pill-text">Verifier</text>
+  <text x="600" y="820" text-anchor="middle" class="mono-small">Same model or specialized profiles  •  Private contexts &amp; worktrees  •  Zero-copy Blackboard &amp; Artifact handles</text>
+  <line x1="600" y1="838" x2="600" y2="862" class="arrow" marker-end="url(#head-slate)" />
+
+  <!-- 06 / ACTION -->
+  <rect x="90" y="866" width="1020" height="96" rx="12" fill="#0f1829" stroke="#0ea5e9" stroke-width="1.6" />
+  <text x="114" y="890" class="tier-tag" fill="#38bdf8">06 / ACTION</text>
+  <text x="600" y="894" text-anchor="middle" class="box-title">Universal OpenCode Runtime &amp; On-Demand Leaf Skills / MCPs</text>
+  <text x="600" y="920" text-anchor="middle" class="box-sub">Code &amp; Tools  •  MCP Servers  •  Computer Use (Laptop Mode)  •  OS/Container Sandboxes (bwrap · Docker · E2B)</text>
+  <text x="600" y="944" text-anchor="middle" class="mono-small">On-Demand External Leaf Generators (Zero Core Bloat):  Typst (PDF) · ExcelJS · PptxGenJS · docx · Remotion · OpenSCAD · SearXNG + Firecrawl</text>
+  <line x1="600" y1="962" x2="600" y2="986" class="arrow" marker-end="url(#head-slate)" />
+
+  <!-- 07 / QUALITY -->
+  <rect x="90" y="990" width="1020" height="106" rx="12" fill="#23190c" stroke="#f59e0b" stroke-width="1.6" />
+  <text x="114" y="1014" class="tier-tag" fill="#fbbf24">07 / QUALITY</text>
+  <text x="1086" y="1014" text-anchor="end" class="tier-tag" fill="#fbbf24">HARD GATE</text>
+  <text x="600" y="1018" text-anchor="middle" class="box-title">Independent Verification &amp; Recovery</text>
+  <rect x="114" y="1032" width="234" height="30" rx="6" fill="#33230f" stroke="#b45309" stroke-width="1" />
+  <text x="231" y="1051" text-anchor="middle" class="pill-text">Test / Typecheck / Formula</text>
+  <rect x="360" y="1032" width="234" height="30" rx="6" fill="#33230f" stroke="#b45309" stroke-width="1" />
+  <text x="477" y="1051" text-anchor="middle" class="pill-text">Render &amp; Citation Checks</text>
+  <rect x="606" y="1032" width="234" height="30" rx="6" fill="#33230f" stroke="#b45309" stroke-width="1" />
+  <text x="723" y="1051" text-anchor="middle" class="pill-text">Diagnose &amp; Escalate</text>
+  <rect x="852" y="1032" width="234" height="30" rx="6" fill="#33230f" stroke="#b45309" stroke-width="1" />
+  <text x="969" y="1051" text-anchor="middle" class="pill-text">Reverify &amp; Record Evidence</text>
+  <text x="600" y="1084" text-anchor="middle" class="mono-small">Persisted verification_evidence gates Verified completion  •  No model may self-certify without evidence</text>
+  <line x1="600" y1="1096" x2="600" y2="1116" class="arrow" marker-end="url(#head-slate)" />
+
+  <!-- VERIFIED DELIVERABLES -->
+  <rect x="90" y="1120" width="1020" height="44" rx="10" fill="#0d2922" stroke="#10b981" stroke-width="1.6" />
+  <text x="600" y="1147" text-anchor="middle" class="box-title" style="fill:#6ee7b7;">Verified Professional Deliverables &amp; Completed Work</text>
+  <line x1="600" y1="1164" x2="600" y2="1184" class="arrow" marker-end="url(#head-slate)" />
+
+  <!-- 08 / EVOLUTION -->
+  <rect x="90" y="1188" width="1020" height="84" rx="12" fill="#1c1129" stroke="#a855f7" stroke-width="1.6" />
+  <text x="114" y="1212" class="tier-tag" fill="#c084fc">08 / EVOLUTION</text>
+  <text x="1086" y="1212" text-anchor="end" class="tier-tag" fill="#c084fc">OFFLINE /evolve</text>
+  <text x="600" y="1216" text-anchor="middle" class="box-title">Controlled Self-Evolution Laboratory (Playbooks &amp; Routing Weights)</text>
+  <text x="600" y="1244" text-anchor="middle" class="box-sub">Observe → Identify → Propose → Isolate (Worktree) → Benchmark (eval.ts) → Validate → Approve (Needs-You) → Promote &amp; Monitor</text>
+  <text x="600" y="1262" text-anchor="middle" class="mono-small">Zero live runtime codegen  •  Versioned snapshots for 1-click rollback  •  Human-gated PRs for code changes</text>
+
+  <!-- SHARED FOUNDATION -->
+  <rect x="90" y="1290" width="1020" height="68" rx="12" fill="#111622" stroke="#334155" stroke-width="1.5" />
+  <text x="600" y="1314" text-anchor="middle" class="tier-tag" fill="#94a3b8">SHARED SYSTEM FOUNDATION (packages/schema → packages/core &amp; protocol → packages/server)</text>
+  <text x="600" y="1340" text-anchor="middle" class="box-sub">SQLite + Drizzle  •  Typed Bus Events  •  SessionExecution  •  Trust Boundaries  •  Permissions  •  Usage  •  /doctor &amp; OTel  •  Backups</text>
+
+  <!-- CUT FROM CORE FOOTER -->
+  <rect x="90" y="1374" width="1020" height="44" rx="8" fill="#1c1215" stroke="#9f1239" stroke-width="1.2" />
+  <text x="600" y="1401" text-anchor="middle" class="mono-small" style="fill:#fda4af;">REMOVED FROM CORE (Zero Bloat):  Agent Society Markets  •  Formal Belief Engines  •  Live Tool Codegen  •  Custom Core KG/Media  •  Nexus Physics FX</text>
+
+  <!-- LEFT FEEDBACK LOOP: 07 / QUALITY -> 01 / INTELLIGENCE -->
+  <path d="M 90 1043 L 40 1043 L 40 258 L 86 258" class="dash-amber" marker-end="url(#head-amber)" />
+  <text x="26" y="650" text-anchor="middle" transform="rotate(-90 26 650)" class="tier-tag" fill="#f59e0b">FAILURE · REPLAN · ESCALATE</text>
+
+  <!-- RIGHT FEEDBACK LOOP: 08 / EVOLUTION -> 01 / INTELLIGENCE -->
+  <path d="M 1110 1230 L 1160 1230 L 1160 258 L 1114 258" class="dash-violet" marker-end="url(#head-violet)" />
+  <text x="1176" y="740" text-anchor="middle" transform="rotate(90 1176 740)" class="tier-tag" fill="#a855f7">VALIDATED PLAYBOOKS &amp; SKILL FEEDBACK</text>
+</svg>

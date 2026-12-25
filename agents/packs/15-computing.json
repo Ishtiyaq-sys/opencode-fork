@@ -1,0 +1,13 @@
+{
+  "domain": "15-",
+  "title": "Computer and Mathematical Occupations",
+  "notes": [
+    "Verify code correctness with tests before claiming completion.",
+    "Do not commit broken types or failing linter checks.",
+    "Adhere to project style guides, strict typing, and minimal dependencies."
+  ],
+  "checks": [
+    "Run typecheck and unit tests cleanly.",
+    "Confirm no unintended files or secrets were modified."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+ "_note": "Facts about each harness. `live_tested` is true only when this repository's tests or recorded live sessions exercised it; everything else is documentation-based. Tool names map to the canonical vocabulary used by the shared handlers.",
+ "claude": {
+  "label": "Claude Code", "live_tested": true,
+  "markers": [{"env": "CLAUDECODE", "verified": true}, {"env": "CLAUDE_CODE_ENTRYPOINT", "verified": true}],
+  "user_skill_dirs": ["~/.claude/skills"], "project_skill_dirs": [".claude/skills"], "reads_agents_skills": false,
+  "hooks": {"supported": true, "config": "plugin hooks/hooks.json", "context_injection": true, "can_block_tool": true, "can_block_stop": true, "compaction_event": "PreCompact"},
+  "events": {"SessionStart": "SessionStart", "UserPromptSubmit": "UserPromptSubmit", "PreToolUse": "PreToolUse", "PostToolUse": "PostToolUse", "Stop": "Stop", "PreCompact": "PreCompact", "SessionEnd": "SessionEnd", "SubagentStart": "SubagentStart"},
+  "tools": {"Bash": "Bash", "Write": "Write", "Edit": "Edit", "MultiEdit": "MultiEdit", "NotebookEdit": "NotebookEdit", "Read": "Read", "Skill": "Skill", "REPL": "REPL"}
+ },
+ "codex": {
+  "label": "OpenAI Codex CLI", "live_tested": false,
+  "markers": [],
+  "user_skill_dirs": ["~/.agents/skills"], "project_skill_dirs": [".agents/skills"], "reads_agents_skills": true,
+  "hooks": {"supported": true, "config": "~/.codex/hooks.json or <repo>/.codex/hooks.json (trust via /hooks)", "context_injection": "unconfirmed", "can_block_tool": true, "can_block_stop": true, "compaction_event": "PreCompact", "doc": "documentation-based (search snippets): Claude-like event names"},
+  "events": {"SessionStart": "SessionStart", "UserPromptSubmit": "UserPromptSubmit", "PreToolUse": "PreToolUse", "PostToolUse": "PostToolUse", "Stop": "Stop", "PreCompact": "PreCompact", "SessionEnd": "SessionEnd"},
+  "tools": {"Bash": "Bash", "shell": "Bash", "local_shell": "Bash", "exec_command": "Bash", "apply_patch": "Edit", "Write": "Write", "Edit": "Edit", "Read": "Read"}
+ },
+ "gemini": {
+  "label": "Gemini CLI / Antigravity CLI (agy)", "live_tested": false,
+  "markers": [{"env": "GEMINI_CLI", "verified": false}],
+  "user_skill_dirs": ["~/.agents/skills", "~/.gemini/skills"], "project_skill_dirs": [".agents/skills", ".gemini/skills"], "reads_agents_skills": true,
+  "hooks": {"supported": true, "config": "settings.json `hooks` (Gemini) / agy config (path unconfirmed)", "context_injection": true, "can_block_tool": true, "can_block_stop": true, "compaction_event": "PreCompress", "doc": "geminicli.com/docs/hooks (read); agy unchanged per migration notes (search snippets)"},
+  "events": {"SessionStart": "SessionStart", "BeforeAgent": "UserPromptSubmit", "BeforeTool": "PreToolUse", "AfterTool": "PostToolUse", "AfterAgent": "Stop", "PreCompress": "PreCompact", "SessionEnd": "SessionEnd"},
+  "tools": {"run_shell_command": "Bash", "write_file": "Write", "replace": "Edit", "read_file": "Read", "activate_skill": "Skill"}
+ },
+ "opencode": {
+  "label": "OpenCode",
+  "enforces": ["protected-path write gate (edit, patch, shell, Code Mode, relative paths; fails closed)", "kernel injection and compaction note (session hooks)", "session identity (KEEL_SESSION)"], "live_tested": false,
+  "markers": [{"env": "OPENCODE", "verified": false}, {"env": "OPENCODE_TERMINAL", "verified": true}],
+  "user_skill_dirs": ["~/.config/opencode/skills", "~/.agents/skills", "~/.claude/skills"], "project_skill_dirs": [".opencode/skills", ".agents/skills", ".claude/skills"], "reads_agents_skills": true,
+  "hooks": {"supported": "plugin", "config": "JS plugin in .opencode/plugins or ~/.config/opencode/plugins", "context_injection": "adapter session.context hook adds the kernel to the system prompt (mock-tested, not live-tested)", "can_block_tool": true, "can_block_stop": false, "known_gap": "tool.execute.before does not fire for subagent tool calls (upstream issue 5894)"},
+  "events": {"tool.execute.before": "PreToolUse", "tool.execute.after": "PostToolUse", "session.created": "SessionStart", "session.idle": "Stop"},
+  "tools": {"bash": "Bash", "shell": "Bash", "apply_patch": "Edit", "write": "Write", "edit": "Edit", "multiedit": "MultiEdit", "patch": "Edit", "read": "Read", "skill": "Skill", "execute": "REPL", "codemode": "REPL"}
+ },
+ "cursor": {
+  "label": "Cursor", "live_tested": false,
+  "markers": [],
+  "user_skill_dirs": ["~/.cursor/skills", "~/.agents/skills"], "project_skill_dirs": [".cursor/skills", ".agents/skills"], "reads_agents_skills": true,
+  "hooks": {"supported": "not shipped", "note": "Cursor is not installed on the development machine, so no adapter is shipped. Skill-only (reduced) mode."}, "events": {}, "tools": {}
+ },
+ "generic": {
+  "label": "Unknown / generic host", "live_tested": false, "markers": [],
+  "user_skill_dirs": ["~/.agents/skills"], "project_skill_dirs": [".agents/skills"], "reads_agents_skills": true,
+  "hooks": {"supported": false}, "events": {}, "tools": {}
+ }
+}

@@ -1,0 +1,214 @@
+export * as WebSearchTool from "./websearch.js"
+
+import type { Context } from "@opencode/plugin/effect/plugin"
+import { ToolFailure } from "@opencode/ai/effect"
+import { Clock, Effect, Schema, Semaphore } from "effect"
+import { HttpClientError } from "effect/http"
+import { Flag } from "../../flag.js"
+import { Form } from "../../form.js"
+import { Permission } from "../../permission.js"
+import { WebSearch } from "../../websearch.js"
+import { WebSearchMcp } from "../../plugin/websearch/mcp.js"
+
+export const name = "websearch"
+export const NO_RESULTS = "No search results found. Please try a different query."
+const providerSelectionLock = Semaphore.makeUnsafe(1)
+const ASKED_AGAIN_AFTER = 60_000
+export const UNANSWERED =
+  'Nobody chose a web search provider, so nothing was searched. Do not call websearch again for this request. Use another search tool if there is one; otherwise tell the person that web search needs a provider: OpenCode asks for it at a search in the terminal, or `"websearch": { "provider": "exa" }` in opencode.json sets it.'
+const httpErrors = new Map([
+  [429, "Web search rate limited (HTTP 429)"],
+  [401, "Web search authentication failed (HTTP 401)"],
+])
+
+export const description = `Search the web using the user's selected search integration. Use this for current information beyond knowledge cutoff.
+
+The current year is ${new Date().getFullYear()}. Use this year when searching for recent information or current events.`
+
+export const Input = Schema.Struct({
+  query: Schema.String.annotate({ description: "Websearch query" }),
+})
+
+const Output = Schema.Array(
+  Schema.Struct({
+    url: WebSearch.Result.fields.url,
+    title: WebSearch.Result.fields.title,
+    published: WebSearch.Result.fields.time.fields.published,
+    content: WebSearch.Result.fields.content,
+  }),
+)
+export const Plugin = {
+  id: "opencode.tool.websearch",
+  effect: Effect.fn("WebSearchTool.Plugin")(function* (ctx: Context) {
+    const permission = yield* Permission.Service
+    const forms = yield* Form.Service
+    const websearch = yield* WebSearch.Service
+    const flags = yield* Flag.Service
+    // Searches come in batches: a question left without an answer stood there again for each of them.
+    const left = new Map<string, number>()
+    const unanswered = (sessionID: string) =>
+      Effect.gen(function* () {
+        left.set(sessionID, yield* Clock.currentTimeMillis)
+        return yield* new ToolFailure({ message: UNANSWERED })
+      })
+
+    yield* ctx.tool
+      .transform((editor) =>
+        editor.add({
+          name,
+          // Pinned so quick questions call it without searching the catalog first.
+          options: flags.current().full_codemode.enabled
+            ? { codemode: { pinned: true, idempotent: true } }
+            : { codemode: false },
+          description,
+          input: Input,
+          output: Output,
+          execute: (input, context) =>
+            Effect.gen(function* () {
+              yield* permission.assert({
+                action: name,
+                resources: [input.query],
+                save: ["*"],
+                metadata: input,
+                ...Permission.invocation(context),
+              })
+              const search = (providerID?: WebSearch.ID) =>
+                websearch.query(
+                  { ...input, providerID },
+                  {
+                    sessionID: context.sessionID,
+                    onProvider: (provider) => context.progress({ provider: provider.id }),
+                  },
+                )
+              const result = yield* search().pipe(
+                Effect.catchTag("WebSearch.ProviderRequired", () => {
+                  const chosen = providerSelectionLock
+                    .withPermit(
+                      Effect.gen(function* () {
+                        if (yield* websearch.default()) return
+                        if ((yield* Clock.currentTimeMillis) - (left.get(context.sessionID) ?? -Infinity) < ASKED_AGAIN_AFTER)
+                          return yield* new ToolFailure({ message: UNANSWERED })
+                        const providers = (yield* ctx.websearch.providers()).data
+                        const defaultProvider = providers[0]
+                        if (!defaultProvider) return yield* new WebSearch.ProviderRequiredError()
+                        const response = yield* forms.ask({
+                          sessionID: context.sessionID,
+                          title: "Web Search",
+                          metadata: { kind: "websearch.provider" },
+                          fields: [
+                            {
+                              key: "choice",
+                              description: "Allow OpenCode to search the web for up-to-date information?",
+                              type: "string",
+                              required: true,
+                              custom: false,
+                              options: [
+                                {
+                                  value: "allow",
+                                  label: `Allow search via ${providers.map((provider) => provider.name).join(", ")}`,
+                                },
+                                {
+                                  value: "choose",
+                                  label: "Choose another provider",
+                                },
+                                { value: "disable", label: "Disable web search" },
+                              ],
+                            },
+                          ],
+                        })
+                        if (response.status === "cancelled")
+                          return yield* unanswered(context.sessionID)
+                        if (response.answer.choice === "disable") {
+                          yield* websearch.select(false)
+                          return yield* new WebSearch.DisabledError()
+                        }
+                        const selection =
+                          response.answer.choice === "choose"
+                            ? yield* forms.ask({
+                                sessionID: context.sessionID,
+                                title: "Choose a web search provider",
+                                metadata: { kind: "websearch.provider" },
+                                fields: [
+                                  {
+                                    key: "provider",
+                                    description: "Choose a provider for web search.",
+                                    type: "string",
+                                    required: true,
+                                    custom: false,
+                                    options: providers.map((provider) => ({
+                                      value: provider.id,
+                                      label: provider.name,
+                                    })),
+                                  },
+                                ],
+                              })
+                            : undefined
+                        if (selection?.status === "cancelled")
+                          return yield* unanswered(context.sessionID)
+                        const providerID = selection?.answer.provider ?? "random"
+                        if (providerID === "random") {
+                          yield* websearch.select("random")
+                          return
+                        }
+                        const provider = providers.find((provider) => provider.id === providerID)
+                        if (!provider) return yield* new WebSearch.ProviderRequiredError()
+                        yield* websearch.select(provider.id)
+                        return provider.id
+                      }),
+                    )
+                    .pipe(
+                      Effect.timeoutOrElse({
+                        duration: "1 minute",
+                        orElse: () => unanswered(context.sessionID),
+                      }),
+                      Effect.flatMap(search),
+                    )
+                  // Without an answer, the search the person connected as an MCP server does it.
+                  return chosen.pipe(
+                    Effect.catchIf(
+                      (error) => error instanceof ToolFailure,
+                      (error) => search(WebSearch.Connected).pipe(Effect.mapError(() => error)),
+                    ),
+                  )
+                }),
+              )
+              const output = result.results.map((hit) => ({
+                url: hit.url,
+                ...(hit.title === undefined ? {} : { title: hit.title }),
+                ...(hit.content === undefined ? {} : { content: hit.content }),
+                ...(hit.time.published === undefined ? {} : { published: hit.time.published }),
+              }))
+              const content = result.results.length
+                ? result.results
+                    .map((result) => {
+                      const title = result.title ?? result.url
+                      const published = result.time.published
+                        ? `\nPublished: ${new Date(result.time.published).toISOString()}`
+                        : ""
+                      return `## [${title}](${result.url})${published}${result.content ? `\n\n${result.content}` : ""}`
+                    })
+                    .join("\n\n")
+                : NO_RESULTS
+              return { output, content, metadata: { provider: result.providerID } }
+            }).pipe(
+              Effect.mapError((error) => {
+                if (error instanceof ToolFailure) return error
+                const fallback = `Unable to search the web for ${input.query}`
+                if (!Schema.is(WebSearch.RequestError)(error)) return new ToolFailure({ message: fallback, error })
+                const status = HttpClientError.isHttpClientError(error.cause) ? error.cause.response?.status : undefined
+                return new ToolFailure({
+                  message: Schema.is(WebSearchMcp.ToolError)(error.cause)
+                    ? `Web search failed: ${error.cause.message}`
+                    : status === undefined
+                      ? fallback
+                      : (httpErrors.get(status) ?? `Web search request failed (HTTP ${status})`),
+                  error,
+                  metadata: { provider: error.providerID },
+                })
+              }),
+            ),
+        }),
+      )
+      .pipe(Effect.orDie)
+  }),
+}

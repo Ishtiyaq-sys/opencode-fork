@@ -1,0 +1,7 @@
+#!/bin/sh
+# Launch the Keel Code Mode MCP server from the venv created by `keel cm-setup`.
+HOME_DIR="${KEEL_HOME:-$HOME/.local/share/keel}"
+PY="$HOME_DIR/venv-cm/bin/python"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+[ -x "$PY" ] || { echo "keel-cm: Code Mode venv missing; run 'keel cm-setup'" >&2; exit 1; }
+KEEL_HOME="$HOME_DIR" exec "$PY" "$ROOT/codemode/server.py"

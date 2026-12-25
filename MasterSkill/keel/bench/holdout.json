@@ -1,0 +1,178 @@
+[
+ {
+  "q": "Our nightly job sometimes hangs and nobody knows the root cause, help me investigate the failure properly",
+  "expect": [
+   "skill/systematic-debugging"
+  ]
+ },
+ {
+  "q": "Use red green refactor: tests before the code for this billing module",
+  "expect": [
+   "skill/test-driven-development"
+  ]
+ },
+ {
+  "q": "I do not trust that this is finished, demonstrate it is working before you tell me it is done",
+  "expect": [
+   "skill/verification-before-completion"
+  ]
+ },
+ {
+  "q": "Break this spec into an ordered implementation plan with small tasks",
+  "expect": [
+   "skill/writing-plans"
+  ]
+ },
+ {
+  "q": "Help me think through the requirements for this idea before we start building",
+  "expect": [
+   "skill/brainstorming"
+  ]
+ },
+ {
+  "q": "My cover letter reads robotic, rewrite it so it sounds like a person wrote it but keep the dates and names",
+  "expect": [
+   "skill/humanizer"
+  ]
+ },
+ {
+  "q": "Review the visual design of this dashboard: hierarchy, spacing and type scale",
+  "expect": [
+   "skill/impeccable"
+  ]
+ },
+ {
+  "q": "Create a bold, distinctive homepage for a design studio, not a template look",
+  "expect": [
+   "skill/frontend-design",
+   "skill/design-taste-frontend",
+   "skill/impeccable"
+  ]
+ },
+ {
+  "q": "Why does this function return wrong values only sometimes? Find the underlying cause rather than patching symptoms",
+  "expect": [
+   "skill/systematic-debugging"
+  ]
+ },
+ {
+  "q": "Redesign my portfolio site so it feels premium with careful art direction",
+  "expect": [
+   "skill/design-taste-frontend",
+   "skill/impeccable",
+   "skill/frontend-design"
+  ]
+ },
+ {
+  "q": "Strip the marketing fluff and AI phrasing from this product description",
+  "expect": [
+   "skill/humanizer"
+  ]
+ },
+ {
+  "q": "Plan the migration to the new database as a sequence of implementable steps",
+  "expect": [
+   "skill/writing-plans"
+  ]
+ },
+ {
+  "q": "Bump the version number in package.json to 2.0.1",
+  "expect": []
+ },
+ {
+  "q": "How do I undo my last git commit",
+  "expect": []
+ },
+ {
+  "q": "What time zone is Tokyo in",
+  "expect": []
+ },
+ {
+  "q": "Print the first 20 lines of this log",
+  "expect": []
+ },
+ {
+  "q": "Is port 3000 in use right now",
+  "expect": []
+ },
+ {
+  "q": "Sort these names alphabetically",
+  "expect": []
+ },
+ {
+  "q": "What does the HTTP 418 status mean",
+  "expect": []
+ },
+ {
+  "q": "Delete the node_modules folder",
+  "expect": []
+ },
+ {
+  "q": "Count the number of words in this document",
+  "expect": []
+ },
+ {
+  "q": "Write a haiku about autumn",
+  "expect": []
+ },
+ {
+  "q": "Tell me a fun fact about octopuses",
+  "expect": []
+ },
+ {
+  "q": "Which python version does this project need",
+  "expect": []
+ },
+ {
+  "q": "Zip the output directory",
+  "expect": []
+ },
+ {
+  "q": "Show the git log for the last five commits",
+  "expect": []
+ },
+ {
+  "q": "Replace foo with bar in all markdown files",
+  "expect": []
+ },
+ {
+  "q": "How do I center a div",
+  "expect": []
+ },
+ {
+  "q": "Calculate the compound interest on 5000 at 4 percent for 10 years",
+  "expect": []
+ },
+ {
+  "q": "Check whether the server is responding on localhost",
+  "expect": []
+ },
+ {
+  "q": "Add a newline at the end of this file",
+  "expect": []
+ },
+ {
+  "q": "Download this pdf and tell me how many pages it has",
+  "expect": []
+ },
+ {
+  "q": "Convert this markdown to html",
+  "expect": []
+ },
+ {
+  "q": "Remind me what the flag -rf does in rm",
+  "expect": []
+ },
+ {
+  "q": "Create a .gitignore for a node project",
+  "expect": []
+ },
+ {
+  "q": "What is the difference between TCP and UDP",
+  "expect": []
+ },
+ {
+  "q": "Make a cup of tea analogy for recursion",
+  "expect": []
+ }
+]

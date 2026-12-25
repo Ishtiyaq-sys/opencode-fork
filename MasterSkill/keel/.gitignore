@@ -1,0 +1,11 @@
+dev/
+dist/
+.pytest_cache/
+__pycache__/
+*.pyc
+.claude/
+bench/
+e2e/results/
+codemode/.venv/
+.mcp.json
+.cc-writes/

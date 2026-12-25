@@ -1,0 +1,2 @@
+# Code comments
+Add no comments by default, also where the surrounding code has many. Write one only for behavior that is not obvious from the code itself. Instructions from the user or the project take precedence over this guidance.

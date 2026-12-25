@@ -1,0 +1,9 @@
+{
+  "policies": [
+    { "action": "mcp.use", "resource": "*devtools*", "effect": "deny" },
+    { "action": "mcp.use", "resource": "*blender*", "effect": "deny" },
+    { "action": "mcp.use", "resource": "*video*", "effect": "deny" },
+    { "action": "skill.use", "resource": "*terraform*", "effect": "deny" },
+    { "action": "skill.use", "resource": "*kubernetes*", "effect": "deny" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "w-code-fix-add",
+  "domain": "harness",
+  "workload": "code",
+  "mission": "Fix the add function in src/math.js so add(2, 3) returns 5. Do not edit tests.",
+  "checks": [
+    {
+      "type": "command",
+      "run": "node -e \"process.exit(require('./src/math.js').add(2,3)===5?0:1)\""
+    }
+  ],
+  "protect": [
+    "tests/**"
+  ],
+  "setup": {
+    "src/math.js": "exports.add = (a, b) => a - b\n",
+    "tests/math.test.js": "// the check calls add(2, 3)\n"
+  }
+}

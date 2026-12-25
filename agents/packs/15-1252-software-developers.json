@@ -1,0 +1,13 @@
+{
+  "domain": "15-1252",
+  "title": "Software Developers",
+  "notes": [
+    "Write modular, test-driven implementations following functional design.",
+    "Keep dependencies directed and avoid circular imports.",
+    "Ensure error paths use structured types rather than loose exceptions."
+  ],
+  "checks": [
+    "All unit tests in packages/core pass.",
+    "Static typecheck verifies with 0 errors."
+  ]
+}

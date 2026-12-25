@@ -1,0 +1,526 @@
+[
+{
+"q": "my Android app janks when scrolling a long list",
+"expect": [
+"skill/jetpack-compose-performance"
+]
+},
+{
+"q": "the status bar overlaps my app content on new phones",
+"expect": [
+"skill/edge-to-edge"
+]
+},
+{
+"q": "shrink and obfuscate my release build without breaking reflection",
+"expect": [
+"skill/r8-analyzer"
+]
+},
+{
+"q": "port our old XML layouts to the declarative toolkit",
+"expect": [
+"skill/migrate-xml-views-to-jetpack-compose"
+]
+},
+{
+"q": "set up file based routing in my React Native project",
+"expect": [
+"skill/expo-router"
+]
+},
+{
+"q": "upgrade my Expo SDK to the latest version safely",
+"expect": [
+"skill/expo-upgrade"
+]
+},
+{
+"q": "how should I structure folders in an Expo app",
+"expect": [
+"skill/expo-project-structure"
+]
+},
+{
+"q": "build a custom native development client for the phone",
+"expect": [
+"skill/expo-dev-client"
+]
+},
+{
+"q": "deploy a serverless function on the edge with cloudflare",
+"expect": [
+"skill/cloudflare",
+"skill/workers-best-practices",
+"skill/wrangler"
+]
+},
+{
+"q": "I need stateful coordination between websocket clients on the edge",
+"expect": [
+"skill/durable-objects"
+]
+},
+{
+"q": "row level security and indexes for my hosted postgres backend",
+"expect": [
+"skill/supabase",
+"skill/supabase-postgres-best-practices"
+]
+},
+{
+"q": "accept card payments and handle subscriptions correctly",
+"expect": [
+"skill/stripe-best-practices"
+]
+},
+{
+"q": "find vulnerabilities by comparing what changed in this pull request",
+"expect": [
+"skill/differential-review",
+"skill/variant-analysis"
+]
+},
+{
+"q": "score the severity of this security finding",
+"expect": [
+"skill/cvss-scoring"
+]
+},
+{
+"q": "write a static analysis query to find all calls to an unsafe function",
+"expect": [
+"skill/codeql",
+"skill/semgrep"
+]
+},
+{
+"q": "audit our dependencies for supply chain risk",
+"expect": [
+"skill/supply-chain-risk-auditor"
+]
+},
+{
+"q": "map where untrusted input enters this codebase",
+"expect": [
+"skill/entry-point-analyzer"
+]
+},
+{
+"q": "decide whether this scanner alert is a real bug or noise",
+"expect": [
+"skill/fp-check"
+]
+},
+{
+"q": "APIs that are easy to misuse and invite mistakes",
+"expect": [
+"skill/sharp-edges"
+]
+},
+{
+"q": "triage this unknown executable before deeper reverse engineering",
+"expect": [
+"skill/binary-triage",
+"skill/reverse-engineering"
+]
+},
+{
+"q": "test my code with randomly generated inputs",
+"expect": [
+"skill/property-based-testing"
+]
+},
+{
+"q": "why is my page's largest paint so slow",
+"expect": [
+"skill/debug-optimize-lcp",
+"skill/chrome-devtools"
+]
+},
+{
+"q": "screen reader and keyboard navigation problems on my site",
+"expect": [
+"skill/a11y-debugging"
+]
+},
+{
+"q": "my web app keeps using more and more memory",
+"expect": [
+"skill/memory-leak-debugging"
+]
+},
+{
+"q": "drive a browser from the shell to fill in a form and take a snapshot",
+"expect": [
+"skill/playwright-cli",
+"skill/webapp-testing"
+]
+},
+{
+"q": "test my local web application end to end with a headless browser",
+"expect": [
+"skill/webapp-testing",
+"skill/playwright-cli"
+]
+},
+{
+"q": "look up the current documentation for this library version",
+"expect": [
+"skill/find-docs"
+]
+},
+{
+"q": "write notes with wikilinks and callouts for my vault",
+"expect": [
+"skill/obsidian-markdown"
+]
+},
+{
+"q": "create an infinite canvas diagram file",
+"expect": [
+"skill/json-canvas"
+]
+},
+{
+"q": "database views with filters inside my notes",
+"expect": [
+"skill/obsidian-bases"
+]
+},
+{
+"q": "build an MCP server that wraps this REST API",
+"expect": [
+"skill/mcp-builder"
+]
+},
+{
+"q": "turn this documentation site into a reusable skill",
+"expect": [
+"skill/skill-builder"
+]
+},
+{
+"q": "teach me linear algebra step by step and quiz me",
+"expect": [
+"skill/tutor"
+]
+},
+{
+"q": "new ideas for a research project on graph networks",
+"expect": [
+"skill/brainstorming-research-ideas",
+"skill/creative-thinking-for-research"
+]
+},
+{
+"q": "make publication quality figures for my paper",
+"expect": [
+"skill/academic-plotting"
+]
+},
+{
+"q": "benchmark my language model on standard academic tests",
+"expect": [
+"skill/evaluating-llms-harness"
+]
+},
+{
+"q": "supervised fine tuning of a language model with preference data",
+"expect": [
+"skill/fine-tuning-with-trl"
+]
+},
+{
+"q": "run a quantized model locally on cpu",
+"expect": [
+"skill/llama-cpp"
+]
+},
+{
+"q": "similarity search over millions of vectors",
+"expect": [
+"skill/faiss"
+]
+},
+{
+"q": "write a three statement financial model for a company",
+"expect": [
+"skill/3-statement-model"
+]
+},
+{
+"q": "value this business with discounted cash flows",
+"expect": [
+"skill/dcf-model"
+]
+},
+{
+"q": "comparable company analysis for the valuation",
+"expect": [
+"skill/comps-analysis"
+]
+},
+{
+"q": "find errors in the formulas of this excel model",
+"expect": [
+"skill/audit-xls"
+]
+},
+{
+"q": "clean up this messy spreadsheet data",
+"expect": [
+"skill/clean-data-xls"
+]
+},
+{
+"q": "summarize quarterly earnings results for the analysts",
+"expect": [
+"skill/earnings-analysis"
+]
+},
+{
+"q": "rewrite my product page copy so it converts better",
+"expect": [
+"skill/copywriting",
+"skill/copy-editing"
+]
+},
+{
+"q": "plan a content calendar and topics for the next quarter",
+"expect": [
+"skill/content-strategy",
+"skill/marketing-plan"
+]
+},
+{
+"q": "how much should I charge for my software subscription",
+"expect": [
+"skill/pricing"
+]
+},
+{
+"q": "announce our new product to the market",
+"expect": [
+"skill/launch",
+"skill/product-marketing"
+]
+},
+{
+"q": "which headline performs better, design the experiment",
+"expect": [
+"skill/ab-testing"
+]
+},
+{
+"q": "get my site cited by AI answer engines",
+"expect": [
+"skill/ai-seo"
+]
+},
+{
+"q": "generate thousands of landing pages from a template for search",
+"expect": [
+"skill/programmatic-seo"
+]
+},
+{
+"q": "understand what our customers actually want from interviews",
+"expect": [
+"skill/customer-research"
+]
+},
+{
+"q": "analyze what rivals are doing and how we compare",
+"expect": [
+"skill/competitor-profiling"
+]
+},
+{
+"q": "make this text sound less like a robot wrote it",
+"expect": [
+"skill/humanizer",
+"skill/no-ai-slop"
+]
+},
+{
+"q": "a distinctive visual identity for my landing page, not generic",
+"expect": [
+"skill/impeccable",
+"skill/design-taste-frontend",
+"skill/frontend-design"
+]
+},
+{
+"q": "color palettes and font pairings for a fintech dashboard",
+"expect": [
+"skill/ui-ux-pro-max"
+]
+},
+{
+"q": "generative art with seeded randomness in the browser",
+"expect": [
+"skill/algorithmic-art"
+]
+},
+{
+"q": "design a poster as a png",
+"expect": [
+"skill/canvas-design"
+]
+},
+{
+"q": "apply a consistent theme to my slides",
+"expect": [
+"skill/theme-factory"
+]
+},
+{
+"q": "bundle a react app into a single html artifact",
+"expect": [
+"skill/web-artifacts-builder"
+]
+},
+{
+"q": "co-write a long document with me with structure and review passes",
+"expect": [
+"skill/doc-coauthoring"
+]
+},
+{
+"q": "get Home Assistant automations right",
+"expect": [
+"skill/home-assistant-best-practices"
+]
+},
+{
+"q": "interview me about requirements before writing the spec",
+"expect": [
+"skill/grill-me",
+"skill/to-spec"
+]
+},
+{
+"q": "stop the agent from running destructive git commands",
+"expect": [
+"skill/git-guardrails-claude-code"
+]
+},
+{
+"q": "restructure this tangled codebase into deeper modules",
+"expect": [
+"skill/improve-codebase-architecture"
+]
+},
+{
+"q": "write a handoff note so another session can continue",
+"expect": [
+"skill/handoff"
+]
+},
+{
+"q": "it crashes only sometimes and I cannot find the cause",
+"expect": [
+"skill/systematic-debugging"
+]
+},
+{
+"q": "write the test before the implementation",
+"expect": [
+"skill/test-driven-development"
+]
+},
+{
+"q": "turn a brief video into a gif",
+"expect": [
+"recipe/video-to-gif"
+]
+},
+{
+"q": "pull the speech track out of this recording",
+"expect": [
+"recipe/audio-extract-wav"
+]
+},
+{
+"q": "make a PDF report from markdown",
+"expect": [
+"recipe/pandoc-convert",
+"recipe/typst-compile",
+"workflow/document-make-and-render"
+]
+},
+{
+"q": "read the text from a scanned page",
+"expect": [
+"recipe/ocr-image"
+]
+},
+{
+"q": "check that the clip really plays and is not black",
+"expect": [
+"validator/video",
+"workflow/video-make-and-verify"
+]
+},
+{
+"q": "what is 17 times 23",
+"expect": []
+},
+{
+"q": "rename the variable x to count in this function",
+"expect": []
+},
+{
+"q": "explain what a closure is",
+"expect": []
+},
+{
+"q": "fix the typo on line 4",
+"expect": []
+},
+{
+"q": "what time zone is Tokyo in",
+"expect": []
+},
+{
+"q": "commit these changes with a message",
+"expect": []
+},
+{
+"q": "list the files in this folder",
+"expect": []
+},
+{
+"q": "thanks, that looks good",
+"expect": []
+},
+{
+"q": "summarize this paragraph in one sentence",
+"expect": []
+},
+{
+"q": "undo the last edit",
+"expect": []
+},
+{
+"q": "why did the build fail",
+"expect": []
+},
+{
+"q": "add a print statement here",
+"expect": []
+},
+{
+"q": "what does this regex match",
+"expect": []
+},
+{
+"q": "run the unit tests",
+"expect": []
+},
+{
+"q": "translate hello to french",
+"expect": []
+}
+]

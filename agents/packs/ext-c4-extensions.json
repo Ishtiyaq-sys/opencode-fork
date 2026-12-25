@@ -1,0 +1,12 @@
+{
+  "domain": "EXT-C4",
+  "title": "Autonomous Engineering Extensions",
+  "notes": [
+    "Operate within designated capability bounds and security fences.",
+    "Taint untrusted remote payloads and enforce sanitize gates before shell tool execution.",
+    "Prompt human confirmation for high-risk system mutations."
+  ],
+  "checks": [
+    "Verify capability firewall and token redactor pass inspection."
+  ]
+}
