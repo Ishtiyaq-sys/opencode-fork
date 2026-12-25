@@ -560,18 +560,37 @@ export const layer: Layer.Layer<
         const provider = leaf ? Option.getOrUndefined(yield* sessions.get(sessionID).pipe(Effect.option))?.model?.providerID : undefined
         if (leaf) yield* capacity.resize(ctx.settings.limits.maxConcurrentNodes)
         const limit = leaf ? ctx.settings.limits.nodeTimeout : Duration.times(ctx.settings.limits.nodeTimeout, ctx.settings.limits.maxDelegationsPerLead + 1)
+        // The limit counts silence, not total time: a session still streaming or running tools is working and is never cut
+        // off by it. Each step, token, tool call or tool progress of this session moves its start forward.
+        const active = yield* Ref.make(0)
+        const progress = yield* bus
+          .subscribe([
+            SessionEvent.Step.Started,
+            SessionEvent.Step.Ended,
+            SessionEvent.Text.Delta,
+            SessionEvent.Reasoning.Delta,
+            SessionEvent.Tool.Called,
+            SessionEvent.Tool.Progress,
+            SessionEvent.Tool.Success,
+            SessionEvent.Tool.Failed,
+          ])
+          .pipe(
+            Stream.filter((event) => event.data.sessionID === sessionID),
+            Stream.runForEach(() => Clock.currentTimeMillis.pipe(Effect.flatMap((now) => Ref.set(active, now)))),
+            Effect.forkChild({ startImmediately: true }),
+          )
         // `§4`: time spent waiting on a person or on a helper it asked for (its permit lent out) does not count.
-        const deadline = (end: number): Effect.Effect<void> =>
+        const deadline = (start: number): Effect.Effect<void> =>
           Effect.gen(function* () {
-            const target = end + (yield* capacity.waited(sessionID))
+            const target = Math.max(start, yield* Ref.get(active)) + Duration.toMillis(limit) + (yield* capacity.waited(sessionID))
             const now = yield* Clock.currentTimeMillis
             if (now >= target) return
             yield* Effect.sleep(Duration.millis(target - now))
-            return yield* deadline(end)
+            return yield* deadline(start)
           })
         // The clock starts once the session runs: time queued for a permit is not its own.
         const timed = Clock.currentTimeMillis.pipe(
-          Effect.flatMap((start) => Effect.raceFirst(resumed.pipe(Effect.map(Option.some)), deadline(start + Duration.toMillis(limit)).pipe(Effect.as(Option.none())))),
+          Effect.flatMap((start) => Effect.raceFirst(resumed.pipe(Effect.map(Option.some)), deadline(start).pipe(Effect.as(Option.none())))),
         )
         // Held for this session, so it can lend the permit while it waits on a person or a helper it asked for.
         const exit = yield* (leaf ? capacity.withPermit(leaf, provider, sessionID)(timed) : timed).pipe(
@@ -582,6 +601,7 @@ export const layer: Layer.Layer<
             Effect.succeed<Execution>({ kind: "failed", message: errorMessage(error), ...(error instanceof AIError ? { error: toSessionError(error) } : {}) }),
           ),
           Effect.exit,
+          Effect.ensuring(Fiber.interrupt(progress)),
         )
         if (Exit.isFailure(exit)) {
           // The dollar meter interrupts the child itself on a breach; that stop is a budget outcome, not ours to rethrow.
@@ -3187,11 +3207,9 @@ export const layer: Layer.Layer<
           const outcomes = yield* Ref.make<
             ReadonlyMap<string, { readonly result: Orchestration.NodeResult; readonly patch?: string }>
           >(resumed)
-          // A worker and its checks may each use the node timeout once; more than that in one branch is a branch that is stuck.
-          const branchLimit = Duration.times(ctx.settings.limits.nodeTimeout, 2)
-          // `§4`: with the lifecycle on, every task is already bounded where it runs (each attempt by its node deadline, which
-          // skips permit queueing and waits on a person or helper; each check by its own timeout; attempts by their count), so
-          // no wall clock around the whole branch stops a task for time it spent waiting.
+          // Every task is bounded where it runs (each attempt by its node's silence limit, which skips permit queueing and waits
+          // on a person or helper; each check by its own timeout; attempts by their count), so no wall clock around the whole
+          // branch stops a task that is still working.
           const lifecycle = yield* flags.enabled("execution_lifecycle")
           const runTask = (item: (typeof nodes)[number]) =>
             Effect.gen(function* () {
@@ -3254,7 +3272,7 @@ export const layer: Layer.Layer<
                 return [`Dependency ${dep} passed: ${passed.summary}${handle ? ` (full record: ${handle})` : ""}`]
               })
               // Runtime isolation (`H2.2.2`): no shared port or test database between parallel tasks.
-              const attempted = yield* runNode({
+              const result: Orchestration.NodeResult = yield* runNode({
                 ctx,
                 parentSessionID: caller.sessionID,
                 node: item.node,
@@ -3277,20 +3295,7 @@ export const layer: Layer.Layer<
                   OPENCODE_ORCHESTRATION_TASK: item.task.id,
                   DATABASE_URL: `sqlite://${path.join(directory, ".orchestration", "test.db")}`,
                 },
-              }).pipe(lifecycle ? Effect.map(Option.some) : Effect.timeoutOption(branchLimit))
-              // `Y15`: a branch that runs past its limit is stopped and reported as failed, so the wave does not wait for it. A
-              // node's own timeout bounds one attempt; this bounds the worker, its checks and its retries together.
-              const result: Orchestration.NodeResult = Option.isSome(attempted)
-                ? attempted.value
-                : {
-                    nodeID: item.node.id,
-                    sessionID: caller.sessionID,
-                    outcome: "failed",
-                    hops: leadActive.hops + 1,
-                    attempts: 1,
-                    contractVersion: 1,
-                    summary: `Task ${item.task.id} ran past its ${Duration.format(branchLimit)} limit and was stopped`,
-                  }
+              })
               const patch = result.outcome === "passed" ? yield* patchOf(directory, start, item.task.id) : undefined
               if (patch) yield* Effect.promise(() => Bun.write(path.join(root, `${item.task.id}.json`), JSON.stringify({ sessionID: result.sessionID, identity: identity(item) })))
               yield* Ref.update(

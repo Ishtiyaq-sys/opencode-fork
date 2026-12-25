@@ -170,7 +170,7 @@ export class Info extends Schema.Class<Info>("ConfigExperimental.Info")({
             "Times a worker that ran out of steps while still changing files is told to continue, without spending one of its attempts; a tree state seen before never earns one. 0 turns it off. Defaults to 12.",
         }),
         node_timeout: Schema.DurationFromString.pipe(optional).annotate({
-          description: 'Wall-clock limit for one node session execution (default: "30 minutes").',
+          description: 'How long one node session may go without progress (no step, token, tool call or tool progress) before it is stopped; a session that keeps working is never cut off by it (default: "60 minutes").',
         }),
       })
         .pipe(optional)

@@ -357,6 +357,40 @@ describe("Phase 3: budget brakes", () => {
     }),
   )
 
+  it.effect("a node still streaming past its timeout is not cut off: the limit counts silence, not total time", () =>
+    Effect.gen(function* () {
+      const pause = Stream.fromEffect(Effect.sleep("3 seconds")).pipe(Stream.drain)
+      const delta = (text: string) => Stream.make(StreamEvent.textDelta({ id: "t", text }))
+      const working = Stream.make(StreamEvent.textStart({ id: "t" })).pipe(
+        Stream.concat(delta("reading ")),
+        Stream.concat(pause),
+        Stream.concat(delta("editing ")),
+        Stream.concat(pause),
+        Stream.concat(delta("testing")),
+        Stream.concat(pause),
+        Stream.concat(Stream.fromIterable([StreamEvent.textEnd({ id: "t" }), ...done("w-long", "finished the long task")])),
+      )
+      const scripted = yield* scriptedLLM({
+        "orchestration-worker": [working],
+        "orchestration-verifier": [verdict("v-long", true), verdict("v-long-2", true)],
+      })
+      const h = yield* orchestrationLayer(ROUTING_FIXTURE_DIR, {
+        llm: scripted.llmContext,
+        settings: { limits: { node_timeout: Duration.seconds(5) } },
+      })
+      const fiber = yield* h.callRun("long-active", { writeScope: [], mission: MISSION }).pipe(Effect.forkChild({ startImmediately: true }))
+      yield* scripted.llm.wait(1)
+      // 9 seconds in all, never 5 in silence.
+      for (let i = 0; i < 3; i++) {
+        yield* TestClock.adjust("3 seconds")
+        yield* TestClock.withLive(Effect.sleep("20 millis"))
+      }
+      const res = yield* Fiber.join(fiber)
+      expect(JSON.stringify(res.output)).not.toContain("Timed out")
+      expect(res.output.results[0]?.summary).toContain("finished the long task")
+    }),
+  )
+
   it.effect("a lead is not cut off by the leaf timeout while its child works; the child is", () =>
     Effect.gen(function* () {
       const scripted = yield* scriptedLLM({
