@@ -309,14 +309,33 @@ describe("the operating-system boundary for shells", () => {
     await using dir = await tmpdir()
     const file = LaptopSandbox.shellWrapper({ dir: dir.path, shell: "/bin/sh", bwrap: "setsid", args: [], relayTerm: "env" })
     const child = Bun.spawn([file, "-c", "sleep 60"], { detached: true })
-    // Until the command runs, a signal would reach only the relay.
-    for (let i = 0; i < 100 && !fs.readFileSync(`/proc/${child.pid}/task/${child.pid}/children`, "utf8").trim(); i++) await Bun.sleep(10)
+    // Until the command itself runs, a signal would reach only the relay or a launcher still starting: wait for the sleep.
+    const tree = (pid: number): number[] => {
+      const kids = (() => {
+        try {
+          return fs.readFileSync(`/proc/${pid}/task/${pid}/children`, "utf8").trim().split(/\s+/).filter(Boolean).map(Number)
+        } catch {
+          return []
+        }
+      })()
+      return kids.flatMap((kid) => [kid, ...tree(kid)])
+    }
+    const running = () =>
+      tree(child.pid).some((pid) => {
+        try {
+          return fs.readFileSync(`/proc/${pid}/comm`, "utf8").trim() === "sleep"
+        } catch {
+          return false
+        }
+      })
+    for (const deadline = Date.now() + 5000; !running() && Date.now() < deadline; ) await Bun.sleep(10)
+    expect(running()).toBe(true)
     process.kill(-child.pid, "SIGTERM")
-    const settled = await Promise.race([child.exited.then(() => "exited"), Bun.sleep(3000).then(() => "hung")])
+    const settled = await Promise.race([child.exited.then(() => "exited"), Bun.sleep(10_000).then(() => "hung")])
     if (settled === "hung") process.kill(-child.pid, "SIGKILL")
     expect(settled).toBe("exited")
     expect(child.signalCode).toBe("SIGTERM")
-  })
+  }, 20_000)
 
   test.skipIf(!bwrapUsable)("a task can reach OmniRoute's stored sign-ins neither from a shell nor through a file tool", async () => {
     await using dir = await tmpdir()

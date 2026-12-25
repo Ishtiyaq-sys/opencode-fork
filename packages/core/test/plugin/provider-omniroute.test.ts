@@ -106,6 +106,8 @@ describe("OmniRoutePlugin", () => {
           yield* make(server.url.origin, "1 hour").effect(host).pipe(Effect.provide(Config.testLayer(entries)))
           yield* ConfigProviderPlugin.Plugin.effect(host).pipe(Effect.provide(Config.testLayer(entries)))
           yield* (yield* Integration.Service).connection.key({ integrationID: Integration.ID.make("omniroute"), key: "good" })
+          // Discovery runs in the background too; running it here makes the result independent of timing.
+          yield* refreshLocal("omniroute")
           const enabled = (id: string) => models.get(providerID, Model.ID.make(id)).pipe(Effect.map((model) => model?.enabled === true))
           expect(yield* eventually(enabled("gone/model"), (value) => !value)).toBe(false)
           expect(yield* enabled("cx/gpt")).toBe(true)

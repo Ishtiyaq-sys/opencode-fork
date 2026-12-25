@@ -8,11 +8,14 @@ set -euo pipefail
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}"
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 SETTINGS="$CONF/searxng" CACHE="${XDG_DATA_HOME:-$HOME/.local/share}/searxng" UNIT="$CONF/containers/systemd/searxng.container"
-IMAGE=docker.io/searxng/searxng:latest NAME=searxng
+# A fixed release, so a setup today and one next month run the same server. To move on, pick a newer tag from
+# https://hub.docker.com/r/searxng/searxng/tags and run scripts/searxng.sh again.
+IMAGE=docker.io/searxng/searxng:2026.12.25-06c57d66c NAME=searxng
 OC="$HOME/.opencode/bin/opencode"
 [ -x "$OC" ] || OC="$(command -v opencode || true)"
 have() { command -v "$1" >/dev/null 2>&1; }
-answers() { curl -fsS -m 15 "http://127.0.0.1:$1/search?q=opencode&format=json" 2>/dev/null | grep -q '"results"'; }
+# Read whole first: under pipefail, grep -q stopping early makes curl fail with 23 and the check fail falsely.
+answers() { local body; body="$(curl -fsS -m 15 "http://127.0.0.1:$1/search?q=opencode&format=json" 2>/dev/null)" && [[ "$body" == *'"results"'* ]]; }
 healthy() { curl -fsS -m 2 -o /dev/null "http://127.0.0.1:$1/healthz" 2>/dev/null; }
 busy() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
 user_units() { have systemctl && systemctl --user show-environment >/dev/null 2>&1; }

@@ -11,6 +11,10 @@ import { ROUTING_FIXTURE_DIR, scriptedLLM } from "../../core/test/lib/orchestrat
 import { testEffect } from "../../core/test/lib/effect"
 
 const it = testEffect(Layer.empty)
+// The workers run their commands in the bubblewrap sandbox; without it this test can only fail, so it says why and skips.
+const sandboxed = Bun.which("bwrap") !== null
+if (!sandboxed) console.warn("skipped: the orchestration test needs bubblewrap (bwrap) for the agents' sandbox; install bubblewrap to run it")
+const live = sandboxed ? it.live : it.live.skip
 
 // Every agent shares the one configured model here, so requests are told apart by the agent prompt they carry.
 const role = (request: LLMRequest) => {
@@ -28,7 +32,7 @@ const pipeRepo = async (directory: string) => {
   await git(directory, "commit", "-q", "-m", "base")
 }
 
-it.live(
+live(
   "a prompt reaches orchestration_run in a referenced repository through the real server, and the runs API reports it",
   () =>
     Effect.gen(function* () {

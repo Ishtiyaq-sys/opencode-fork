@@ -16,6 +16,13 @@ describe.concurrent("upgrade command", () => {
     expect(help.stdout).toContain("-m")
   })
 
+  test("refuses in a source build and points to ./update.sh, so upstream OpenCode never replaces the fork", async () => {
+    const result = await cli([], {}, "fixture/upgrade.ts", "local")
+    expect(result.exitCode).toBe(1)
+    expect(result.events).toEqual([])
+    expect(result.stdout).toContain("./update.sh")
+  })
+
   test("detects the installation method and resolves the latest version", async () => {
     const result = await cli([])
     expect(result.exitCode).toBe(0)
@@ -84,11 +91,11 @@ describe.concurrent("upgrade command", () => {
   })
 })
 
-async function cli(args: string[], env: Record<string, string> = {}, entry = "fixture/upgrade.ts") {
+async function cli(args: string[], env: Record<string, string> = {}, entry = "fixture/upgrade.ts", channel = "latest") {
   const root = await mkdtemp(path.join(os.tmpdir(), "opencode-upgrade-"))
   try {
     const child = Bun.spawn(
-      [process.execPath, "--define", 'OPENCODE_VERSION="0.0.0-beta-old"', path.join(import.meta.dir, entry), ...args],
+      [process.execPath, "--define", 'OPENCODE_VERSION="0.0.0-beta-old"', "--define", `OPENCODE_CHANNEL="${channel}"`, path.join(import.meta.dir, entry), ...args],
       {
         cwd: path.join(import.meta.dir, ".."),
         env: {

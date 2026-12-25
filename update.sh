@@ -16,7 +16,8 @@ if [ "$NEW" != 0 ]; then
   [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "You changed files in this folder. Commit them or put them aside (git stash) first:" >&2; git status --short --untracked-files=no >&2; exit 1; }
   git log --oneline --no-decorate -n 20 'HEAD..@{upstream}'
   git merge -q --ff-only '@{upstream}' || { echo "You have commits of your own. Join them with: git merge origin/$BRANCH, then ./setup.sh" >&2; exit 1; }
-elif "$HOME/.opencode/bin/opencode" --version 2>/dev/null | grep -q "$(git rev-parse --short=10 HEAD)"; then
+# The version is read whole first: under pipefail, grep -q stopping early can fail the program with 23.
+elif installed="$("$HOME/.opencode/bin/opencode" --version 2>/dev/null)" && [[ "$installed" == *"$(git rev-parse --short=10 HEAD)"* ]]; then
   echo "Up to date."
   exit 0
 fi

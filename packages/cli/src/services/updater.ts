@@ -664,7 +664,7 @@ const make = Effect.gen(function* () {
     if (OPENCODE_LOCAL)
       return {
         type: "unavailable" as const,
-        message: "This build runs from a source checkout. Use an installed OpenCode release to check for updates.",
+        message: "This build of Opencode fork runs from source. Update it with ./update.sh in the folder you installed it from.",
       }
     const detected = yield* method()
     if (!detected && installedOwner) {

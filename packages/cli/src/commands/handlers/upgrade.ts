@@ -4,7 +4,7 @@ import { Commands } from "../commands"
 import { Runtime } from "../../framework/runtime"
 import { Updater } from "../../services/updater"
 import { handlePromptErrors } from "../../ui/prompt"
-import { OPENCODE_VERSION } from "../../version"
+import { OPENCODE_LOCAL, OPENCODE_VERSION } from "../../version"
 import { stripVTControlCharacters } from "node:util"
 
 export default Runtime.handler(
@@ -12,6 +12,8 @@ export default Runtime.handler(
   Effect.fn("cli.upgrade")(
     function* (input) {
       intro("Upgrade")
+      // Opencode fork builds from source (channel "local"): a package manager would replace it with upstream OpenCode.
+      if (OPENCODE_LOCAL) return yield* Effect.fail(new Error(FORK_UPDATE))
       const updater = yield* Updater.Service
       const method = Option.getOrUndefined(input.method) ?? (yield* updater.method())
       if (!method)
@@ -48,6 +50,9 @@ export default Runtime.handler(
       ),
   ),
 )
+
+export const FORK_UPDATE =
+  "This is Opencode fork, built from source. Update it with ./update.sh in the folder you installed it from; opencode upgrade would install upstream OpenCode over it."
 
 function formatUpgradeError(error: Updater.UpgradeError) {
   const clean = (value: string) => stripVTControlCharacters(value).replaceAll("\r", "").trim()

@@ -228,6 +228,13 @@ opencode uninstall             # remove the program
 | A document, video or CAD feature says a program is missing | `scripts/feature-tools.sh` |
 | The search finds nothing | `scripts/searxng.sh`, or choose another provider with `/connect` |
 | An update went wrong | The database was copied first; see "recovery" in the [user guide](docs/harness-guide.md) |
+| `bun install` fails on `ghostty-web` behind a strict firewall | It comes from a commit on GitHub (`codeload.github.com`). Where only `git` over HTTPS is allowed, fetch the same commit and point bun at it, as below |
+
+```bash
+git clone https://github.com/anomalyco/ghostty-web ~/ghostty-web
+git -C ~/ghostty-web checkout e91e38a9ceb13c566ddfa15185a9393849f712a9
+# then add  "overrides": { "ghostty-web": "file:/home/<you>/ghostty-web" }  to package.json and run bun install
+```
 
 ### Build it yourself
 

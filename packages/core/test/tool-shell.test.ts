@@ -3248,7 +3248,8 @@ describe("ShellTool", () => {
             if (info.pid === undefined) return
 
             process.kill(-info.pid, "SIGTERM")
-            const result = yield* shell.wait(id).pipe(Effect.timeoutOption(Duration.seconds(1)))
+            // The wait ends as soon as the shell settles; the long limit only absorbs a slow runner.
+            const result = yield* shell.wait(id).pipe(Effect.timeoutOption(Duration.seconds(10)))
             expect(result._tag).toBe("Some")
             if (result._tag === "Some") expect(result.value).toMatchObject({ status: "exited", signal: "SIGTERM" })
             expect((yield* shell.list()).map((item) => item.id)).not.toContain(id)
