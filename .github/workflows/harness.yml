@@ -32,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [util, schema, protocol, client, server, cli, tui, core]
+        package: [util, schema, protocol, client, server, cli, tui, core, app, gui-plugins, session-ui, ui, ai, plugin, plugin-browser, codemode, sdk, http-recorder, patchmark]
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -50,6 +50,40 @@ jobs:
           git config --global user.name "ci"
       - run: bun run test
         working-directory: packages/${{ matrix.package }}
+
+  keel:
+    if: github.repository != 'anomalyco/opencode'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      # Ubuntu's own Python refuses pip installs (PEP 668), so the test packages go into a venv.
+      - name: Python packages the tests use
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q pytest pyyaml pillow openpyxl
+      # Runs as the runner account, never root. The systemd unit check needs a user session, which runners do not have.
+      - name: Keel's Python tests
+        working-directory: MasterSkill/keel
+        run: |
+          test "$(id -u)" != 0
+          "$RUNNER_TEMP/venv/bin/python" -m pytest -q --deselect tests/test_learn_jobs.py::test_systemd_units_are_valid tests
+
+  rust:
+    if: github.repository != 'anomalyco/opencode'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: ./.github/actions/setup-bun
+      # The Rust TUI links OpenTUI's native library, which this script downloads for the runner.
+      - run: bun run opentui:native
+        working-directory: packages/cli-rs
+      - name: The Rust TUI and mini build, and their unit tests pass
+        working-directory: packages/cli-rs
+        run: |
+          cargo check -p opencode-tui -p opencode-mini
+          cargo test -p opencode-tui -p opencode-mini --lib
 
   hygiene:
     if: github.repository != 'anomalyco/opencode'
