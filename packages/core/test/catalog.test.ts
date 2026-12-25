@@ -684,7 +684,7 @@ describe("Provider and Model", () => {
     }),
   )
 
-  it.effect("keeps the newest default when a paid model is available", () =>
+  it.effect("keeps the free OpenCode default when a paid model is available too", () =>
     Effect.gen(function* () {
       const providers = yield* Provider.Service
       const models = yield* Model.Service
@@ -705,7 +705,26 @@ describe("Provider and Model", () => {
         })
       })
 
-      expect((yield* models.default())?.id).toBe(Model.ID.make("paid"))
+      expect((yield* models.default())?.id).toBe(Model.ID.make("big-pickle"))
+    }),
+  )
+
+  it.effect("defaults to the free OpenCode model over a connected account's models", () =>
+    Effect.gen(function* () {
+      const providers = yield* Provider.Service
+      const models = yield* Model.Service
+      yield* providers.transform((editor) => {
+        editor.update(Provider.ID.make("account"), () => {})
+        editor.models.update(Provider.ID.make("account"), Model.ID.make("gpt"), (model) => {
+          model.time.released = 9000
+        })
+        editor.update(Provider.ID.opencode, () => {})
+        editor.models.update(Provider.ID.opencode, Model.ID.make("big-pickle"), (model) => {
+          model.time.released = 1000
+        })
+      })
+
+      expect((yield* models.default())?.id).toBe(Model.ID.make("big-pickle"))
     }),
   )
 

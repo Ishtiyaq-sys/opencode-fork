@@ -28,6 +28,8 @@ import { usePermission } from "./permission"
 import { useLocation } from "./location"
 import { parse } from "../util/model"
 
+const FREE_DEFAULTS = ["big-pickle", "deepseek-v4.1-flash-free", "muse-spark-1.3-contributor-free"]
+
 export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
   name: "Local",
   init: () => {
@@ -218,7 +220,10 @@ export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
           }
         }
 
-        const model = models()?.[0]
+        // Until a model is picked, the free OpenCode model is the default (as Model.default in core), not the first account's.
+        const list = models() ?? []
+        const model =
+          FREE_DEFAULTS.flatMap((id) => list.find((item) => item.providerID === "opencode" && item.id === id) ?? [])[0] ?? list[0]
         if (!model) return undefined
         return {
           providerID: model.providerID,

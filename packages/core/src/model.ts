@@ -401,8 +401,10 @@ const layer = Layer.effect(
           .limit(1)
           .get()
           .pipe(Effect.orDie)
+        // Until a model is picked, the free OpenCode model is the default, not whatever account or key happens to be connected.
         return (
           enabled(recent?.model ? { providerID: recent.model.providerID, modelID: recent.model.id } : undefined) ??
+          PREFERRED_FREE.flatMap((id) => enabled({ providerID: Provider.ID.opencode, modelID: id }) ?? [])[0] ??
           value.available.find(supportsText)
         )
       }),
