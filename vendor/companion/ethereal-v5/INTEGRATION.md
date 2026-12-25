@@ -1,6 +1,6 @@
 # OpenCode / OpenTUI integration guide
 
-**V5.1 update:** `PRODUCTION-HANDOFF.md` supersedes the implementation guidance below wherever the new production adapter already provides the feature. Use `src/production.mjs`; do not reimplement its functions. All host wiring must remain companion-only.
+**V5.1 update:** the production adapter supersedes the implementation guidance below wherever it already provides the feature. Use `src/production.mjs`; do not reimplement its functions. All host wiring must remain companion-only.
 
 This is a host-independent transfer package, not a patch for a specific commit. Discover actual interfaces in the fork before wiring. No dependencies need to be downloaded for the visual engine. The preview is the fidelity authority for runtime art; the static gallery is the authority for concept art. `reference/V5-DESIGN-SPEC.md` contains every approved control, theme and storyboard.
 

@@ -33,16 +33,16 @@ def test_candidate_lifecycle_evaluate_promote_rollback(env):
     seed_registry(env); tid = verified_task(env); cand = learn.propose(tid, name="md-to-docx-batch"); assert os.path.isfile(os.path.join(cand["dir"], "SKILL.md"))
     rep = learn.evaluate("md-to-docx-batch", POS, NEG, HOLD); assert rep["pass_"], rep
     with pytest.raises(learn.LearnError, match="human approver"): learn.promote("md-to-docx-batch", approver="auto", reason="x")
-    out = learn.promote("md-to-docx-batch", approver="sabir", reason="reviewed procedure and evals"); assert out["approved_by"] == "sabir"
+    out = learn.promote("md-to-docx-batch", approver="reviewer", reason="reviewed procedure and evals"); assert out["approved_by"] == "reviewer"
     r = rank.find("convert a folder of markdown files to docx and make sure each one renders", thresholds=dict(min_raw=0.5, min_cov=0.3)); assert r["results"][0]["id"] == "skill/md-to-docx-batch"
     lifecycle.retire_state("skill/md-to-docx-batch", None, "retired", "test rollback"); assert not [x for x in rank.find("convert a folder of markdown files to docx and make sure each one renders")["results"] if x["id"] == "skill/md-to-docx-batch"]
 
 def test_unevaluated_or_failed_candidates_cannot_be_promoted(env):
     from keel import learn
     seed_registry(env); tid = verified_task(env); learn.propose(tid, name="cand-x")
-    with pytest.raises(learn.LearnError, match="must pass evaluation"): learn.promote("cand-x", approver="sabir", reason="r")
+    with pytest.raises(learn.LearnError, match="must pass evaluation"): learn.promote("cand-x", approver="reviewer", reason="r")
     rep = learn.evaluate("cand-x", [], NEG, HOLD); assert not rep["pass_"] and not rep["checks"]["has_independent_positives"]["ok"]       # overfitting guard: no independent positives
-    with pytest.raises(learn.LearnError): learn.promote("cand-x", approver="sabir", reason="r")
+    with pytest.raises(learn.LearnError): learn.promote("cand-x", approver="reviewer", reason="r")
 
 def test_candidate_with_privileged_fields_or_injection_fails_eval(env):
     from keel import learn, db, paths
@@ -173,7 +173,7 @@ def test_external_actions_queue_for_human_approval_and_never_auto_execute(jenv):
     jid = mkjob(dict(name="mailer", authority="external_with_approval", schedule={"kind": "every", "seconds": 60}, detector={"kind": "always"}, action={"kind": "external", "what": "send weekly summary email", "payload": {"to": "x@example.com"}}))
     r = jobs.run_job(jid); aid = r["action"]["queued_approval"]; assert jobs.approvals()[0]["id"] == aid
     with pytest.raises(jobs.JobError): jobs.decide(aid, True, "")
-    d = jobs.decide(aid, True, "sabir"); assert d["state"] == "approved" and "never auto-executes" in d["note"]
+    d = jobs.decide(aid, True, "reviewer"); assert d["state"] == "approved" and "never auto-executes" in d["note"]
 
 def test_webhook_destination_allowlist_and_https_only(jenv, monkeypatch):
     from keel import notify

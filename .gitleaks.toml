@@ -1,0 +1,10 @@
+# gitleaks settings: the default rules, minus test data that only looks like secrets.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures, recordings and test files hold fake keys, message ids and RFC example values"
+paths = [
+  '''(^|/)tests?/''',
+  '''(^|/)fixtures?/''',
+]

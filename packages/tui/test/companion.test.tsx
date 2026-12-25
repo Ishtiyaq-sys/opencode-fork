@@ -65,7 +65,7 @@ test("short terminals reserve less, and under nine rows the companion is one sta
   expect(reserve("Floating", false, { width: 30, height: 14 })).toEqual({ width: 26, height: 4 })
 })
 
-test("both supplied packages are installed unchanged and share one V5.1 engine", () => {
+test("both supplied packages match their hash lists and share one V5.1 engine", () => {
   const root = path.resolve(import.meta.dir, "../../../vendor/companion")
   for (const name of ["ethereal-v5", "ethereal-nexus"]) {
     const sums = readFileSync(path.join(root, name, "SHA256SUMS"), "utf8").trim().split("\n")
@@ -75,8 +75,7 @@ test("both supplied packages are installed unchanged and share one V5.1 engine",
     })
     expect(bad).toEqual([])
   }
-  const engine = (dir: string) => readFileSync(path.join(root, dir, "src/animation-engine.mjs"), "utf8")
-  expect(engine("ethereal-nexus/vendor/ethereal-v5")).toBe(engine("ethereal-v5"))
+  expect(readFileSync(path.join(root, "ethereal-nexus/src/scene.mjs"), "utf8")).toContain("'../../ethereal-v5/src/index.mjs'")
 })
 
 test("draws the Ethereal bot with its real frames into a frame buffer, and a session with no snapshot draws nothing", async () => {

@@ -104,7 +104,7 @@ async function main() {
     (await Bun.file(new URL("../../.github/TEAM_MEMBERS", import.meta.url)).text())
       .split("\n")
       .map((line) => line.trim().toLowerCase())
-      .filter(Boolean),
+      .filter((line) => line && !line.startsWith("#")),
   )
 
   const headers = {

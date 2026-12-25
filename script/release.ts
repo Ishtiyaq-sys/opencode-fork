@@ -188,7 +188,8 @@ between the endpoints, which includes V1 history merged into dev. Do not compare
 outside that range. Do not rely only on commit titles. Write a user-facing changelog with sections for Core, TUI,
 Desktop, SDK, and Extensions, omitting empty sections and changes that are entirely internal. Group bug fixes separately
 from improvements. Preserve community contributor attribution when it is available from merged pull requests, but never
-thank authors listed in .github/TEAM_MEMBERS. Leave out changes to the @opencode/ai package in packages/ai unless they
+thank authors listed in .github/TEAM_MEMBERS. This is Opencode fork: a change merged from upstream OpenCode
+(anomalyco/opencode) is credited as "from upstream OpenCode", and its authors are not thanked as this repository's team. Leave out changes to the @opencode/ai package in packages/ai unless they
 change how OpenCode itself behaves for users; then describe only that OpenCode behavior.
 
 Start the changelog with a "### Highlights" section: the few changes worth telling people about, written for humans.

@@ -1,7 +1,5 @@
-4f0ba312b1b8d0122d81f7f9164bf00e5ae745f5b1295a9221b992def2c36432  ./CLAUDE.md
-7b585b709596ba8c1b904e9890feccce38f421f0184679736915749d2266e744  ./INTEGRATION.md
-63beed8f66dca450aad6c5dafaf4840138c9ac86940a5cd9e3a24552a36e541a  ./PRODUCTION-HANDOFF.md
-a2cf7498045b166550525ae52b5c33d5de95562bc334c8de373a668d888a902f  ./README.md
+0ee6ae1a8ad726912fde33c6a6c300d01e51626fdf8980f02150e5fd8cc964fd  ./INTEGRATION.md
+e94f8a3d7e6f70b805f287579d2d2e38474cf428ead1560b0db4c242b53d0015  ./README.md
 5cf0b7657aeabb224b9a1a13bb8114d8830ac0a926a07edbee2466edde5ded0d  ./package.json
 e26821758cf9846661b079cfd014a1da997053250423278b479649eb1e2f49a5  ./preview-template.html
 89a7f0015578e31bca9861e4df04b57112e9aee155453adadb046b315b58d816  ./preview.html
@@ -23,7 +21,7 @@ c4c689c86fae1c8d254954b5fc513b10fc8f95ae46fca2ba66de0d630aea4b15  ./scripts/buil
 c9235b1f50711cf6ba8d5e246e1a11cb23cb7a43afbd2cccf44fe73e8c12abd7  ./scripts/create-reference.py
 e5c679da021da06887deb71942379327f85e34993e88eb1fa3e20d02138cff07  ./scripts/export-atlas.mjs
 09d1869d5508e22148461bfcd9b10149c8cf0b0252a9d2fbb7fc4c8f64cbc2bc  ./scripts/freeze-frames.mjs
-389d059d6cbdf551eb1ba8207d97652ae9bec922dfcfc9d8c2d499cd8a1040f5  ./scripts/install-companion.mjs
+b2e056b8cac876059ddcc49e407aaaf16523caa0eee158f2e1b8bf33670d28e3  ./scripts/install-companion.mjs
 fa5d373a959d7debff47706cd581403378acfbc2af285efac1f91e8308ffb736  ./scripts/render-atlas.py
 379416c74e8d4532be01bdb4f2be37dc58a1176cfa1c981edb248c7b87eac816  ./src/animation-engine.d.mts
 e0bf9fc1a6047252bc2429da63e9e12e4756aae71534e66fd873f902c8a8f3e0  ./src/animation-engine.mjs

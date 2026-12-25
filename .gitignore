@@ -3,6 +3,10 @@ node_modules
 .worktrees
 .env
 .env.local
+.env.*
+!.env.example
+*.pem
+*.key
 .idea
 .vscode
 .codex

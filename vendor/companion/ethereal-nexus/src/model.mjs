@@ -1,5 +1,5 @@
 // Nexus projection: no task execution, tools, model calls, or host writes.
-import {SKINS,ACTS} from '../vendor/ethereal-v5/src/index.mjs';
+import {SKINS,ACTS} from '../../ethereal-v5/src/index.mjs';
 import {BEHAVIORS} from './motion.mjs';
 export const KINDS={Planning:['Ethereal','Planner','Thinking',3],Research:['Aeon','Researcher','Research',5],Implementation:['Wraith','Implementer','Working',7],Verification:['Seraph','Verifier','Scanning',4],Recovery:['Relic','Recovery','Repairing',4],Memory:['Ethereal','Analyst','Absorbing',4],Computer:['Relic','Computer use','Working',6],Documents:['Vesper','Document agent','Working',5],Creative:['Vesper','Creative agent','Working',5],Analysis:['Aeon','Analyst','Thinking',5],Browser:['Aeon','Browser agent','Research',5],Security:['Seraph','Security','Shielding',4],Deployment:['Relic','Implementer','Working',5],Collaboration:['Ethereal','Planner','Talking',4],Checkpoint:['Ethereal','Analyst','Compacting',3],Output:['Ethereal','Planner','Working',2]};
 export const STATES=['queued','running','waiting','blocked','failed','completed','cancelled'];

@@ -1,6 +1,6 @@
 # Ethereal V5.1 — integration-ready companion package
 
-**Start with `CLAUDE.md` and `PRODUCTION-HANDOFF.md`.** The unchanged V5 visuals are now accompanied by a ready-to-wire production adapter, optional experimental animations, role effects, settings and lifecycle tests. Open `production-preview.html` for the new adapter laboratory.
+The unchanged V5 visuals are now accompanied by a ready-to-wire production adapter, optional experimental animations, role effects, settings and lifecycle tests. Open `production-preview.html` for the new adapter laboratory.
 
 This is the implementation handoff for the approved Ethereal V5 companion laboratory for an OpenCode fork. Preserve V5, not earlier V1–V4 designs. No external network, image assets, fonts, or runtime dependencies are required by the core, preview, or terminal demo.
 
@@ -9,7 +9,7 @@ This is the implementation handoff for the approved Ethereal V5 companion labora
 1. Unzip this folder. Open `preview.html` in a normal browser to see the interactive V5 studio and the complete design gallery. It is self-contained. If local-file navigation is restricted, serve the folder locally (`python3 -m http.server 8080` from the package, then open `http://localhost:8080/preview.html`).
 2. From this directory run `node terminal-demo.mjs` (Node 18+; tested on Node 22). Or use `bun terminal-demo.mjs` if Bun is installed. Run `node terminal-demo.mjs --help` for options. `node terminal-demo.mjs --once --skin Seraph --level 10 --activity Evolving` prints one frame; `--ascii` enables a plain ASCII sprite fallback.
 3. Run `npm test` (no npm install required). If TypeScript is available, run `tsc -p tsconfig.json`. The optional browser and terminal PTY checks are `python tests/browser-smoke.py` and `python tests/terminal-smoke.py` (the former requires Playwright and Chromium).
-4. Give this entire folder to Claude Code. Read `CLAUDE.md` first, then `INTEGRATION.md` and `reference/V5-DESIGN-SPEC.md`. Do not ask Claude to redesign the visuals from prose. Import the actual renderer and reference assets.
+4. Read `INTEGRATION.md` and `reference/V5-DESIGN-SPEC.md`. Do not ask Claude to redesign the visuals from prose. Import the actual renderer and reference assets.
 
 ## Contents
 
@@ -32,7 +32,7 @@ This is the implementation handoff for the approved Ethereal V5 companion labora
 | `reference/*.png` | Browser screenshots and deterministic render contact sheets |
 | `reference/test-results.txt` | Actual recorded automated test results |
 | `tests/`, `scripts/` | Tests and reproduction tools |
-| `CLAUDE.md`, `INTEGRATION.md` | Instructions and integration contract for your OpenCode fork |
+| `INTEGRATION.md` | Instructions and integration contract for your OpenCode fork |
 | `SHA256SUMS` | File integrity manifest |
 
 ## Fidelity and limits

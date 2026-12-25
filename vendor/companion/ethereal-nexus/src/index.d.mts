@@ -1,4 +1,4 @@
-import type {Skin,Activity,Theme,ColorMode,Pixel,Cell} from '../vendor/ethereal-v5/src/index.mjs';
+import type {Skin,Activity,Theme,ColorMode,Pixel,Cell} from '../../ethereal-v5/src/index.mjs';
 export type State='queued'|'running'|'waiting'|'blocked'|'failed'|'completed'|'cancelled';
 export type View='Colony'|'Neural universe'|'Living graph';
 export type Kind='Planning'|'Research'|'Implementation'|'Verification'|'Recovery'|'Memory'|'Computer'|'Documents'|'Creative'|'Analysis'|'Browser'|'Security'|'Deployment'|'Collaboration'|'Checkpoint'|'Output';
@@ -29,6 +29,6 @@ export interface Sink{setCell(x:number,y:number,char:string,fg:string,bg:string)
 export interface Host extends Sink{getSize():{width:number;height:number};subscribe(fn:(s:Snapshot)=>void):()=>void;requestEdit?(request:{sessionId:string;expectedRevision:number;edit:Edit}):Promise<unknown>;onFrame?(frame:Frame,s:NormalizedSnapshot|null):void;onInspect?(hit:Hit,s:NormalizedSnapshot|null):void;onError?(e:unknown):void}
 export interface Handle {ingest(s:Snapshot):boolean;selectSession(id:string):void;configure(p:Partial<Settings>):Settings;resize():void;setVisible(v:boolean):void;inspect(x:number,y:number):Hit|null;setReplay(index:number|null):void;history():{revision:number;sessionId:string;status:State}[];edit(edit:Edit):Promise<unknown>;getSnapshot():NormalizedSnapshot|null;dispose():void}
 export function mountNexus(host:Host,options?:{settings?:Partial<Settings>;historyLimit?:number;clock?:()=>number;timer?:{set(fn:()=>void,ms:number):unknown;clear(id:unknown):void}}):Handle;
-export {openTuiCellSink} from '../vendor/ethereal-v5/src/host-adapter.mjs';
+export {openTuiCellSink} from '../../ethereal-v5/src/host-adapter.mjs';
 export function sampleGraph(count?:number):NodeInput[];export class Simulation {constructor(n?:NodeInput[]);definition:NodeInput[];nodes:NormalizedNode[];failure:boolean;done:boolean;time:number;reset():this;tick(dt?:number):Snapshot;edit(e:Edit):Snapshot;snapshot():Snapshot}
 export type Command={type:'edit';edit:Edit}|{type:'configure';patch:Partial<Settings>}|{type:'move';id:string;x:number;y:number}|{type:'replay';index:number|null}|{type:'inspect';id:string};export function parseCommand(s:string):Command;

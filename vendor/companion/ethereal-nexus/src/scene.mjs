@@ -1,4 +1,4 @@
-import {palette,THEMES,mix} from '../vendor/ethereal-v5/src/index.mjs';
+import {palette,THEMES,mix} from '../../ethereal-v5/src/index.mjs';
 import {KINDS,safe} from './model.mjs';
 import {layout,camera,route,along,VIEWS} from './layout.mjs';
 import {canonicalFrame,behaviorFrame} from './motion.mjs';

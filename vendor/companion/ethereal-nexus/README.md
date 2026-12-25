@@ -36,12 +36,11 @@ Terminal keys: `q` quit, Space pause simulation, `v` switch views, `l` physical 
 `-` means no prerequisite/downstream in add. `connect/disconnect/remove` are validated, not arbitrary writes. Example disconnection may correctly fail if it orphans required work. The current snapshot's real task IDs are used; the demo defaults to `plan`, `task0`, `task1`, `verify`, `output`. A one-node or two-node graph has different IDs. Runtime view redraws must not govern execution.
 
 ## Files
-- `CLAUDE.md`: authoritative bot/workflow-only integration instructions.
 - `INTEGRATION.md`: schema, event mapping, exact API contracts, host lifecycle, permissions, acceptance checklist.
 - `DESIGN-SPEC.md`: physical animation details, station grammar, dynamic graph rules, themes and layout/UI requirements.
 - `src/`: pure modules + declarations. `model` projection/validation; `layout` graph geometry; `motion` canonical sprite + physical scenes; `scene` terminal cell compositor, motion tracker and diffs; `host` adapter; `commands` typed intents; `simulation` isolated deterministic demo; `browser` preview controller.
 - `reference/`: screenshots, atlas, feature matrix, benchmark, test logs and integrity manifests.
-- `vendor/ethereal-v5/`: the complete original V5.1 files. Its internal `CLAUDE.md` is historical companion-only handoff, not a request to redo integration.
+- `../ethereal-v5/`: the V5.1 engine this package builds on (one shared copy).
 - `tests/`: Node unit/integration tests, TypeScript declaration consumer, Playwright browser and PTY smoke tests. `scripts/`: preview build, loopback server, benchmark, atlas exporter.
 
 ## Limits and evidence

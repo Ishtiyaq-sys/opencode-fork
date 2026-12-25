@@ -1,5 +1,15 @@
-# Fake secret-looking strings used by HTTP recorder redaction tests.
-afa57acfda894e0ebf3c637dd710310b705c0a2f:packages/http-recorder/test/record-replay.test.ts:generic-api-key:69
-afa57acfda894e0ebf3c637dd710310b705c0a2f:packages/http-recorder/test/record-replay.test.ts:generic-api-key:92
-afa57acfda894e0ebf3c637dd710310b705c0a2f:packages/http-recorder/test/record-replay.test.ts:generic-api-key:146
-afa57acfda894e0ebf3c637dd710310b705c0a2f:packages/http-recorder/test/record-replay.test.ts:gcp-api-key:71
+# Known false positives outside test folders (tests and fixtures are allowed in .gitleaks.toml).
+# a struct field, not a key
+bb43f6af9dc10a281f49a7a3584b30f5c96b36d6:packages/desktop/apps/desktop/src/shell/memory_reclaim/keep.rs:generic-api-key:109
+# a type name
+a33a05a9c33ae0ec94b7e444b88a8324710cc8c6:packages/app/src/runtime/i18n/language.tsx:generic-api-key:58
+# a keyboard shortcut
+a33a05a9c33ae0ec94b7e444b88a8324710cc8c6:packages/app/src/shell/titlebar/tab-strip.tsx:generic-api-key:426
+# a keyboard shortcut
+a33a05a9c33ae0ec94b7e444b88a8324710cc8c6:packages/app/src/shell/titlebar/tab-strip.tsx:generic-api-key:433
+# fake key in a demo project the vault test seeds
+a33a05a9c33ae0ec94b7e444b88a8324710cc8c6:packages/core/src/orchestration/vault-seed.ts:generic-api-key:84
+# Google public installed-app OAuth client secret from upstream (RFC 8252: not confidential)
+a33a05a9c33ae0ec94b7e444b88a8324710cc8c6:packages/core/src/plugin/provider/google-ai-plan.ts:generic-api-key:28
+# a type name
+a33a05a9c33ae0ec94b7e444b88a8324710cc8c6:packages/session-ui/src/components/tool-count-summary.tsx:generic-api-key:6
