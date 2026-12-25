@@ -40,6 +40,7 @@ an earlier version need it.
 | Command | What it does |
 | --- | --- |
 | `./setup.sh --everything` | Asks nothing and gets all there is: every skill collection, and the programs that single features use (about 2 GB more) |
+| `./install` | Runs `./setup.sh` from a checkout. On its own, `curl -fsSL https://raw.githubusercontent.com/Ishtiyaq-sys/opencode-fork/main/install \| bash` first gets the source into `~/opencode-fork` (`--dir` picks another folder). It never installs upstream OpenCode |
 | `./setup.sh` | The same with the recommended skills only, asking before each step that installs something |
 | `./setup.sh --yes` | Asks nothing, recommended skills only |
 | `./setup.sh --all-skills` | Every skill collection instead of the recommended ones |
