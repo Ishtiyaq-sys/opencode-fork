@@ -19,6 +19,7 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # command | what needs it | apt | dnf | pacman | zypper ("-": not in its own packages)
 TOOLS="
+xz|unpacking|xz-utils|xz|xz|xz
 ffmpeg|video and audio|ffmpeg|ffmpeg-free|ffmpeg|ffmpeg
 pdftotext|PDF|poppler-utils|poppler-utils|poppler|poppler-tools
 soffice|Word, Excel and slides|libreoffice|libreoffice|libreoffice-fresh|libreoffice
@@ -48,19 +49,20 @@ AS=""
 present() { have "$1" || { [ "$1" = magick ] && have convert; }; }
 node_ok() { have node && [ "$(printf '%s\n%s\n' "$NODE_MIN" "$(node --version | tr -d v)" | sort -V | head -n 1)" = "$NODE_MIN" ]; }
 
-PACKAGES=() MANUAL=()
+PACKAGES=() MANUAL=() TYPST=0
 while IFS='|' read -r tool what rest; do
   [ -n "$tool" ] || continue
   if present "$tool"; then continue; fi
   name="$(printf '%s|%s|%s\n' "$tool" "$what" "$rest" | cut -d'|' -f"$COLUMN")"
   echo "missing: $tool ($what)"
-  if [ -z "$MANAGER" ] || [ "$name" = - ]; then MANUAL+=("$tool ($what)"); continue; fi
+  if [ -z "$MANAGER" ] || [ "$name" = - ]; then [ "$tool" = typst ] || MANUAL+=("$tool ($what)"); continue; fi
   read -r -a names <<<"$name"
   PACKAGES+=("${names[@]}")
 done <<<"$TOOLS"
+have typst || [ "$COLUMN" = 5 ] || TYPST=1
 have uv || echo "missing: uv (CAD geometry and spreadsheets)"
 node_ok || echo "missing: Node.js $NODE_MIN or later (/omniroute)"
-if [ ${#PACKAGES[@]} -eq 0 ] && have uv && node_ok; then echo "All there."; exit 0; fi
+if [ ${#PACKAGES[@]} -eq 0 ] && [ "$TYPST" = 0 ] && have uv && node_ok; then echo "All there."; exit 0; fi
 [ "$DRY" = 0 ] || { [ ${#PACKAGES[@]} -eq 0 ] || echo "    $AS$MANAGER ${PACKAGES[*]}"; exit 0; }
 if [ "$YES" = 0 ]; then
   answer=""
@@ -76,6 +78,13 @@ if [ ${#PACKAGES[@]} -gt 0 ]; then
     # One name a distribution does not have must not keep the others out.
     for name in "${PACKAGES[@]}"; do $AS$MANAGER "$name" || FAILED+=("$name"); done
   fi
+fi
+if [ "$TYPST" = 1 ]; then
+  BOX="$(mktemp -d)"
+  mkdir -p "$HOME/.local/bin"
+  { curl -fsSL "https://github.com/typst/typst/releases/latest/download/typst-$(uname -m)-unknown-linux-musl.tar.xz" -o "$BOX/typst.tar.xz" &&
+    tar -xJf "$BOX/typst.tar.xz" -C "$BOX" --strip-components=1 && install -m 755 "$BOX/typst" "$HOME/.local/bin/typst"; } || FAILED+=(typst)
+  rm -rf "$BOX"
 fi
 if ! have uv; then curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh || FAILED+=(uv); fi
 if ! node_ok; then
