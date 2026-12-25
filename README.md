@@ -9,7 +9,18 @@
 
 ---
 
+**OpenCode with a harness** is the OpenCode AI coding agent with a layer around it that plans the work, gives separate parts to
+helper agents, runs every command in a bubblewrap sandbox, and checks the result before it counts as done: with the project's own
+check commands, and with an independent verifier agent when the change carries risk. It
+runs in your terminal (and in a browser, from the same background service), on Linux, with the model provider of your choice.
+
+[Install](#installation) · [Manual install](#manual-installation-step-by-step) · [First start](#first-start) ·
+[Update, repair, remove](#update-repair-remove) · [Build it yourself](#build-it-yourself) · [What the harness adds](#the-harness-in-this-fork) ·
+[Documentation](#documentation)
+
 ### Installation
+
+You need Linux, `git`, about 6 GB of free disk while it builds, and a user account with `sudo` for the system packages.
 
 ```bash
 git clone https://github.com/Ishtiyaq-sys/opencode-harness.git
@@ -17,13 +28,23 @@ cd opencode-harness
 ./setup.sh --everything
 ```
 
-That is all: it installs what is missing (it shows the command and asks before it uses `sudo`), builds the program, starts its background service, downloads the
-recommended skills and Keel, and runs a private web search server ([SearXNG](https://docs.searxng.org), in podman or docker) that needs no key. Open a new terminal, run `opencode` in a project, then `/setup` for a provider and a model, and `/doctor` to check everything.
+That is all. It installs the missing system packages (it prints the `sudo` command first; `sudo` asks for your password), installs
+Bun, builds the program into `~/.opencode`, starts its background service, downloads every skill collection and Keel, runs a private
+web search server ([SearXNG](https://docs.searxng.org), in podman or docker) that needs no key, and installs the programs single
+features use. `--everything` asks no questions; plain `./setup.sh` asks before each step that installs something. Open a new
+terminal, run `opencode` in a project, then `/setup` for a provider and a model, and `/doctor` to check everything.
+
+Get the project with `git clone`, not as a ZIP file: setup refuses a folder without git history, because updates and going back to
+an earlier version need it.
 
 | Command | What it does |
 | --- | --- |
 | `./setup.sh --everything` | Asks nothing and gets all there is: every skill collection, and the programs that single features use (about 2 GB more) |
+| `./setup.sh` | The same with the recommended skills only, asking before each step that installs something |
+| `./setup.sh --yes` | Asks nothing, recommended skills only |
+| `./setup.sh --all-skills` | Every skill collection instead of the recommended ones |
 | `./setup.sh --dry-run` | Shows every step and changes nothing |
+| `./setup.sh --help` | Lists the options |
 | `./update.sh` | Gets the newest version and installs it. Your settings and conversations stay; `--check` only looks |
 | `./setup.sh --no-skills --no-keel --no-search --no-tools` | Only the program |
 | `scripts/feature-tools.sh` | Installs the programs for documents, video, speech, CAD, the screen and `/omniroute` alone; `--dry-run` shows what is missing |
@@ -31,14 +52,17 @@ recommended skills and Keel, and runs a private web search server ([SearXNG](htt
 | `bun scripts/get-skills.ts --list` | Shows the skill collections; `--all` or a name downloads more |
 | `opencode uninstall` | Removes the program |
 
-It works on distributions with `apt`, `dnf`, `pacman` or `zypper`; on others it names what to install. It needs about 6 GB of disk while it builds.
+It works on distributions with `apt`, `dnf`, `pacman` or `zypper`; on others it names what to install. Run it as yourself, not as
+root: it installs into your home folder (`~/.opencode`, `~/.opencode-harness`, `~/.local/share/opencode`, `~/.local/share/keel`,
+your OpenCode settings folder and, when missing, `~/.bun`).
 
 > [!NOTE]
 > `opencode.ai/install`, npm, Homebrew and the other package managers install the original [OpenCode](https://github.com/anomalyco/opencode), without the harness.
 
 | Platform | State |
 | --- | --- |
-| Linux x64 | Used daily on Arch; the setup is tested on Ubuntu 24.04 and Fedora |
+| Linux x64 | Used daily on Arch. Every push installs a fresh clone into an empty home on Ubuntu 24.04 in CI ([`scripts/clean-install-check.sh`](scripts/clean-install-check.sh)) and runs the test suites there |
+| Fedora, openSUSE, Debian | Setup knows their package managers; not tested in CI |
 | Linux arm64, WSL | Not tested |
 | macOS, Windows | Agents run no shell commands there: the sandbox needs bubblewrap |
 
@@ -205,7 +229,9 @@ scripts/install-harness.sh                               # build and install the
 
 This fork adds orchestration, verification, recovery, memory and backups to OpenCode, all in the terminal. `/harness` opens every screen.
 
-- **Work is proven.** Changed files are checked by a verifier in a session of its own, which does not see the first agent's claims as evidence.
+- **Work is proven.** A change counts as done only when the harness's own run of the checks passes. Work with more risk (several
+  files that must agree, sensitive paths, no checks to run) is also judged by a verifier in a session of its own, which does not see
+  the first agent's claims as evidence. A verifier that times out or fails counts as a failure, never as a pass.
 - **Helpers only when they help.** A plain request stays with one agent; separate parts go to agents with their own skill, files and context.
 - **Your model stays your model.** Nothing switches it unless you turn on `/auto-model`. `/task-models` sets a model for each kind of work.
 - **Your data stays apart.** Every account of a computer, and every [profile](docs/profiles.md), has its own settings, conversations, credentials and service.
