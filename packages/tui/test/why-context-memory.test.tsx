@@ -8,7 +8,7 @@ import type {
 import { fresh, step } from "../src/companion/activity"
 import { buildContextOverlay } from "../src/companion/nexus"
 import { fetchDoctorChecks } from "../src/util/doctor"
-import { createAppFixture } from "./fixture/app"
+import { createPatientFixture } from "./fixture/app"
 import { json } from "./fixture/tui-client"
 
 const sampleContextDiag: OrchestrationContextDiagnostics = {
@@ -168,7 +168,7 @@ test("renders /why inspector, switches tabs, supports live steering, and adapts 
   let steerPayloads: Array<Record<string, unknown>> = []
   let currentWhy = sampleWhyView
 
-  await using app = await createAppFixture({
+  await using app = await createPatientFixture({
     width: 100,
     height: 32,
     fetch: async (url, req) => {
@@ -245,8 +245,8 @@ test("renders /why inspector, switches tabs, supports live steering, and adapts 
 
   // Narrow layout sanity check (44 cols)
   app.resize(44, 28)
-  await app.renderOnce()
-  expect(app.captureCharFrame()).toContain("18,420 / 128,000 tokens")
+  // Steering reloads the decision, so the narrow frame shows it only once that reply is in.
+  await app.waitForFrame((frame) => frame.includes("18,420 / 128,000 tokens"))
 
   // Navigate to /context and /memory
   app.resize(100, 32)

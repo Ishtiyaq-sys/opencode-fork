@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test"
 import { TextareaRenderable } from "@opentui/core"
 import type { OpenCodeEvent } from "@opencode/client"
 import { createClearBarrier } from "../src/context/clear-barrier"
-import { createAppFixture } from "./fixture/app"
+import { createPatientFixture } from "./fixture/app"
 import { waitForHighlightedFrame } from "./fixture/frame"
 import { directory, json } from "./fixture/tui-client"
 import { tmpdir } from "./fixture/fixture"
@@ -50,7 +50,7 @@ function render(
 ) {
   const sessions = [...(options.sessions ?? [session])]
   const messagesBySession: Record<string, unknown[]> = { ...(options.messages ?? {}) }
-  return createAppFixture({
+  return createPatientFixture({
     state,
     reconnectDelay: options.reconnectDelay,
     args: { sessionID: session.id },
