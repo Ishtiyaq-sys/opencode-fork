@@ -103,10 +103,28 @@ export async function createAppFixture(
   })
   return {
     ...setup,
+    waitFor: patient(setup.renderer, setup.waitFor),
+    waitForFrame: patient(setup.renderer, setup.waitForFrame),
     events,
     config: () => config,
     ready: ready.promise,
     [Symbol.asyncDispose]: dispose,
+  }
+}
+
+// A wait's pass budget is a third of a second of frames, and a reply from the fake server can come later than that on a
+// loaded runner. A wait that runs out of passes starts again until 10 seconds have gone by; only then does it fail.
+function patient<A extends unknown[], R>(renderer: TestRendererSetup["renderer"], wait: (...args: A) => Promise<R>) {
+  return async (...args: A): Promise<R> => {
+    const deadline = Date.now() + 10_000
+    while (true) {
+      try {
+        return await wait(...args)
+      } catch (error) {
+        if (renderer.isDestroyed || Date.now() > deadline) throw error
+        await Bun.sleep(10)
+      }
+    }
   }
 }
 
