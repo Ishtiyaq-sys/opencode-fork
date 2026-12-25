@@ -34,7 +34,8 @@ def run(argv, timeout=120, cwd=None, env=None):
         return dict(rc=-1, out="", err="timeout", timeout=True)
     return dict(rc=p.returncode, out=out, err=err, timeout=False)
 
-ENV_ERR = re.compile(r"Read-only file system|O_TMPFILE|EROFS|Operation not permitted|EPERM|Permission denied|socket\(\) failed|dumped core|No such file or directory: .*(display|DISPLAY)|cannot open display|does not resolve|Name or service not known|Temporary failure in name resolution", re.I)
+# A converter that is not installed cannot check anything: that is "blocked", never a failed check.
+ENV_ERR = re.compile(r"libreoffice not installed|Read-only file system|O_TMPFILE|EROFS|Operation not permitted|EPERM|Permission denied|socket\(\) failed|dumped core|No such file or directory: .*(display|DISPLAY)|cannot open display|does not resolve|Name or service not known|Temporary failure in name resolution", re.I)
 def env_blocked(text): return bool(ENV_ERR.search(text or ""))
 
 def _res(kind, ok, summary, details=None, artifacts=None, result=None):
