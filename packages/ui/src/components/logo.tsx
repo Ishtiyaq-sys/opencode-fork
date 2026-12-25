@@ -2,6 +2,7 @@ import { type ComponentProps } from "solid-js"
 
 /** This fork's mark: a fork growing from the stem of the "d", above the 234×42 wordmark (it overflows the top). */
 export const FORK_COLOR = "#22b57f"
+
 export const FORK_PATH = "M186 -24h6v12h6v-12h6v12h6v-12h6v18h-12v6h-6v-6h-12z"
 
 export const Mark = (props: { class?: string }) => {
