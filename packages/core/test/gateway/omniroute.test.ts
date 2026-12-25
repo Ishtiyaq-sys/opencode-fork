@@ -27,8 +27,8 @@ describe("the gateway's model list", () => {
   test("shows each usable model once, and only for providers with an account", () => {
     expect(listed(items, ["claude", "codex", "gemini", "antigravity"])).toEqual(["auto", "my-team", "cc/opus", "antigravity/sonnet-low"])
   })
-  test("keeps what the config names, even an effort copy or one without an account", () => {
-    expect(listed(items, ["claude"], ["cc/opus-high", "dva/opus"])).toEqual(["auto", "my-team", "cc/opus", "cc/opus-high", "dva/opus"])
+  test("keeps what the config names, even an effort copy, but not once its account is gone", () => {
+    expect(listed(items, ["claude"], ["cc/opus-high", "dva/opus"])).toEqual(["auto", "my-team", "cc/opus", "cc/opus-high"])
   })
   test("lists nothing while no account is connected", () => {
     expect(listed(items, [])).toEqual([])

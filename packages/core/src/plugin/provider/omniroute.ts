@@ -14,6 +14,7 @@ export const make = createLocalProviderPlugin({
   name: "OmniRoute",
   integration: "OmniRoute",
   origin: OmniRoute.DEFAULT_URL,
+  listedOnly: true,
   discover: (client, named) =>
     Effect.gen(function* () {
       const [response, accounts] = yield* Effect.all(

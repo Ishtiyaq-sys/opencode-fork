@@ -6,6 +6,7 @@ import { Config } from "../../config.js"
 import { Environment } from "../../environment/index.js"
 import { Integration } from "../../integration.js"
 import { Model } from "../../model.js"
+import { Provider } from "../../provider.js"
 import { Variant } from "../../variant.js"
 import type { PluginInternal } from "../internal.js"
 import { foldSettings } from "./configured.js"
@@ -50,6 +51,8 @@ export function createLocalProviderPlugin<Discovered>(input: {
   /** `named`: model ids the config lists for this provider. */
   readonly discover: (client: LocalDiscoveryClient, named: ReadonlySet<string>) => Effect.Effect<readonly Discovered[], unknown>
   readonly model: (item: NoInfer<Discovered>) => LocalModel
+  /** Switches off a model the config names that the last discovery did not list, such as one of a removed account. */
+  readonly listedOnly?: boolean
 }) {
   const discovery = new Map<string, { checked: number; apiKey?: string; models?: readonly Discovered[] }>()
   // One lock per endpoint, so an unresponsive host does not delay discovery of another.
@@ -166,7 +169,20 @@ export function createLocalProviderPlugin<Discovered>(input: {
           loaded.hash = hash
           yield* ctx.integration.reload()
           yield* ctx.provider.reload()
+          if (input.listedOnly) yield* ctx.model.reload()
         })
+
+        // Runs after every provider transform, so it also reaches models the config plugin adds back from config.
+        if (input.listedOnly)
+          yield* ctx.model.transform((models) => {
+            if (loaded.models.length === 0) return
+            const listed = new Set(loaded.models.map((item) => input.model(item).id))
+            for (const model of models.list(Provider.ID.make(input.providerID)))
+              if (!listed.has(model.id))
+                models.update(model.providerID, model.id, (draft) => {
+                  draft.enabled = false
+                })
+          })
 
         // Keep the last successful inventory through transient outages instead of flickering model availability.
         // Only a configured endpoint is expected to answer, and it is reported once per outage.

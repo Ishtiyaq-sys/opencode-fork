@@ -1,4 +1,6 @@
 import { Config } from "@opencode/core/config"
+import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
+import { Document, Info } from "@opencode/schema/config"
 import { Integration } from "@opencode/core/integration"
 import { Model } from "@opencode/core/model"
 import { Plugin } from "@opencode/core/plugin"
@@ -8,7 +10,7 @@ import { refreshLocal } from "@opencode/core/plugin/provider/local"
 import { make } from "@opencode/core/plugin/provider/omniroute"
 import { Provider } from "@opencode/core/provider"
 import { describe, expect } from "bun:test"
-import { Effect, Layer } from "effect"
+import { Effect, Layer, Schema } from "effect"
 import { eventually } from "../lib/eventually"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
@@ -69,6 +71,49 @@ describe("OmniRoutePlugin", () => {
           state.more = true
           yield* refreshLocal("omniroute")
           expect(yield* models.get(providerID, Model.ID.make("cx/gpt"))).toBeDefined()
+        }),
+      ({ server }) => Effect.promise(() => server.stop(true)),
+    ),
+  )
+  it.live("a model the config names leaves the list once its account is disconnected or the gateway drops it", () =>
+    Effect.acquireUseRelease(
+      Effect.sync(() => {
+        const state = { codex: true }
+        return {
+          state,
+          server: Bun.serve({
+            port: 0,
+            fetch: (request) => {
+              if (new URL(request.url).pathname === "/api/providers")
+                return Response.json({ connections: [{ id: "1", provider: "claude", isActive: true }, { id: "2", provider: "codex", isActive: state.codex }] })
+              return Response.json({ data: [opus, { id: "cx/gpt", owned_by: "codex" }] })
+            },
+          }),
+        }
+      }),
+      ({ state, server }) =>
+        Effect.gen(function* () {
+          const models = yield* Model.Service
+          const entries = [
+            new Document({
+              type: "document",
+              info: Schema.decodeUnknownSync(Info)({
+                providers: { omniroute: { models: { "cx/gpt": {}, "gone/model": {} } } },
+              }),
+            }),
+          ]
+          const host = yield* PluginHost.make(yield* Plugin.Service, "test")
+          yield* make(server.url.origin, "1 hour").effect(host).pipe(Effect.provide(Config.testLayer(entries)))
+          yield* ConfigProviderPlugin.Plugin.effect(host).pipe(Effect.provide(Config.testLayer(entries)))
+          yield* (yield* Integration.Service).connection.key({ integrationID: Integration.ID.make("omniroute"), key: "good" })
+          const enabled = (id: string) => models.get(providerID, Model.ID.make(id)).pipe(Effect.map((model) => model?.enabled === true))
+          expect(yield* eventually(enabled("gone/model"), (value) => !value)).toBe(false)
+          expect(yield* enabled("cx/gpt")).toBe(true)
+
+          state.codex = false
+          yield* refreshLocal("omniroute")
+          expect(yield* eventually(enabled("cx/gpt"), (value) => !value)).toBe(false)
+          expect(yield* enabled("cc/opus")).toBe(true)
         }),
       ({ server }) => Effect.promise(() => server.stop(true)),
     ),

@@ -37,12 +37,12 @@ const NOT_CHAT = /(^|[/-])(tts|embedding|nano-banana|image)(-|$)/
 
 /**
  * The models worth listing. OmniRoute lists every model several times (one id per provider alias, one per effort level, a
- * "no-think" copy) and models of providers without an account. A model the config names is always kept.
+ * "no-think" copy) and models of providers without an account. A model the config names is kept while its account works.
  */
 export function select(items: readonly Item[], input: { readonly accounts?: ReadonlySet<string>; readonly named: ReadonlySet<string> }) {
   const ids = new Set(items.map((item) => item.id))
   return items.filter((item) => {
-    if (input.named.has(item.id)) return true
+    if (input.named.has(item.id)) return item.owned_by === "combo" || !input.accounts || input.accounts.has(item.owned_by ?? "")
     if (item.type && item.type !== "chat") return false
     if (item.visibility === "hide" || item.parent || item.id.startsWith("no-think/")) return false
     if (NOT_CHAT.test(item.id) || item.output_modalities?.includes("text") === false) return false
