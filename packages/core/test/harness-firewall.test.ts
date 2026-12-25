@@ -303,6 +303,21 @@ describe("the operating-system boundary for shells", () => {
     return { code: result.exitCode, out: result.stdout.toString(), err: result.stderr.toString() }
   }
 
+  // bwrap --new-session puts the command in a session of its own, outside the group a stop signals; `setsid` does the
+  // same here without bwrap, so this runs wherever bwrap cannot nest.
+  test.skipIf(process.platform !== "linux" || !Bun.which("setsid"))("a stop reaches a command that left the process group, and reports its signal", async () => {
+    await using dir = await tmpdir()
+    const file = LaptopSandbox.shellWrapper({ dir: dir.path, shell: "/bin/sh", bwrap: "setsid", args: [], relayTerm: "env" })
+    const child = Bun.spawn([file, "-c", "sleep 60"], { detached: true })
+    // Until the command runs, a signal would reach only the relay.
+    for (let i = 0; i < 100 && !fs.readFileSync(`/proc/${child.pid}/task/${child.pid}/children`, "utf8").trim(); i++) await Bun.sleep(10)
+    process.kill(-child.pid, "SIGTERM")
+    const settled = await Promise.race([child.exited.then(() => "exited"), Bun.sleep(3000).then(() => "hung")])
+    if (settled === "hung") process.kill(-child.pid, "SIGKILL")
+    expect(settled).toBe("exited")
+    expect(child.signalCode).toBe("SIGTERM")
+  })
+
   test.skipIf(!bwrapUsable)("a task can reach OmniRoute's stored sign-ins neither from a shell nor through a file tool", async () => {
     await using dir = await tmpdir()
     const gateway = path.join(dir.path, "gateway")
