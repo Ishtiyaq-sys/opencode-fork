@@ -12,9 +12,9 @@
 ### Installation
 
 ```bash
-git clone <address of this repository> opencode-harness
+git clone https://github.com/Ishtiyaq-sys/opencode-harness.git
 cd opencode-harness
-./setup.sh
+./setup.sh --everything
 ```
 
 That is all: it installs what is missing (it shows the command and asks before it uses `sudo`), builds the program, starts its background service, downloads the
@@ -41,6 +41,112 @@ It works on distributions with `apt`, `dnf`, `pacman` or `zypper`; on others it 
 | Linux x64 | Used daily on Arch; the setup is tested on Ubuntu 24.04 and Fedora |
 | Linux arm64, WSL | Not tested |
 | macOS, Windows | Agents run no shell commands there: the sandbox needs bubblewrap |
+
+### Manual installation, step by step
+
+These are the steps `./setup.sh` runs, one command at a time.
+
+1. System packages. Arch:
+
+```bash
+sudo pacman -S --needed git curl unzip bubblewrap ripgrep python python-yaml podman
+```
+
+Ubuntu, Debian, Mint:
+
+```bash
+sudo apt-get update && sudo apt-get install -y git curl unzip bubblewrap ripgrep python3 python3-yaml podman
+```
+
+Fedora:
+
+```bash
+sudo dnf install -y git curl unzip bubblewrap ripgrep python3 python3-pyyaml podman
+```
+
+openSUSE:
+
+```bash
+sudo zypper --non-interactive install git curl unzip bubblewrap ripgrep python3 python3-PyYAML podman
+```
+
+2. Ubuntu 24.04 and later only: let bubblewrap make its sandbox.
+
+```bash
+echo 'kernel.apparmor_restrict_unprivileged_userns=0' | sudo tee /etc/sysctl.d/60-bubblewrap.conf && sudo sysctl --system
+```
+
+3. Bun, at the version in `package.json`:
+
+```bash
+curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.4"
+```
+
+```bash
+export PATH="$HOME/.bun/bin:$PATH"
+```
+
+4. Get the project, build the program and start its service:
+
+```bash
+git clone https://github.com/Ishtiyaq-sys/opencode-harness.git
+```
+
+```bash
+cd opencode-harness
+```
+
+```bash
+scripts/install-harness.sh
+```
+
+5. The recommended skills (`--all` gets every collection):
+
+```bash
+bun scripts/get-skills.ts
+```
+
+6. Keel, optional, needs Python 3.11 or later:
+
+```bash
+KEEL_APPROVE_YES=1 sh MasterSkill/keel/scripts/install.sh --yes
+```
+
+```bash
+MasterSkill/keel/setup.sh --no-codemode
+```
+
+7. The search server, optional, needs podman or docker:
+
+```bash
+scripts/searxng.sh
+```
+
+8. The programs of single features: first see what is missing, then install it.
+
+```bash
+scripts/feature-tools.sh --dry-run
+```
+
+```bash
+scripts/feature-tools.sh
+```
+
+9. Check:
+
+```bash
+~/.opencode/bin/opencode --version
+```
+
+```bash
+~/.opencode/bin/opencode service restart
+```
+
+```bash
+~/.opencode/bin/opencode service status
+```
+
+Then open a new terminal.
 
 ### First start
 
