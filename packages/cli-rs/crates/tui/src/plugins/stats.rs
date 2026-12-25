@@ -238,7 +238,7 @@ fn calendar(read: &dyn Read, stats: &SessionStatsInfo, width: u16) -> Node {
 }
 
 fn logo(read: &dyn Read, width: u16, height: u16) -> Node {
-    use crate::routes::home::{GO_RIGHT, LOGO_LEFT, LOGO_RIGHT};
+    use crate::routes::home::{LOGO_LEFT, LOGO_RIGHT, MARK};
     let (base, muted, background) =
         (color(read, "text.base"), color(read, "text.muted"), color(read, "background.base"));
     let line = |left: Option<&str>, right: Option<&str>| {
@@ -254,9 +254,9 @@ fn logo(read: &dyn Read, width: u16, height: u16) -> Node {
     let rows: Vec<Node> = if height < 12 {
         Vec::new()
     } else if width < 22 {
-        GO_RIGHT[1..].iter().map(|right| line(None, Some(right))).collect()
+        MARK.iter().map(|right| line(None, Some(right))).collect()
     } else if width < 44 {
-        LOGO_LEFT[1..]
+        LOGO_LEFT[3..]
             .iter()
             .map(|left| line(Some(left), None))
             .chain(LOGO_RIGHT.iter().map(|right| line(None, Some(right))))
@@ -270,10 +270,14 @@ fn logo(read: &dyn Read, width: u16, height: u16) -> Node {
 /// `renderLine`: one span per cell, so each shadow cell gets its own colors.
 fn spans(line: &str, fg: Color, background: Color, bold: bool) -> Vec<Span> {
     let shadow = rgba(tint(background, fg, 0.25));
+    let fork = rgba(crate::routes::home::FORK);
     let fg = rgba(fg);
     line.chars()
         .map(|char| {
             let (text, fg, bg) = match char {
+                'F' => ('█', fork, None),
+                'f' => ('▄', fork, None),
+                '\'' => ('▀', fork, Some(fg)),
                 '_' => (' ', fg, Some(shadow)),
                 '^' => ('▀', fg, Some(shadow)),
                 '~' => ('▀', shadow, None),

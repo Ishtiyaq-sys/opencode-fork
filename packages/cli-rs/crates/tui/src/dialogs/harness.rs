@@ -1,7 +1,7 @@
 //! The harness screens: one read-only page per command over the server's own data, the execution mode picker, and the
 //! menu of every harness command.
 
-use opencode_ui::keymap::Slash;
+use opencode_tui_ui::keymap::Slash;
 
 use super::harness_kit::{self as kit, directory, need_session, session};
 use crate::prelude::*;

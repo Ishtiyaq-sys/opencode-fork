@@ -6,10 +6,9 @@ const RESET: &str = "\x1b[0m";
 const BOLD: &str = "\x1b[1m";
 const DIM: &str = "\x1b[90m";
 
-const LOGO_LEFT: [&str; 4] =
-    ["                   ", "█▀▀█ █▀▀█ █▀▀█ █▀▀▄", "█__█ █__█ █^^^ █__█", "▀▀▀▀ █▀▀▀ ▀▀▀▀ ▀~~▀"];
-const LOGO_RIGHT: [&str; 4] =
-    ["             ▄     ", "█▀▀▀ █▀▀█ █▀▀█ █▀▀█", "█___ █__█ █__█ █^^^", "▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀"];
+use crate::routes::home::{LOGO_LEFT, LOGO_RIGHT};
+
+const FORK_FG: &str = "\x1b[38;2;34;181;127m";
 
 #[derive(Default)]
 pub struct Epilogue {
@@ -132,6 +131,9 @@ fn wordmark(pad: &str) -> Vec<String> {
     let draw = |line: &str, fg: &str, shadow: &str, bg: &str| -> String {
         line.chars()
             .map(|char| match char {
+                'F' => format!("{FORK_FG}█{RESET}"),
+                'f' => format!("{FORK_FG}▄{RESET}"),
+                '\'' => format!("{FORK_FG}▀{RESET}"),
                 '_' => format!("{bg} {RESET}"),
                 '^' => format!("{fg}{bg}▀{RESET}"),
                 '~' => format!("{shadow}▀{RESET}"),

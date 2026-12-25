@@ -6,11 +6,27 @@ use super::RouteView;
 
 use crate::prelude::*;
 
-pub(crate) const LOGO_LEFT: [&str; 4] =
-    ["                   ", "█▀▀█ █▀▀█ █▀▀█ █▀▀▄", "█__█ █__█ █^^^ █__█", "▀▀▀▀ █▀▀▀ ▀▀▀▀ ▀~~▀"];
-pub(crate) const LOGO_RIGHT: [&str; 4] =
-    ["             ▄     ", "█▀▀▀ █▀▀█ █▀▀█ █▀▀█", "█___ █__█ █__█ █^^^", "▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀"];
-pub(crate) const GO_RIGHT: [&str; 4] = ["    ", "█▀▀█", "█__█", "▀▀▀▀"];
+pub(crate) const LOGO_LEFT: [&str; 6] = [
+    "                   ",
+    "                   ",
+    "                   ",
+    "█▀▀█ █▀▀█ █▀▀█ █▀▀▄",
+    "█__█ █__█ █^^^ █__█",
+    "▀▀▀▀ █▀▀▀ ▀▀▀▀ ▀~~▀",
+];
+/// `F` and `f` are a whole and a lower half cell of the fork growing from the d, `'` is where it meets the letter.
+pub(crate) const LOGO_RIGHT: [&str; 6] = [
+    "           F F F   ",
+    "           FfFfF   ",
+    "             '     ",
+    "█▀▀▀ █▀▀█ █▀▀█ █▀▀█",
+    "█___ █__█ █__█ █^^^",
+    "▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀",
+];
+/// The small mark: the d with the fork, where the lettering does not fit.
+pub(crate) const MARK: [&str; 5] = [" FfFfF", "   '  ", "█▀▀█  ", "█__█  ", "▀▀▀▀  "];
+/// This fork's colour, #22b57f.
+pub(crate) const FORK: Color = Color::rgb(0x22, 0xb5, 0x7f);
 
 pub struct Home {
     root: View,
@@ -143,11 +159,11 @@ pub(crate) fn paint_logo(app: &App, logo: &View, theme: &Theme, width: u16, heig
         return;
     }
     if width < 22 {
-        GO_RIGHT[1..].iter().for_each(|right| line(None, Some(right)));
+        MARK.iter().for_each(|right| line(None, Some(right)));
         return;
     }
     if width < 44 {
-        LOGO_LEFT[1..].iter().for_each(|left| line(Some(left), None));
+        LOGO_LEFT[3..].iter().for_each(|left| line(Some(left), None));
         LOGO_RIGHT.iter().for_each(|right| line(None, Some(right)));
         return;
     }
@@ -161,6 +177,9 @@ fn spans(theme: &Theme, line: &str, fg: Color, bold: bool) -> Vec<Span<'static>>
     line.chars()
         .map(|char| {
             let (text, style) = match char {
+                'F' => ('█', Style::new().fg(FORK)),
+                'f' => ('▄', Style::new().fg(FORK)),
+                '\'' => ('▀', Style::new().fg(FORK).bg(fg)),
                 '_' => (' ', Style::new().fg(fg).bg(shadow)),
                 '^' => ('▀', Style::new().fg(fg).bg(shadow)),
                 '~' => ('▀', Style::new().fg(shadow)),

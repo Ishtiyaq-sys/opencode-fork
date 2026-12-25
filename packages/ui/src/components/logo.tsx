@@ -1,5 +1,9 @@
 import { type ComponentProps } from "solid-js"
 
+/** This fork's mark: a fork growing from the stem of the "d", above the 234×42 wordmark (it overflows the top). */
+export const FORK_COLOR = "#22b57f"
+export const FORK_PATH = "M186 -24h6v12h6v-12h6v12h6v-12h6v18h-12v6h-6v-6h-12z"
+
 export const Mark = (props: { class?: string }) => {
   return (
     <svg
@@ -37,8 +41,10 @@ export const Logo = (props: { class?: string }) => {
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 234 42"
       fill="none"
+      overflow="visible"
       classList={{ [props.class ?? ""]: !!props.class }}
     >
+      <path data-slot="logo-fork" d={FORK_PATH} fill={FORK_COLOR} />
       <g>
         <path d="M18 30H6V18H18V30Z" fill="var(--icon-weak-base)" />
         <path d="M18 12H6V30H18V12ZM24 36H0V6H24V36Z" fill="var(--icon-base)" />

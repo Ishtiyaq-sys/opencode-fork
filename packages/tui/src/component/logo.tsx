@@ -3,7 +3,7 @@ import { For, type JSX } from "solid-js"
 import { useTerminalDimensions } from "../util/terminal-dimensions"
 import { useTheme } from "../context/theme"
 import { tint } from "../theme/color"
-import { FORK, go, logo } from "../logo"
+import { FORK, logo, mark } from "../logo"
 
 const fork = RGBA.fromHex(FORK)
 
@@ -61,7 +61,7 @@ export function Logo() {
   return (
     <box>
       {dimensions().height < 12 ? null : dimensions().width < 22 ? (
-        <For each={go.right.slice(1)}>
+        <For each={mark}>
           {(line) => <box flexDirection="row">{renderLine(line, theme.text.base, true)}</box>}
         </For>
       ) : dimensions().width < 44 ? (

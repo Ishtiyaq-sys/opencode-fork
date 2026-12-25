@@ -1,4 +1,4 @@
-import { Logo } from "@opencode/ui/logo"
+import { FORK_COLOR, FORK_PATH, Logo } from "@opencode/ui/logo"
 import { prefersReducedMotion } from "@opencode/ui/motion"
 import { type Accessor, createEffect, For, onCleanup, onMount, Show } from "solid-js"
 import { PinSound } from "./pin-sound"
@@ -234,6 +234,7 @@ function WordmarkLodger(props: {
     <div ref={stage} class="absolute">
       <div ref={flat} data-slot="wordmark-flat" class="absolute inset-0">
         <svg viewBox="0 0 234 42" fill="none" class="block size-full overflow-visible">
+          <path d={FORK_PATH} fill={FORK_COLOR} class="opacity-[0.16]" />
           <For each={LETTERS}>
             {(item, i) => (
               <g ref={(el) => (letters[i()] = el)}>

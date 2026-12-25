@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 use std::time::Instant;
 
-use opencode_ui::keymap::Slash;
+use opencode_tui_ui::keymap::Slash;
 use regex::Regex;
 
 use super::harness_kit::{self as kit, Question, Row, command, list, need_session, question, row, text};

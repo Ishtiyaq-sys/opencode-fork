@@ -5,9 +5,9 @@ use std::pin::Pin;
 
 use opencode_api::client::{Call, Client};
 use opencode_api::error::Error;
-use opencode_ui::confirm::{ConfirmProps, confirm as confirm_view};
-use opencode_ui::dialog::{DialogCx, layout};
-use opencode_ui::prompt::{Description, PromptProps, prompt};
+use opencode_tui_ui::confirm::{ConfirmProps, confirm as confirm_view};
+use opencode_tui_ui::dialog::{DialogCx, layout};
+use opencode_tui_ui::prompt::{Description, PromptProps, prompt};
 
 use crate::prelude::*;
 
@@ -38,7 +38,7 @@ pub fn command(
     id: &str,
     title: &str,
     group: &str,
-    slash: impl Into<opencode_ui::keymap::Slash>,
+    slash: impl Into<opencode_tui_ui::keymap::Slash>,
     run: impl Fn(&Tui, &str) + 'static,
 ) -> TuiCommand {
     TuiCommand::new(id, bind!(tui, |tui, input: Option<&str>, _| run(&tui, input.unwrap_or_default().trim())))

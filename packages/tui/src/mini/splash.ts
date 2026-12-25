@@ -15,7 +15,7 @@ import {
 } from "@opentui/core"
 import { Locale } from "../util/locale"
 import { stringWidth } from "../util/string-width"
-import { go } from "../logo"
+import { FORK, mark as forkMark } from "../logo"
 import { monoTruncate } from "./mono"
 import type { RunSplashTheme } from "./theme"
 
@@ -40,12 +40,22 @@ export type SplashMeta = {
 
 type Cell = {
   char: string
-  mark: "text" | "full" | "mix" | "top"
+  mark: "text" | "full" | "mix" | "top" | "fork" | "join"
 }
 
 function cells(line: string): Cell[] {
   const list: Cell[] = []
   for (const char of line) {
+    if (char === "F" || char === "f") {
+      list.push({ char: char === "F" ? "█" : "▄", mark: "fork" })
+      continue
+    }
+
+    if (char === "'") {
+      list.push({ char: "▀", mark: "join" })
+      continue
+    }
+
     if (char === "_") {
       list.push({ char: " ", mark: "full" })
       continue
@@ -158,6 +168,12 @@ function draw(
       continue
     }
 
+    if (cell.mark === "fork" || cell.mark === "join") {
+      push(lines, x, input.top, cell.char, FORK, cell.mark === "join" ? input.fg : undefined, input.attrs)
+      x += 1
+      continue
+    }
+
     if (cell.mark === "top") {
       push(lines, x, input.top, cell.char, input.shadow, undefined, input.attrs)
       x += 1
@@ -176,7 +192,7 @@ function buildExit(input: SplashWriterInput, ctx: ScrollbackRenderContext): Scro
   const left = input.theme.left
   const right = input.theme.right
   const leftShadow = input.theme.leftShadow
-  const mark = input.mono ? ["[O]"] : go.right.slice(1)
+  const mark = input.mono ? ["[O]"] : forkMark
   const top = 1
   const body_left = (mark[0]?.length ?? 0) + 2
   const session = "Session  "

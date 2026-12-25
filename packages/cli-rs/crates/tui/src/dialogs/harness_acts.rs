@@ -1,7 +1,7 @@
 //! Harness commands that change the server's own state: models, setup, GitHub, backups, transfers, project plugins, and
 //! what is installed.
 
-use opencode_ui::keymap::Slash;
+use opencode_tui_ui::keymap::Slash;
 
 use super::harness_kit::{self as kit, Question, Row, command, joined, list, question, row, text};
 use crate::prelude::*;
@@ -169,7 +169,7 @@ fn add_endpoint(tui: &Tui) {
     kit::ask(tui, question("Name for this endpoint", "e.g. OmniRoute"), |tui, name| {
         let Some(id) = config_name(&name) else { return tui.toasts.error("Use letters or digits in the name") };
         kit::ask(tui, question(format!("{name}: base URL"), "https://host/v1"), move |tui, url| {
-            if let Err(error) = opencode_ui::open::web_url(&url) {
+            if let Err(error) = opencode_tui_ui::open::web_url(&url) {
                 return tui.toasts.error(error);
             }
             let (id, name) = (id.clone(), name.clone());

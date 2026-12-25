@@ -80,9 +80,10 @@ pub fn title(text: Option<&str>, mono: bool) -> String {
     opencode_tui_ui::select::truncate(&value, TITLE_LIMIT)
 }
 
-/// The `go.right` logo without its blank first row; `_` is a full cell, `^` a half block over the shadow, `~` a
-/// half block in the shadow.
-const MARK: [&str; 3] = ["█▀▀█", "█__█", "▀▀▀▀"];
+/// The d with the fork growing from it; `_` is a full cell, `^` a half block over the shadow, `~` a half block in the
+/// shadow, `F`/`f` a whole and a lower half cell of the fork and `'` where it meets the letter.
+const MARK: [&str; 5] = [" FfFfF", "   '  ", "█▀▀█  ", "█__█  ", "▀▀▀▀  "];
+const FORK: Color = Color::rgb(0x22, 0xb5, 0x7f);
 
 /// `exitSplash`: the banner written when mini closes: the logo, the session's title, and `Continue opencode mini
 /// -s <id>`. A terminal too narrow for the row writes the command alone, wrapped.
@@ -106,6 +107,9 @@ pub fn exit(app: &App, width: u32, title: &str, session_id: &str, theme: &Splash
             let spans: Vec<Span> = row
                 .chars()
                 .map(|char| match char {
+                    'F' => "█".fg(FORK),
+                    'f' => "▄".fg(FORK),
+                    '\'' => "▀".fg(FORK).bg(theme.left),
                     '_' => " ".fg(theme.left).bg(theme.left_shadow),
                     '^' => "▀".fg(theme.left).bg(theme.left_shadow),
                     '~' => "▀".fg(theme.left_shadow),

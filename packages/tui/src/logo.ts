@@ -14,3 +14,6 @@ export const go = {
   left: ["    ", "█▀▀▀", "█_^█", "▀▀▀▀"],
   right: ["    ", "█▀▀█", "█__█", "▀▀▀▀"],
 }
+
+/** The d of the lettering with the fork growing from it: the small mark, where the whole lettering does not fit. */
+export const mark = [" FfFfF", "   '  ", "█▀▀█  ", "█__█  ", "▀▀▀▀  "]

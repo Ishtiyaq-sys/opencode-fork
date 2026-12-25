@@ -1,7 +1,7 @@
 //! `/evolve`: describe, authorize and follow upgrades of the harness. What grants authority or cannot be taken back asks
 //! the person to type the branch or the release first, as the terminal app does.
 
-use opencode_ui::keymap::Slash;
+use opencode_tui_ui::keymap::Slash;
 
 use super::harness::lines;
 use super::harness_kit::{self as kit, Question, Row, command, joined, list, question, row, text};
