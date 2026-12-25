@@ -18,6 +18,18 @@ runs in your terminal (and in a browser, from the same background service), on L
 [Update, repair, remove](#update-repair-remove) · [Build it yourself](#build-it-yourself) · [What the harness adds](#the-harness-in-this-fork) ·
 [Documentation](#documentation)
 
+<!-- Screenshot placeholder: add docs/assets/terminal.png (the TUI home screen) and show it here. -->
+
+> [!NOTE]
+> **Linux only for agents that run commands.** On macOS and Windows agents run no shell commands: the sandbox they run in
+> needs bubblewrap, which only Linux has. Chat, reading and editing files work there; commands do not.
+
+> [!CAUTION]
+> **Premium accounts through OmniRoute can get banned.** `/omniroute` can route your paid subscriptions (Claude, ChatGPT,
+> Gemini, Copilot, Cursor and others) into this tool. Many providers forbid using their plans outside their own apps and may
+> suspend or ban the account. Do not connect a premium account you cannot afford to lose; prefer API keys or free plans.
+> What you connect is your own choice and risk.
+
 ### Installation
 
 You need Linux, `git`, about 6 GB of free disk while it builds, and a user account with `sudo` for the system packages.
@@ -28,7 +40,8 @@ cd opencode-fork
 ./setup.sh --everything
 ```
 
-That is all. It installs the missing system packages (it prints the `sudo` command first; `sudo` asks for your password), installs
+That is all. It installs the missing system packages (`--everything` turns on `--yes`, so it runs the `sudo` command without asking
+first; `sudo` itself may ask for your password), installs
 Bun, builds the program into `~/.opencode`, starts its background service, downloads every skill collection and Keel, runs a private
 web search server ([SearXNG](https://docs.searxng.org), in podman or docker) that needs no key, and installs the programs single
 features use. `--everything` asks no questions; plain `./setup.sh` asks before each step that installs something. Open a new
@@ -230,6 +243,11 @@ scripts/install-harness.sh                               # build and install the
 
 This fork adds orchestration, verification, recovery, memory and backups to OpenCode, all in the terminal. `/harness` opens every screen.
 
+<p align="center"><img src="docs/assets/final-harness-architecture.svg" alt="How the harness wraps OpenCode: planning, helper agents, the sandbox, verification and recovery" width="900"></p>
+
+More diagrams: [evolution loop](docs/assets/autonomous-evolution-loop.png) ·
+[durable execution](docs/assets/durable-execution-fsm.png) · [Keel skill isolation](docs/assets/keel-architecture.svg).
+
 - **Work is proven.** A change counts as done only when the harness's own run of the checks passes. Work with more risk (several
   files that must agree, sensitive paths, no checks to run) is also judged by a verifier in a session of its own, which does not see
   the first agent's claims as evidence. A verifier that times out or fails counts as a failure, never as a pass.
@@ -237,7 +255,7 @@ This fork adds orchestration, verification, recovery, memory and backups to Open
 - **Your model stays your model.** Nothing switches it unless you turn on `/auto-model`. `/task-models` sets a model for each kind of work.
 - **Your data stays apart.** Every account of a computer, and every [profile](docs/profiles.md), has its own settings, conversations, credentials and service.
 
-To connect your AI accounts, run `/omniroute` and press Enter. It sets up [OmniRoute](https://github.com/cheaper-inference/OmniRoute) (MIT), a gateway that runs on your computer as a background service. Add any of its providers by sign-in or API key, and the models appear in `/models`. Which accounts you connect is your choice and your responsibility: some providers do not allow their plans in other tools.
+To connect your AI accounts, run `/omniroute` and press Enter. It sets up [OmniRoute](https://github.com/cheaper-inference/OmniRoute) (MIT), a gateway that runs on your computer as a background service. Add any of its providers by sign-in or API key, and the models appear in `/models`. Which accounts you connect is your choice and your responsibility: some providers do not allow their plans in other tools, and a premium account used this way can be suspended or banned (see the caution at the top).
 
 | Read | About |
 | --- | --- |
