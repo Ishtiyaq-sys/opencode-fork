@@ -35,16 +35,32 @@ export const describe = (item: FindCandidate) =>
     .filter((part) => part !== undefined && part !== "")
     .join(" · ")
 
+/** How well an item matches the query: each word in its name counts twice, in its description once. */
+export const relevance = (item: Pick<FindCandidate, "name" | "description">, query: string) => {
+  const name = item.name.toLowerCase()
+  const description = item.description.toLowerCase()
+  return query
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean)
+    .reduce((sum, word) => sum + (name.includes(word) ? 2 : description.includes(word) ? 1 : 0), 0)
+}
+
 /**
  * The list order (`F5`): grouped by kind, and inside a kind what can be acted on first: not archived, not already installed,
- * then the most starred. Ties keep the order the sources answered in.
+ * then what matches the query best (sources answer by stars, so a popular unrelated item would lead), then the most starred.
+ * Ties keep the order the sources answered in.
  */
-export const order = <T extends Pick<FindCandidate, "kind" | "archived" | "standing" | "stars">>(items: ReadonlyArray<T>) =>
+export const order = <T extends Pick<FindCandidate, "kind" | "archived" | "standing" | "stars" | "name" | "description">>(
+  items: ReadonlyArray<T>,
+  query = "",
+) =>
   items.toSorted(
     (a, b) =>
       KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) ||
       Number(a.archived) - Number(b.archived) ||
       Number(a.standing === "installed") - Number(b.standing === "installed") ||
+      relevance(b, query) - relevance(a, query) ||
       (b.stars ?? 0) - (a.stars ?? 0),
   )
 
@@ -264,7 +280,7 @@ export function FindDialog(props: { context: Plugin.Context; query: string }) {
     const registry = found()?.candidates ?? []
     const seen = new Set(registry.map((item) => item.sourceUrl.replace(/\/+$/, "").toLowerCase()))
     const web = deepCandidates().filter((item) => !seen.has(item.sourceUrl.replace(/\/+$/, "").toLowerCase()))
-    return order([...registry, ...web])
+    return order([...registry, ...web], props.query)
   }
 
   const options = (): DialogSelectOption<FindOption>[] => [

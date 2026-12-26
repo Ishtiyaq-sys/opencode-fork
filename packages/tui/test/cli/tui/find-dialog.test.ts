@@ -53,6 +53,20 @@ test("results group by kind, then put usable items before archived and installed
   expect(sorted.map((entry) => entry.name)).toEqual(["many", "few", "installed", "fine", "archived", "p"])
 })
 
+test("inside a kind, what matches the query comes before what only has more stars", () => {
+  const item = (name: string, description: string, stars: number) => ({ ...base, kind: "mcp" as const, name, description, stars })
+  const sorted = order(
+    [
+      item("XHS-Downloader", "A XiaoHongShu downloader", 9000),
+      item("context-mode", "Keeps context small", 4000),
+      item("mcp-sqlite", "Query a SQLite database", 40),
+      item("db-tools", "Postgres and SQLite helpers", 300),
+    ],
+    "sqlite",
+  )
+  expect(sorted.map((entry) => entry.name)).toEqual(["mcp-sqlite", "db-tools", "XHS-Downloader", "context-mode"])
+})
+
 test("parseDeepCandidates extracts valid web results, normalizes GitHub SKILL.md links, and deduplicates", () => {
   const raw = [
     "- claude-skill-video-to-website | skill | https://github.com/Nisse-hash/claude-skill-video-to-website | Turns a video into an animated website.",

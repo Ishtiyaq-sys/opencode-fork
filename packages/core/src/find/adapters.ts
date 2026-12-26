@@ -287,10 +287,13 @@ export const github = (options: {
           "user-agent": "opencode-find",
           ...(options.token ? { authorization: `Bearer ${options.token}` } : {}),
         }
+        // GitHub's best match for a query; by stars only when there is none, else popular repositories that merely
+        // mention a word fill the 20 places.
+        const sort = text ? "" : "&sort=stars"
         const found = yield* Effect.forEach(
           searches,
           (terms) =>
-            fetcher(`${apiBase}/search/repositories?q=${encodeURIComponent(terms)}&sort=stars&per_page=20`, headers).pipe(
+            fetcher(`${apiBase}/search/repositories?q=${encodeURIComponent(terms)}${sort}&per_page=20`, headers).pipe(
               Effect.flatMap((response) => readJson("github", response, Date.now())),
               Effect.map(parseGithubRepositories),
             ),
