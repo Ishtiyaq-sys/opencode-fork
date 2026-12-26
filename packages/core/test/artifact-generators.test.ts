@@ -57,6 +57,12 @@ describe("ArtifactGenerators (2.8)", () => {
     const pptx = save("p.pptx", await gen({ kind: "pptx", source: "# Slide one\n\n- point A\n\n# Slide two\n\n- point B" }))
     expect(unzip(pptx, "ppt/slides/slide1.xml")).toContain("point A")
     expect(unzip(pptx, "ppt/slides/slide2.xml")).toContain("point B")
+    // An image keeps its description, and no local file is pulled into the document.
+    const png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+    const secret = save("secret.png", new Uint8Array(Buffer.from(png, "base64")))
+    const withImage = save("i.docx", await gen({ kind: "docx", source: `Logo: ![the logo](${secret})` }))
+    expect(unzip(withImage, "word/document.xml")).toContain("the logo")
+    expect(execFileSync("unzip", ["-l", withImage], { encoding: "utf8" })).not.toContain("media/")
   })
 
   test.skipIf(!found.openpyxl)("xlsx with several sheets and formulas kept as formulas", async () => {

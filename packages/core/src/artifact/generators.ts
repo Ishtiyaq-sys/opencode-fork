@@ -123,6 +123,15 @@ for sheet in data:
 wb.save("out.xlsx")
 `
 
+/** A pandoc tree with each image replaced by its description, as pandoc's sandbox does with an image it may not fetch. */
+const withoutImages = (node: unknown): unknown => {
+  if (Array.isArray(node)) return node.map(withoutImages)
+  if (node === null || typeof node !== "object") return node
+  const element = node as { t?: unknown; c?: unknown }
+  if (element.t === "Image" && Array.isArray(element.c)) return { t: "Span", c: [["", [], []], withoutImages(element.c[1])] }
+  return Object.fromEntries(Object.entries(node).map(([key, value]) => [key, withoutImages(value)]))
+}
+
 const VIDEO_SIZE = "fps=30,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,format=yuv420p"
 
 /** Generates one artifact's bytes. Runtimes come from the capability registry, so Off and missing are honoured. */
@@ -155,8 +164,13 @@ export const generate = (req: Request, runtimes: Visual.Runtimes = Visual.locate
         return yield* inTemp((dir) =>
           Effect.gen(function* () {
             yield* io(() => fs.writeFile(path.join(dir, "in.md"), text))
-            // --sandbox stops the Markdown from pulling in local files or URLs.
-            yield* run(pandoc, ["--sandbox", "-f", "markdown", "-t", kind, "-o", `out.${kind}`, "in.md"], dir, "Pandoc")
+            // Two steps, because the docx and pptx writers of Debian's and Ubuntu's pandoc (3.1.3 on Ubuntu 24.04) can't find
+            // their own data files under --sandbox. Reading is sandboxed; the writer gets a tree with no image left to fetch,
+            // so the Markdown still can't pull in local files or URLs.
+            yield* run(pandoc, ["--sandbox", "-f", "markdown", "-t", "json", "-o", "in.json", "in.md"], dir, "Pandoc")
+            const tree = JSON.parse(yield* io(() => fs.readFile(path.join(dir, "in.json"), "utf8")))
+            yield* io(() => fs.writeFile(path.join(dir, "in.json"), JSON.stringify(withoutImages(tree))))
+            yield* run(pandoc, ["-f", "json", "-t", kind, "--resource-path", dir, "-o", `out.${kind}`, "in.json"], dir, "Pandoc")
             return yield* read(path.join(dir, `out.${kind}`), "Pandoc")
           }),
         )
