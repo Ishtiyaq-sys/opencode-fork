@@ -10,7 +10,9 @@ cd opencode-fork
 ./setup.sh
 ```
 
-Plain `./setup.sh` asks before each step that installs something, and prints the `sudo` command before running it.
+Plain `./setup.sh` asks before the `sudo` package command (and prints it first), Keel, the search server and the feature programs;
+Bun (when missing), the build into `~/.opencode`, the background service and the recommended skills come without a question. Run it as
+yourself, not as root; `./setup.sh --dry-run` shows every step and changes nothing.
 `./setup.sh --everything` asks nothing and gets every skill collection and feature program. [Installation](installation.md) has every
 step by hand.
 

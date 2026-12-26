@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sets up OpenCode with the harness on Linux, from this folder. Later, ./update.sh gets and installs the newest version.
-#   ./setup.sh                 asks before it installs system packages, then does everything
+#   ./setup.sh                 asks before system packages, Keel, the search server and feature programs, then does the rest
 #   ./setup.sh --everything    asks nothing and gets all there is: every skill collection and the tools of every feature
 #   ./setup.sh --yes           asks nothing
 #   ./setup.sh --no-tools      without the programs for documents, video, speech, CAD and the screen
@@ -38,7 +38,8 @@ agreed() {
 NOTES=()
 
 [ "$(uname -s)" = Linux ] || { echo "This setup is for Linux. The harness needs its bubblewrap sandbox to run commands." >&2; exit 1; }
-[ "$(id -u)" != 0 ] || [ "$YES" = 1 ] || { echo "Run it as yourself, not as root: it installs into your home folder. (--yes if you mean it)" >&2; exit 1; }
+# A dry run changes nothing, so it may run as root too.
+[ "$(id -u)" != 0 ] || [ "$YES" = 1 ] || [ "$DRY" = 1 ] || { echo "Run it as yourself, not as root: it installs into your home folder. (--yes if you mean it)" >&2; exit 1; }
 
 [ -e "$HERE/.git" ] || { echo "Get this project with git clone, not as a ZIP file: updates and going back to an earlier version need its history." >&2; exit 1; }
 

@@ -151,8 +151,10 @@ cd opencode-fork
 ./setup.sh
 ```
 
-`./setup.sh` asks before each step that installs something. It sets up Bun, builds this source into `~/.opencode`, and adds the
-background service, skills, Keel and a private search server. `./setup.sh --dry-run` shows every step first.
+`./setup.sh` sets up Bun, builds this source into `~/.opencode`, and adds the background service, skills, Keel and a private search
+server. It asks before the `sudo` package command, Keel, the search server and the feature programs; Bun (when missing), the build,
+the service and the recommended skills come without a question. Run it as yourself, not as root. `./setup.sh --dry-run` shows every
+step first and changes nothing.
 `./setup.sh --everything` installs everything without asking (about 2 GB more) and runs the `sudo` package command for you.
 The build itself takes longer than two minutes; typing the commands doesn't.
 
