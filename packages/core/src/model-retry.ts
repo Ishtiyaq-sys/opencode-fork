@@ -64,6 +64,19 @@ const CERTIFICATE_FAILURE =
 export const isCertificateFailure = (reason: AIError["reason"]) =>
   reason._tag === "Network" && CERTIFICATE_FAILURE.test(`${reason.code ?? ""} ${reason.message}`)
 
+// A refusal stays a refusal: a proxy that won't open a tunnel to the host (401, 403 or 407), or a host that answers 401 or
+// 403 without saying it may be retried. Ten more attempts would only put off the error by a minute.
+const PROXY_REFUSAL = /(?:ERR_PROXY_TUNNEL|proxy)\D{0,60}\b(?:401|403|407)\b/i
+const REFUSED_STATUS = new Set([401, 403, 407])
+
+/** Whether the failure is a refusal by a proxy or the host that another attempt cannot change. */
+export const isRefusal = (reason: AIError["reason"]) =>
+  (reason._tag === "Network" && PROXY_REFUSAL.test(`${reason.code ?? ""} ${reason.message}`)) ||
+  (reason._tag !== "RateLimit" &&
+    reason.http !== undefined &&
+    REFUSED_STATUS.has(reason.http.status) &&
+    reason.http.headers["x-should-retry"] !== "true")
+
 const unreachableSchedule = Schedule.max([
   Schedule.min([Schedule.exponential("2 seconds"), Schedule.spaced(Duration.millis(UNREACHABLE_GAP_MAX))]),
   Schedule.during(UNREACHABLE_WINDOW),
@@ -87,7 +100,7 @@ export const policy = Effect.gen(function* () {
   let timeouts = 0
   return (input: Input) =>
     Effect.gen(function* () {
-      if (isCertificateFailure(input.cause.reason)) return undefined
+      if (isCertificateFailure(input.cause.reason) || isRefusal(input.cause.reason)) return undefined
       const now = yield* Clock.currentTimeMillis
       // Unreachable failures don't spend the general allowance, so a flaky link that also drops streams keeps it.
       const next = yield* (input.retry && isUnreachable(input.cause) ? unreachable : step)(now, input).pipe(

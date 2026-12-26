@@ -106,6 +106,40 @@ describe("SessionRunnerRetry.policy", () => {
     }),
   )
 
+  it.effect("doesn't retry a proxy or host that refuses with 401, 403 or 407", () =>
+    Effect.gen(function* () {
+      const proxy = new AIError({
+        reason: new AIError.Network({
+          message: "Proxy refused to open a tunnel: 403 Forbidden",
+          transport: "http",
+          operation: "request",
+          code: "ERR_PROXY_TUNNEL",
+        }),
+      })
+      expect(proxy.isRetryable).toBe(true)
+      expect(ModelRetry.isRefusal(proxy.reason)).toBe(true)
+      expect(yield* decisions(proxy, 1)).toEqual([false])
+      const forbidden = new AIError({
+        reason: new AIError.Provider({
+          problem: "unknown",
+          message: "Forbidden",
+          http: new HttpContext({ url: "https://example.com", status: 403, headers: {} }),
+        }),
+      })
+      expect(yield* decisions(forbidden, 1)).toEqual([false])
+      // A proxy that is down, rather than refusing, is still retried.
+      const gateway = new AIError({
+        reason: new AIError.Network({
+          message: "Proxy refused to open a tunnel: 502 Bad Gateway",
+          transport: "http",
+          operation: "request",
+          code: "ERR_PROXY_TUNNEL",
+        }),
+      })
+      expect(ModelRetry.isRefusal(gateway.reason)).toBe(false)
+    }),
+  )
+
   it.effect("doesn't spend the general allowance on an unreachable host", () =>
     Effect.gen(function* () {
       const policy = yield* SessionRunnerRetry.policy(SessionSchema.ID.make("ses_retry"))
