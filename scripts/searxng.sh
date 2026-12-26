@@ -23,6 +23,9 @@ user_units() { have systemctl && systemctl --user show-environment >/dev/null 2>
 if have podman && user_units; then ENGINE=podman WAY=unit
 elif have docker && docker info >/dev/null 2>&1; then ENGINE=docker WAY=run
 elif have podman; then ENGINE=podman WAY=run
+elif have docker; then
+  echo "Docker is installed, but you can't use it: its service is stopped, or you are not in the docker group (sudo usermod -aG docker \$USER, then sign in again). Or install podman with your package manager. Then run this again." >&2
+  exit 1
 else echo "SearXNG needs podman or docker. Install podman with your package manager, then run this again." >&2; exit 1; fi
 
 case "${1:-}" in

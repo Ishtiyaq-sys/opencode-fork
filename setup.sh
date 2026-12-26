@@ -46,7 +46,8 @@ say "1/8 System packages"
 NEED=()
 for tool in git curl unzip bwrap rg python3; do have "$tool" || NEED+=("$tool"); done
 if [ "$KEEL" = 1 ] && ! python3 -c 'import yaml' >/dev/null 2>&1; then NEED+=(yaml); fi
-if [ "$SEARCH" = 1 ] && ! have podman && ! have docker; then NEED+=(podman); fi
+# Docker counts only when this user can use it: scripts/searxng.sh needs `docker info` to answer.
+if [ "$SEARCH" = 1 ] && ! have podman && ! { have docker && docker info >/dev/null 2>&1; }; then NEED+=(podman); fi
 if [ ${#NEED[@]} -gt 0 ]; then
   if have apt-get; then MANAGER="apt-get install -y"; declare -A NAME=([bwrap]=bubblewrap [rg]=ripgrep [yaml]=python3-yaml)
   elif have dnf; then MANAGER="dnf install -y"; declare -A NAME=([bwrap]=bubblewrap [rg]=ripgrep [yaml]=python3-pyyaml)
