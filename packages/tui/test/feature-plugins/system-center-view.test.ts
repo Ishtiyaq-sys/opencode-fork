@@ -147,7 +147,27 @@ test("§9.9 indicators come from the enforcement, persistence and runtime facts 
   }
   expect(indicator("offline", { connectivity: now })).toBe("verified")
   expect(indicator("offline", { connectivity: { ...now, offlineMode: true } })).toBe("degraded")
-  expect(indicator("offline", { connectivity: { ...now, blockers: ["dns"] } })).toBe("failed")
+  const cloud =
+    "cloud models, web search, web fetch, remote MCP servers and connector sync wait: the network does not answer"
+  expect(
+    indicator("offline", {
+      connectivity: {
+        ...now,
+        online: false,
+        blockers: [cloud, "no model can answer: start Ollama with a pulled model, or reconnect"],
+      },
+    }),
+  ).toBe("failed")
+  // A local model that still answers leaves it degraded, not failed.
+  expect(
+    indicator("offline", {
+      connectivity: {
+        ...now,
+        online: false,
+        blockers: [cloud, "mock on this computer still answers; it works offline if it runs its models itself"],
+      },
+    }),
+  ).toBe("degraded")
   expect(indicator("emergency", { halt: { halted: true } })).toBe("degraded")
   expect(indicator("emergency", { halt: { halted: false } })).toBe("verified")
   expect(indicator("doctor", {})).toBe("ready")
