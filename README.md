@@ -87,7 +87,7 @@ is in the [truth matrix](docs/audit/TRUTH_MATRIX.md).
 | What | Try it | Code | Status |
 | --- | --- | --- | --- |
 | Failures of orchestrated runs are classified (quota used up, crash, failing check…) and retried, moved to another model or recovered. A failed plain chat turn keeps its error in its session | `/recovery` | `orchestration/failure.ts`, `orchestration/recovery.ts` | Seen working |
-| Falls back to another model on a used-up quota, a 500 or a cut stream | automatic | `orchestration/agent-manager.ts` | Seen working |
+| Falls back to another model on a used-up quota, a 500 or a cut stream, once you allow it (off until then: models never change behind your back) | `/auto-model on`, or set a fallback model in `/task-models` | `orchestration/agent-manager.ts` | Seen working |
 | A run survives `kill -9` and carries on where it stopped | automatic | `orchestration/ledger.ts`, `session/execution/restart.ts` | Seen working |
 | Replay a finished run as a heat map | `/replay` | `orchestration/api.ts` | Seen working |
 
