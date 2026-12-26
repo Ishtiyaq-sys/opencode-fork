@@ -55,14 +55,21 @@ separate user account for one of them.
 
 ## `bun install` fails on `ghostty-web` behind a firewall
 
-**Cause:** `ghostty-web` is fetched from a commit on GitHub (`codeload.github.com`), which strict firewalls block.
-**Fix:** where only `git` over HTTPS is allowed, fetch the same commit and point bun at it:
+**Cause:** `ghostty-web` (the terminal of the web and desktop apps) is an archive of one commit on `codeload.github.com`, which some
+firewalls block.
+**Fix:** setup handles it: when that download is refused, `scripts/install-deps.sh` fetches the same commit with `git` into
+`~/.cache/opencode-harness/` and installs it from there, then puts `package.json` and `bun.lock` back as they were. If that fails
+too, `git` itself can't reach GitHub from this network. Fetch the commit somewhere that can, copy the folder over, and point setup at
+it:
 
 ```bash
 git clone https://github.com/anomalyco/ghostty-web ~/ghostty-web
 git -C ~/ghostty-web checkout e91e38a9ceb13c566ddfa15185a9393849f712a9
-# then add  "overrides": { "ghostty-web": "file:/home/<you>/ghostty-web" }  to package.json and run bun install
+OPENCODE_GHOSTTY_DIR=~/ghostty-web ./setup.sh
 ```
+
+Don't add an `"overrides"` entry to `package.json` for it: bun doesn't apply overrides to a workspace's own dependencies, and the
+changed files would stop `./update.sh`.
 
 ## The service is stuck
 

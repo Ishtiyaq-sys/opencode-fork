@@ -29,8 +29,8 @@ for tool in bun git; do
   command -v "$tool" >/dev/null || { echo "missing $tool: install it first (https://bun.sh for bun)" >&2; exit 1; }
 done
 
-# A connection that dies (sleep, another network) leaves bun waiting for ever. What was downloaded is kept, so another try is short.
-step "Install dependencies" bash -c "cd '$HERE' && for try in 1 2 3; do timeout 600 bun install --frozen-lockfile && exit 0; echo 'Trying again: the download stopped or failed' >&2; done; exit 1"
+# Tries again when a download stops, and fetches ghostty-web with git where its archive is blocked.
+step "Install dependencies" "$HERE/scripts/install-deps.sh"
 # --skip-install: the host packages came with bun install; the build's own install would add other platforms' packages to package.json.
 # The channel must be local: a build named after the branch is a release build, which keeps every harness flag off.
 step "Build the opencode binary for this machine" env OPENCODE_CHANNEL=local OPENCODE_VERSION="local+$(git -C "$HERE" rev-parse --short=10 HEAD)" bash -c "cd '$HERE/packages/cli' && bun run build --single --skip-install"
