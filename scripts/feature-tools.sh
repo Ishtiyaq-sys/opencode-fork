@@ -22,6 +22,7 @@ TOOLS="
 xz|unpacking|xz-utils|xz|xz|xz
 ffmpeg|video and audio|ffmpeg|ffmpeg-free|ffmpeg|ffmpeg
 pdftotext|PDF|poppler-utils|poppler-utils|poppler|poppler-tools
+gs|checking for text off a PDF page|ghostscript|ghostscript|ghostscript|ghostscript
 soffice|Word, Excel and slides|libreoffice|libreoffice|libreoffice-fresh|libreoffice
 pandoc|documents from text|pandoc|pandoc|pandoc-cli|pandoc
 typst|typeset PDF|-|-|typst|-

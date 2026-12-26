@@ -103,7 +103,10 @@ describe("documents are rendered", () => {
   ;(poppler ? it.live : it.live.skip)("text off the page, template text, a blank or a broken file fail; a good page passes", () =>
     Effect.gen(function* () {
       const failed = (content: string) => checking({ "r.pdf": content }).pipe(Effect.map((report) => report.failed.join()))
-      expect(yield* failed(pdf("A heading that is far too long for where it starts", 400))).toContain("runs off the edge of page 1")
+      const spilling = pdf("A heading that is far too long for where it starts", 400)
+      // Only Ghostscript sees text past the edge; without it the report says the edge was not checked.
+      if (Bun.which("gs")) expect(yield* failed(spilling)).toContain("runs off the edge of page 1")
+      else expect((yield* checking({ "r.pdf": spilling })).notes.join()).toContain("text off the page was not checked")
       expect(yield* failed(pdf("Lorem ipsum dolor", 72))).toContain("template text was left on page 1")
       expect(yield* failed(pdf("", 72))).toContain("blank on every page")
       expect(yield* failed("not a pdf")).toContain("does not open")

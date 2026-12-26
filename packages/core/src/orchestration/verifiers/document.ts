@@ -108,7 +108,11 @@ export const verify = (file: string, label: string): Effect.Effect<Verifiers.Rep
         failed,
         notes: [
           ...(empty.length > 0 && empty.length < flat.length ? [`${label}: page ${empty.join(", ")} is blank`] : []),
-          ...(failed.length === 0 ? [`harness rendered ${label}: ${flat.length} page(s), no text off the page`] : []),
+          // poppler drops what lies past the page's edge, so without Ghostscript text off the page is mostly not seen.
+          ...(traced?.ok
+            ? []
+            : [`${label}: text off the page was not checked (${ghostscript ? `Ghostscript failed: ${traced?.error}` : "Ghostscript, gs, is not installed"}); check the edges by hand`]),
+          ...(failed.length === 0 ? [`harness rendered ${label}: ${flat.length} page(s)${traced?.ok ? ", no text off the page" : ""}`] : []),
         ],
       }
     }),
