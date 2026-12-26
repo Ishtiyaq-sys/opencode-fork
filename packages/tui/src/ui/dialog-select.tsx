@@ -70,7 +70,7 @@ export interface DialogSelectProps<T> {
   searchInTitle?: boolean
   /** Placeholder for the search input while it replaces the title, e.g. "Search models". */
   titlePlaceholder?: string
-  /** Under the "new-designs" experiment, show a selected row's description in the detail area when it clips on the row. */
+  /** Show a selected row's description in the detail area when it clips on the row (in both designs). */
   clippedDescriptionDetail?: boolean
 }
 
@@ -887,7 +887,7 @@ export function DialogSelect<T>(props: DialogSelectProps<T>) {
             </For>
           </scrollbox>
           {/* Reserved whenever any option has a detail, so the dialog does not resize as the selection moves. */}
-          <Show when={newDesigns() && hasDetail()}>
+          <Show when={(newDesigns() || props.clippedDescriptionDetail === true) && hasDetail()}>
             <box paddingTop={1} paddingLeft={DIALOG_LIST_INSET} paddingRight={DIALOG_LIST_INSET} flexShrink={0}>
               <Show
                 when={detailView()}

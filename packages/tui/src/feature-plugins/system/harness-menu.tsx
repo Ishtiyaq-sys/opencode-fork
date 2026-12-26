@@ -54,6 +54,7 @@ function Commands(props: { context: Plugin.Context }) {
           props.context.ui.dialog.show(() => (
             <DialogSelect<string>
               title="Harness"
+              clippedDescriptionDetail
               placeholder="What do you want to do?"
               options={HARNESS_SCREENS.filter((screen) => loaded.has(screen.command)).map((screen) => ({
                 title: screen.title,
@@ -68,6 +69,8 @@ function Commands(props: { context: Plugin.Context }) {
               onCancel={() => props.context.ui.dialog.clear()}
             />
           ))
+          // Wide enough for what each screen does; a narrow terminal still clamps it.
+          props.context.ui.dialog.set({ size: "large" })
         },
       },
     ],

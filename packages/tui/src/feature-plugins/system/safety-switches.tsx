@@ -35,6 +35,7 @@ export function SafetyDialog(props: { context: Plugin.Context }) {
   return (
     <DialogSelect
       title="Safety switches"
+      clippedDescriptionDetail
       options={SWITCHES.map((item) => ({
         title: `${state()?.[item.key] ? "[x]" : "[ ]"} ${item.title}`,
         value: item.key,
@@ -58,6 +59,8 @@ function Commands(props: { context: Plugin.Context }) {
         palette: true,
         run() {
           props.context.ui.dialog.show(() => <SafetyDialog context={props.context} />)
+          // Wide enough for the switches' descriptions; a narrow terminal still clamps it.
+          props.context.ui.dialog.set({ size: "large" })
         },
       },
     ],
