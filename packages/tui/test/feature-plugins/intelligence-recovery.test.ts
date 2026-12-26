@@ -225,7 +225,7 @@ test("/doctor reports failed work and what waits on the person, and opens /recov
     id: "recovery",
     title: "Recovery",
     status: "ok",
-    detail: "No failed work in the last 30 days",
+    detail: "No failed orchestrated run in the last 30 days (a failed chat turn keeps its error in its session)",
   })
   const check = recoveryCheck({
     failures: [{ recovery: { status: "needs_you" } }, { recovery: { status: "recovered" } }, {}],

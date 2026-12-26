@@ -302,7 +302,7 @@ export function recoveryCheck(history: {
     status: waiting > 0 ? "warn" : "ok",
     detail:
       history.failures.length === 0
-        ? "No failed work in the last 30 days"
+        ? "No failed orchestrated run in the last 30 days (a failed chat turn keeps its error in its session)"
         : `${history.failures.length >= 50 ? "50+" : history.failures.length} failure(s) in 30 days · ${open} not recovered · ${waiting} waiting for you · ${history.issues.length} filed issue(s)`,
     ...(history.failures.length > 0 || history.issues.length > 0
       ? { fixLabel: "Open /recovery history", fixCommand: "/recovery history" }

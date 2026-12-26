@@ -4,6 +4,10 @@ When something fails, the harness first works out **what kind** of failure it is
 error, a session error, a sandbox denial, failed checks, a timeout. Only evidence picks a kind; anything unrecognised stays `unknown`.
 The kind then decides the next step. The code is in `packages/core/src/orchestration/failure.ts` and `agent-manager.ts`.
 
+This covers work the harness runs as an orchestrated run (its workers and their checks), which is what `/recovery` and the Recovery
+line of `/doctor` list. A plain chat turn, or `opencode run`, that fails keeps its error in its own session and is not recorded
+there.
+
 ## Failure kinds
 
 Every kind belongs to one of six classes, which set the recovery policy.
