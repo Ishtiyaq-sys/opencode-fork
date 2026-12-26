@@ -27,3 +27,9 @@ test("SSH and a terminal under 24×9 are reported", () => {
   expect(found).toMatchObject({ ssh: true, tiny: true })
   expect(describeTerminal(found)).toBe("256 colours, over SSH, 23×8")
 })
+
+test("a Linux text console and other named terminals have the basic 16 colours, so the bot is still drawn", () => {
+  expect(detectTerminal({ TERM: "linux" }, size).color).toBe("16")
+  expect(detectTerminal({ TERM: "xterm" }, size).color).toBe("16")
+  expect(describeTerminal(detectTerminal({ TERM: "linux" }, size))).toBe("16 colours, 120×40")
+})

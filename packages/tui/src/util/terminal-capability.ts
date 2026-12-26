@@ -1,6 +1,6 @@
 export type TerminalCapability = {
-  /** Colours the terminal can show; `ascii` means none, so nothing may rely on colour. */
-  readonly color: "truecolor" | "256" | "ascii"
+  /** Colours the terminal can show; `16` is the basic ANSI set (a Linux text console), `ascii` means none, so nothing may rely on colour. */
+  readonly color: "truecolor" | "256" | "16" | "ascii"
   readonly multiplexer?: "tmux" | "screen"
   readonly ssh: boolean
   readonly columns: number
@@ -24,7 +24,11 @@ export function detectTerminal(
         ? "truecolor"
         : /256/.test(term) || (env.COLORTERM ?? "") !== ""
           ? "256"
-          : "ascii"
+          : // Any other named terminal (linux, xterm, vt220…) announces the basic ANSI colours; behind a multiplexer only
+            // what is announced counts.
+            multiplexer
+            ? "ascii"
+            : "16"
   return {
     color,
     ...(multiplexer ? { multiplexer } : {}),
@@ -38,7 +42,13 @@ export function detectTerminal(
 /** One plain line for /doctor. */
 export function describeTerminal(capability: TerminalCapability) {
   return [
-    capability.color === "truecolor" ? "24-bit colour" : capability.color === "256" ? "256 colours" : "no colour, text only",
+    capability.color === "truecolor"
+      ? "24-bit colour"
+      : capability.color === "256"
+        ? "256 colours"
+        : capability.color === "16"
+          ? "16 colours"
+          : "no colour, text only",
     capability.multiplexer ? `in ${capability.multiplexer}` : undefined,
     capability.ssh ? "over SSH" : undefined,
     `${capability.columns}×${capability.rows}`,
