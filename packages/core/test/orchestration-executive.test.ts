@@ -50,6 +50,17 @@ describe("Phase 1.2 · Cognitive Executive (executive.ts)", () => {
     expect(Result.isSuccess(Orchestration.decodeValidated(Orchestration.ExecutiveDecision, evaluated.decision))).toBe(true)
   })
 
+  test("a plain question gets an answer's requirements, not a code change's", () => {
+    const plan = OrchestrationExecutive.plan({ prompt: "What is the tech stack of this project?" })
+    expect(plan.decision.mode).toBe("direct")
+    const words = JSON.stringify([plan.decision.assumptions, plan.decision.contract?.acceptance, plan.decision.contractPreview])
+    expect(words).not.toContain("named symbol")
+    expect(words).not.toContain("The requested change is complete")
+    expect(words).not.toContain("unintended edits")
+    expect(plan.decision.contract?.acceptance[0]).toStartWith("Answered from what the project shows")
+    expect(Result.isSuccess(Orchestration.decodeValidated(Orchestration.ExecutiveDecision, plan.decision))).toBe(true)
+  })
+
   test("reads everyday requests with their typos for what they ask", () => {
     const decide = (prompt: string) => OrchestrationExecutive.plan({ prompt })
     expect(decide("do a deepserch on modi")).toMatchObject({ workloads: ["research"], decision: { mode: "specialized" } })

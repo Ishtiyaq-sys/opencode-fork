@@ -521,12 +521,12 @@ function isDirectFastPath(input: {
   readonly userModeDirective?: Orchestration.ExecutiveMode
   /** No word of the request names a discipline and no file is mentioned: the workload is a guess. */
   readonly unnamed: boolean
-}): { readonly direct: boolean; readonly reason: string } {
+}): { readonly direct: boolean; readonly reason: string; readonly answer?: true } {
   if (input.highStakesQuestion !== undefined) return { direct: false, reason: "high-stakes ambiguity" }
   if (input.injectionDetected) return { direct: false, reason: "prompt injection detected" }
   if (input.previousFailures > 0) return { direct: false, reason: "escalated after prior failure" }
   if (input.userModeDirective === undefined && isQuestionOnly(input.text)) {
-    return { direct: true, reason: "A question to answer: nothing is changed and nothing is delivered." }
+    return { direct: true, reason: "A question to answer: nothing is changed and nothing is delivered.", answer: true }
   }
   if (input.userModeDirective === undefined && OrchestrationSkills.errand(input.text))
     return { direct: true, reason: "Something on this computer to open or find: do it and see that it happened." }
@@ -548,7 +548,7 @@ function isDirectFastPath(input: {
     return { direct: false, reason: described.jobs.length > 0 ? `a job with its own way of working (${described.jobs.join(", ")})` : "work of several steps" }
 
   if (input.unnamed && !input.text.split(CLAUSE_BREAK).some((clause) => ORDERS.test(clause.trim())))
-    return { direct: true, reason: "Nothing here orders work or names a discipline: answer it." }
+    return { direct: true, reason: "Nothing here orders work or names a discipline: answer it.", answer: true }
 
   const hasSymbol = SYMBOL_REF.test(input.text)
   const wordCount = input.text.split(/\s+/).filter(Boolean).length
@@ -643,6 +643,7 @@ export function plan(input: PlanInput): ExecutivePlan {
         workloads,
         primaryProfile,
         fastPathReason: fastPath.reason,
+        answer: fastPath.answer === true,
         workspaceCommands: input.workspaceCommands,
         correlation,
         provenance,
@@ -692,6 +693,8 @@ function buildDirectDecision(input: {
   readonly workloads: ReadonlyArray<WorkloadDomain>
   readonly primaryProfile: WorkloadProfile
   readonly fastPathReason: string
+  /** A question to answer: nothing is changed, so no change's requirements or checks apply. */
+  readonly answer?: boolean
   readonly workspaceCommands?: WorkspaceCommands
   readonly correlation?: Orchestration.Correlation
   readonly provenance: Orchestration.Provenance
@@ -699,12 +702,15 @@ function buildDirectDecision(input: {
   readonly bypassed: boolean
   readonly now: number
 }): Orchestration.DirectExecutiveDecision {
-  const checks = checksForWorkspace(input.primaryProfile.domain, input.workspaceCommands, input.primaryProfile.checks)
+  const checks = input.answer
+    ? []
+    : checksForWorkspace(input.primaryProfile.domain, input.workspaceCommands, input.primaryProfile.checks)
   const assumptions: ReadonlyArray<Orchestration.Assumption> = [
     {
       id: "asm_direct_scope",
-      statement:
-        input.primaryProfile === ERRAND_PROFILE
+      statement: input.answer
+        ? "Nothing is changed: the answer comes from reading what is there."
+        : input.primaryProfile === ERRAND_PROFILE
           ? "Nothing is made, changed or deleted."
           : input.files.length > 0
           ? `Limit edits strictly to ${input.files.join(", ")} and adjacent tests.`
@@ -718,7 +724,10 @@ function buildDirectDecision(input: {
     nodeID: input.primaryProfile.nodeID,
     request: input.text,
     goal: input.text,
-    acceptance: [`${input.primaryProfile === ERRAND_PROFILE ? "Done and seen" : "The requested change is complete"}: ${input.text}`, ...checks],
+    acceptance: [
+      `${input.answer ? "Answered from what the project shows" : input.primaryProfile === ERRAND_PROFILE ? "Done and seen" : "The requested change is complete"}: ${input.text}`,
+      ...checks,
+    ],
     writeScope: input.writeScope,
     checks,
   })
@@ -736,7 +745,7 @@ function buildDirectDecision(input: {
       goal: input.text,
       assumptions: assumptions.map((item) => item.statement),
       checks,
-      deliverables: [input.primaryProfile.deliverable],
+      deliverables: [input.answer ? "An answer to the question" : input.primaryProfile.deliverable],
     },
     contract,
     fastPathReason: input.fastPathReason,
