@@ -668,12 +668,14 @@ export function SystemCenter(props: {
                 )}
                 {line(`${system().confinedSessions} session(s) confined to their own folders`)}
                 <Show when={value()?.audit} fallback={line("Audit chain could not be checked.", theme.text.muted)}>
-                  {(audit) =>
-                    line(
-                      audit().ok ? "✓ audit chain intact" : `✗ audit chain broken: ${audit().problem ?? ""}`,
-                      audit().ok ? theme.text.base : outcomeColor(theme, "error"),
-                    )
-                  }
+                  {(audit) => (
+                    <>
+                      {line(
+                        audit().ok ? "✓ audit chain intact" : `✗ audit chain broken: ${audit().problem ?? ""}`,
+                        audit().ok ? theme.text.base : outcomeColor(theme, "error"),
+                      )}
+                    </>
+                  )}
                 </Show>
                 <For each={(value()?.health?.items ?? []).filter((entry) => entry.area === "policy")}>
                   {(entry) => line(`${entry.status === "ok" ? "✓" : "!"} policy files: ${entry.summary}`)}
@@ -800,12 +802,14 @@ export function SystemCenter(props: {
                   )}
                 </For>
                 <Show when={section() === "integrity" && newestComplete(backups())}>
-                  {(newest) =>
-                    line(
-                      `newest complete backup: ${newest().id}${newest().rehearsal ? ` · ${newest().rehearsal!.details.slice(0, 2).join("; ")}` : ""}`,
-                      theme.text.muted,
-                    )
-                  }
+                  {(newest) => (
+                    <>
+                      {line(
+                        `newest complete backup: ${newest().id}${newest().rehearsal ? ` · ${newest().rehearsal!.details.slice(0, 2).join("; ")}` : ""}`,
+                        theme.text.muted,
+                      )}
+                    </>
+                  )}
                 </Show>
                 <Show when={section() === "restore" && restorePlan()}>
                   {(plan) => (
@@ -918,11 +922,13 @@ export function SystemCenter(props: {
                   {line(`database ${bytes(system().resources.databaseBytes ?? 0)}`)}
                 </Show>
                 <Show when={value()?.backups}>
-                  {(backups) =>
-                    line(
-                      `backups ${bytes(backups().reduce((sum, backup) => sum + finite(backup.bytes), 0))} in ${backups().length}`,
-                    )
-                  }
+                  {(backups) => (
+                    <>
+                      {line(
+                        `backups ${bytes(backups().reduce((sum, backup) => sum + finite(backup.bytes), 0))} in ${backups().length}`,
+                      )}
+                    </>
+                  )}
                 </Show>
                 <box height={1} />
                 {line("Performance budgets", theme.text.base)}
@@ -955,7 +961,7 @@ export function SystemCenter(props: {
                   `${service().state === "running" ? "✓" : service().kept ? "!" : "·"} OmniRoute · background service · ${service().task?.running ? service().task!.step : service().state}${service().state === "running" ? ` · ${service().models} models` : ""} · /omniroute`,
                   service().state !== "running" && service().kept ? outcomeColor(theme, "warning") : theme.text.base,
                 )}
-                <Show when={service().task?.error}>{(error) => line(`    ${error()}`, theme.text.muted)}</Show>
+                <Show when={service().task?.error}>{(error) => <>{line(`    ${error()}`, theme.text.muted)}</>}</Show>
               </box>
             )}
           </Show>
@@ -998,15 +1004,19 @@ export function SystemCenter(props: {
           </Show>
         </Show>
         <Show when={section() === "emergency"}>
+          {/* A Show child function runs once, untracked: a line built in it would keep its first text. Each line
+              below is a JSX child, so it follows a new read (after a Stop-All, a backup or a repair). */}
           <Show when={value()?.halt} fallback={missing(value()?.halt, "The halt state")}>
-            {(halt) =>
-              line(
-                halt().halted
-                  ? `HALTED since ${when(halt().since)}: ${halt().reason ?? ""} · press u to resume`
-                  : "Running: no Stop-All is in effect",
-                halt().halted ? outcomeColor(theme, "warning") : theme.text.base,
-              )
-            }
+            {(halt) => (
+              <>
+                {line(
+                  halt().halted
+                    ? `HALTED since ${when(halt().since)}: ${halt().reason ?? ""} · press u to resume`
+                    : "Running: no Stop-All is in effect",
+                  halt().halted ? outcomeColor(theme, "warning") : theme.text.base,
+                )}
+              </>
+            )}
           </Show>
           {line(
             "Stop-All stops every session, job, subagent and candidate runtime, checkpoints what it can and halts new work until you resume.",
@@ -1025,7 +1035,9 @@ export function SystemCenter(props: {
           {line(
             "d gathers the health report, logs (secrets redacted), config and policy into one folder for an incident. /doctor runs the checks with fixes.",
           )}
-          <Show when={diagnostics()}>{(value) => line(`written to ${value().path} (${value().files} file(s))`)}</Show>
+          <Show when={diagnostics()}>
+            {(value) => <>{line(`written to ${value().path} (${value().files} file(s))`)}</>}
+          </Show>
         </Show>
       </box>
     )

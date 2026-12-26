@@ -28,6 +28,7 @@ test("§9.9 /system shows every section with a status from real reads; backing u
     readonly body: Record<string, unknown>
     readonly client: string | null
   }> = []
+  let halted = false
   await using app = await createAppFixture({
     width: 160,
     height: 50,
@@ -91,8 +92,11 @@ test("§9.9 /system shows every section with a status from real reads; backing u
           },
         })
       }
+      if (url.pathname === "/api/experimental/control/halt" && halted)
+        return json({ data: { halted: true, since: 2, reason: "Stop-All from the System Center" } })
       if (url.pathname === "/api/experimental/control/stop") {
         await record()
+        halted = true
         return json({
           data: {
             id: "stop_1",
@@ -215,6 +219,8 @@ test("§9.9 /system shows every section with a status from real reads; backing u
     body: { scope: "global" },
     client: "tui",
   })
+  // The section's own line follows the halt, as the header does.
+  await app.waitForFrame((frame) => frame.includes("HALTED since") && !frame.includes("no Stop-All is in effect"))
 })
 
 test("§12.9 /security, /offline and /export at Home open their System Center sections; /evolve history opens the release history", async () => {
