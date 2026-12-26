@@ -4,7 +4,7 @@ import { BotSprite } from "../../component/companion"
 import { CREW, POSE } from "../../ui/bot-crew"
 import { useAccessibleTextMode } from "../../ui/accessible-text"
 import { ButtonBar } from "../../ui/button"
-import { useDialog } from "../../ui/dialog"
+import { DialogHeader, DialogLayout, useDialog } from "../../ui/dialog"
 import { DialogPrompt } from "../../ui/dialog-prompt"
 import { useToast } from "../../ui/toast"
 import type { AgentRole } from "../../ui/visual-language"
@@ -83,6 +83,8 @@ export function SideBySideAgentPanes(props: {
   theme: Plugin.Context["theme"]
   panes: readonly AgentPaneSummary[]
   onSteer?: (pane: AgentPaneSummary) => void
+  /** What appears here and when, shown while no agent does. */
+  empty?: string
 }) {
   const visible = createMemo(() => props.panes.slice(0, 2))
   // With animations off the bots hold still.
@@ -90,7 +92,11 @@ export function SideBySideAgentPanes(props: {
   return (
     <Show
       when={visible().length > 0}
-      fallback={<text fg={props.theme.text.muted}>No active agent sessions to watch side by side.</text>}
+      fallback={
+        <text fg={props.theme.text.muted} wrapMode="word">
+          {props.empty ?? "No active agent sessions to watch side by side."}
+        </text>
+      }
     >
       <box flexDirection="row" gap={1}>
         <For each={visible()}>
@@ -180,17 +186,21 @@ export function SteerDialog(props: {
     <Show
       when={target()}
       fallback={
-        <box flexDirection="column" gap={1} padding={1}>
-          <text fg={props.context.theme.text.base}>
-            <b>Side-by-side agents & steer bar</b>
-          </text>
-          <SideBySideAgentPanes
-            theme={props.context.theme}
-            panes={panes()}
-            onSteer={(pane) => setTarget(pane)}
-          />
-          <ButtonBar buttons={[{ id: "close", label: "Close", shortcut: "x", onPress: () => dialog.clear() }]} />
-        </box>
+        <DialogLayout header={<DialogHeader title="Side-by-side agents & steer bar" />}>
+          <box flexDirection="column" gap={1}>
+            <SideBySideAgentPanes
+              theme={props.context.theme}
+              panes={panes()}
+              onSteer={(pane) => setTarget(pane)}
+              empty={
+                props.panes !== undefined || props.context.ui.router.current().type === "session"
+                  ? "No agent is working in this session. When a run starts workers, two of them show here side by side; steer one with s, or type /steer @name <what to do>."
+                  : "Open a session in which agents are working to watch two of them side by side and steer one (/steer @name <what to do>)."
+              }
+            />
+            <ButtonBar buttons={[{ id: "close", label: "Close", shortcut: "x", onPress: () => dialog.clear() }]} />
+          </box>
+        </DialogLayout>
       }
     >
       {(pane) => (

@@ -3,7 +3,7 @@ import { createEffect, createMemo, createResource, createSignal, For, onCleanup,
 import { AccessibleStatusLine, useAccessibleTextMode } from "../../ui/accessible-text"
 import { BotCrewStrip, type BotCrewMember } from "../../ui/bot-crew"
 import { ButtonBar } from "../../ui/button"
-import { useDialog } from "../../ui/dialog"
+import { DialogHeader, DialogLayout, useDialog } from "../../ui/dialog"
 import { useToast } from "../../ui/toast"
 import { exportRunAsciinema } from "../../ui/u17-extras"
 import { outcomeColor, type AgentRole } from "../../ui/visual-language"
@@ -174,100 +174,111 @@ export function RunReplayDialog(props: {
     toast.show({ variant: "success", message: `Prepared Asciinema cast (${timeline().length} events)` })
   }
 
+  // What appears here and when, as the other harness screens say it.
+  const empty = () =>
+    props.steps !== undefined || props.context.ui.router.current().type === "session"
+      ? "No finished run in this session yet. When the harness runs workers here, Replay steps through what each did and which files it touched."
+      : "Replay shows a finished run of a session. Open a session in which the harness ran workers, then type /replay."
+
   return (
-    <box flexDirection="column" gap={1} padding={1}>
-      <text fg={props.context.theme.text.base}>
-        <b>{`Run Replay (${speed()}x · step ${timeline().length === 0 ? 0 : cursor() + 1}/${timeline().length})`}</b>
-      </text>
-      <Show
-        when={current()}
-        fallback={<text fg={props.context.theme.text.muted}>No orchestration runs found to replay.</text>}
-      >
-        {(step) => (
-          <box flexDirection="column" gap={1}>
-            <Show
-              when={!plain()}
-              fallback={
-                <AccessibleStatusLine
-                  theme={props.context.theme}
-                  update={{ role: step().role, state: step().state, detail: step().summary }}
-                />
-              }
-            >
-              <BotCrewStrip theme={props.context.theme} members={members()} />
-            </Show>
-            <box flexDirection="row" gap={2}>
-              <box flexDirection="column" border borderColor={props.context.theme.border.base} paddingLeft={1} paddingRight={1} flexGrow={1}>
-                <text fg={props.context.theme.text.base}>
-                  <b>Live code view</b>
-                </text>
-                <text fg={props.context.theme.text.base} wrapMode="word">
-                  {step().summary}
-                </text>
-                <Show when={step().file}>
-                  <text fg={outcomeColor(props.context.theme, "info")}>
-                    {`▸ ${step().file}${step().line ? `:${step().line}` : ""}`}
+    <DialogLayout
+      header={<DialogHeader title={`Run Replay (${speed()}x · step ${timeline().length === 0 ? 0 : cursor() + 1}/${timeline().length})`} />}
+    >
+      <box flexDirection="column" gap={1}>
+        <Show
+          when={current()}
+          fallback={
+            <text fg={props.context.theme.text.muted} wrapMode="word">
+              {empty()}
+            </text>
+          }
+        >
+          {(step) => (
+            <box flexDirection="column" gap={1}>
+              <Show
+                when={!plain()}
+                fallback={
+                  <AccessibleStatusLine
+                    theme={props.context.theme}
+                    update={{ role: step().role, state: step().state, detail: step().summary }}
+                  />
+                }
+              >
+                <BotCrewStrip theme={props.context.theme} members={members()} />
+              </Show>
+              <box flexDirection="row" gap={2}>
+                <box flexDirection="column" border borderColor={props.context.theme.border.base} paddingLeft={1} paddingRight={1} flexGrow={1}>
+                  <text fg={props.context.theme.text.base}>
+                    <b>Live code view</b>
                   </text>
-                </Show>
-              </box>
-              <box flexDirection="column" border borderColor={props.context.theme.border.base} paddingLeft={1} paddingRight={1} flexGrow={1}>
-                <text fg={props.context.theme.text.base}>
-                  <b>Repo heat map</b>
-                </text>
-                <Show
-                  when={heat().length > 0}
-                  fallback={<text fg={props.context.theme.text.muted}>No file touches yet</text>}
-                >
-                  <For each={heat().slice(0, 6)}>
-                    {(entry) => (
-                      <text
-                        fg={
-                          entry.temperature === "edited"
-                            ? outcomeColor(props.context.theme, "success")
-                            : props.context.theme.text.muted
-                        }
-                        wrapMode="none"
-                      >
-                        {`${entry.temperature === "edited" ? "▪" : "·"} ${entry.path} (r:${entry.reads} e:${entry.edits})`}
-                      </text>
-                    )}
-                  </For>
-                </Show>
+                  <text fg={props.context.theme.text.base} wrapMode="word">
+                    {step().summary}
+                  </text>
+                  <Show when={step().file}>
+                    <text fg={outcomeColor(props.context.theme, "info")}>
+                      {`▸ ${step().file}${step().line ? `:${step().line}` : ""}`}
+                    </text>
+                  </Show>
+                </box>
+                <box flexDirection="column" border borderColor={props.context.theme.border.base} paddingLeft={1} paddingRight={1} flexGrow={1}>
+                  <text fg={props.context.theme.text.base}>
+                    <b>Repo heat map</b>
+                  </text>
+                  <Show
+                    when={heat().length > 0}
+                    fallback={<text fg={props.context.theme.text.muted}>No file touches yet</text>}
+                  >
+                    <For each={heat().slice(0, 6)}>
+                      {(entry) => (
+                        <text
+                          fg={
+                            entry.temperature === "edited"
+                              ? outcomeColor(props.context.theme, "success")
+                              : props.context.theme.text.muted
+                          }
+                          wrapMode="none"
+                        >
+                          {`${entry.temperature === "edited" ? "▪" : "·"} ${entry.path} (r:${entry.reads} e:${entry.edits})`}
+                        </text>
+                      )}
+                    </For>
+                  </Show>
+                </box>
               </box>
             </box>
-          </box>
-        )}
-      </Show>
-      <ButtonBar
-        buttons={[
-          {
-            id: "prev",
-            label: "Prev",
-            shortcut: "p",
-            disabled: cursor() <= 0,
-            onPress: () => setCursor((idx) => Math.max(0, idx - 1)),
-          },
-          {
-            id: "next",
-            label: "Next",
-            shortcut: "n",
-            disabled: cursor() + 1 >= timeline().length,
-            onPress: () => setCursor((idx) => Math.min(timeline().length - 1, idx + 1)),
-          },
-          {
-            id: "play",
-            label: playing() ? "Stop" : "Play",
-            shortcut: " ",
-            variant: "primary",
-            disabled: plain() || timeline().length <= 1,
-            onPress: () => setPlaying((on) => !on),
-          },
-          { id: "speed", label: `Speed ${speed()}x`, shortcut: "s", onPress: cycleSpeed },
-          { id: "export", label: "Export .cast", shortcut: "e", onPress: doExport },
-          { id: "close", label: "Close", shortcut: "x", onPress: () => dialog.clear() },
-        ]}
-      />
-    </box>
+          )}
+        </Show>
+        <ButtonBar
+          buttons={[
+            {
+              id: "prev",
+              label: "Prev",
+              shortcut: "p",
+              disabled: cursor() <= 0,
+              onPress: () => setCursor((idx) => Math.max(0, idx - 1)),
+            },
+            {
+              id: "next",
+              label: "Next",
+              shortcut: "n",
+              disabled: cursor() + 1 >= timeline().length,
+              onPress: () => setCursor((idx) => Math.min(timeline().length - 1, idx + 1)),
+            },
+            {
+              id: "play",
+              label: playing() ? "Stop" : "Play",
+              shortcut: " ",
+              variant: "primary",
+              disabled: plain() || timeline().length <= 1,
+              onPress: () => setPlaying((on) => !on),
+            },
+            { id: "speed", label: `Speed ${speed()}x`, shortcut: "s", onPress: cycleSpeed },
+            { id: "export", label: "Export .cast", shortcut: "e", onPress: doExport },
+            { id: "close", label: "Close", shortcut: "x", onPress: () => dialog.clear() },
+          ]}
+        />
+      </box>
+    </DialogLayout>
   )
 }
 

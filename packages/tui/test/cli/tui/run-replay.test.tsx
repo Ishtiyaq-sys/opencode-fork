@@ -5,11 +5,7 @@ import type { Context, ToastOptions } from "@opencode/plugin/tui/context"
 import { ConfigProvider } from "../../../src/config"
 import { Keymap } from "../../../src/context/keymap"
 import { ThemeProvider, useThemes } from "../../../src/context/theme"
-import {
-  RunReplayDialog,
-  computeRepoHeatMap,
-  type ReplayStep,
-} from "../../../src/feature-plugins/system/run-replay"
+import { RunReplayDialog, computeRepoHeatMap, type ReplayStep } from "../../../src/feature-plugins/system/run-replay"
 import { DialogProvider } from "../../../src/ui/dialog"
 import { ToastProvider } from "../../../src/ui/toast"
 import { emptyThemeSource, tmpdir } from "../../fixture/fixture"
@@ -113,6 +109,46 @@ test("RunReplayDialog renders split live code view, repo heat map, speed toggle 
     await app.renderOnce()
     expect(exported.length).toBe(1)
     expect(exported[0]).toContain("builder-1: Patched src/auth.ts [src/auth.ts:42]")
+  } finally {
+    app.renderer.destroy()
+  }
+})
+
+test("RunReplayDialog says what appears there and when while there is no run", async () => {
+  function Harness() {
+    const theme = useThemes().currentTokens()
+    const context = {
+      get theme() {
+        return theme
+      },
+      ui: { toast: { show: (_toast: ToastOptions) => {} } },
+    } as unknown as Context
+    return <RunReplayDialog context={context} steps={[]} />
+  }
+  await using tmp = await tmpdir()
+  const app = await testRender(
+    () => (
+      <TestTuiContexts directory={tmp.path} paths={{ home: tmp.path, state: tmp.path, worktree: tmp.path }}>
+        <ConfigProvider config={createTuiResolvedConfig({ animations: true })}>
+          <Keymap.Provider>
+            <ThemeProvider mode="dark" source={emptyThemeSource}>
+              <ToastProvider>
+                <DialogProvider>
+                  <Harness />
+                </DialogProvider>
+              </ToastProvider>
+            </ThemeProvider>
+          </Keymap.Provider>
+        </ConfigProvider>
+      </TestTuiContexts>
+    ),
+    { width: 100, height: 16 },
+  )
+  app.renderer.start()
+  try {
+    await app.waitForFrame(
+      (frame) => frame.includes("Run Replay") && frame.includes("No finished run in this session yet"),
+    )
   } finally {
     app.renderer.destroy()
   }

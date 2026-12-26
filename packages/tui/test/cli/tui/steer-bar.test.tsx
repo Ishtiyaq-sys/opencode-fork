@@ -102,3 +102,44 @@ test("SteerDialog shows two agents side-by-side and delivers a steer message to 
     app.renderer.destroy()
   }
 })
+
+test("SteerDialog says what appears there and when while no agent works", async () => {
+  function Harness() {
+    onCleanup(Keymap.use().mode.push("modal"))
+    const theme = useThemes().currentTokens()
+    const context = {
+      get theme() {
+        return theme
+      },
+      ui: { toast: { show: (_toast: ToastOptions) => {} } },
+    } as unknown as Context
+    return <SteerDialog context={context} panes={[]} />
+  }
+  await using tmp = await tmpdir()
+  const app = await testRender(
+    () => (
+      <TestTuiContexts directory={tmp.path} paths={{ home: tmp.path, state: tmp.path, worktree: tmp.path }}>
+        <ConfigProvider config={createTuiResolvedConfig({ animations: true })}>
+          <Keymap.Provider>
+            <ThemeProvider mode="dark" source={emptyThemeSource}>
+              <ToastProvider>
+                <DialogProvider>
+                  <Harness />
+                </DialogProvider>
+              </ToastProvider>
+            </ThemeProvider>
+          </Keymap.Provider>
+        </ConfigProvider>
+      </TestTuiContexts>
+    ),
+    { width: 100, height: 16, kittyKeyboard: true },
+  )
+  app.renderer.start()
+  try {
+    await app.waitForFrame(
+      (frame) => frame.includes("No agent is working in this session") && frame.includes("Close [x]"),
+    )
+  } finally {
+    app.renderer.destroy()
+  }
+})
