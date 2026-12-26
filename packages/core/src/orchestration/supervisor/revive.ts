@@ -667,6 +667,9 @@ export async function seed(source: string, vault = file("eval-vault")) {
 
 /** Copies this supervisor into the harness home and makes it read-only (`H1.3.1.4`). */
 export async function install() {
+  // Private, as /system's health check expects: a umask of 002 would leave it readable by others.
+  await fs.mkdir(home(), { recursive: true, mode: 0o700 })
+  await fs.chmod(home(), 0o700)
   await fs.mkdir(file("slots"), { recursive: true })
   await fs.mkdir(file("eval-vault", "tasks"), { recursive: true })
   const target = file("revive.ts")

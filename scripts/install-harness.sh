@@ -37,8 +37,11 @@ step "Build the opencode binary for this machine" env OPENCODE_CHANNEL=local OPE
 BINARY="$(find "$HERE/packages/cli/dist" -path '*/bin/opencode' -type f 2>/dev/null | head -n 1 || true)"
 if [ "$DRY" = 0 ] && [ -z "$BINARY" ]; then echo "the build left no dist/*/bin/opencode" >&2; exit 1; fi
 step "Install the binary and put it on PATH" "$HERE/install" --binary "${BINARY:-<built binary>}"
+HARNESS_HOME="${OPENCODE_HARNESS_HOME:-$HOME/.opencode-harness}"
+# Only its owner may read it: it holds the vault, policies and archives, and /system's health check asks for 700.
+step "Make the harness home private" bash -c "mkdir -p '$HARNESS_HOME' && chmod 700 '$HARNESS_HOME'"
 step "Install the supervisor into the harness home" bun "$HERE/packages/core/src/orchestration/supervisor/revive.ts" install
-step "Install the list of specialists" bash -c "mkdir -p '${OPENCODE_HARNESS_HOME:-$HOME/.opencode-harness}/agents' && cp -R '$HERE/agents/.' '${OPENCODE_HARNESS_HOME:-$HOME/.opencode-harness}/agents/'"
+step "Install the list of specialists" bash -c "mkdir -p '$HARNESS_HOME/agents' && cp -R '$HERE/agents/.' '$HARNESS_HOME/agents/'"
 # The factory version is recorded in the database, which a first start of the service creates.
 # Restarted, so an upgrade runs the build just installed.
 step "Start the background service" "$HOME/.opencode/bin/opencode" service restart
