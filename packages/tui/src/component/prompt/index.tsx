@@ -1369,6 +1369,20 @@ export function Prompt(props: PromptProps) {
       return false
     }
 
+    // `/goal` alone asks for the goal and its state. The server answers that with its usage line as an error, so it is shown
+    // as information; from Home no session has a goal, and making one only to show the usage would leave an empty session.
+    const goalQuestion =
+      isCommand && slashHead?.name === "goal" && slashHead.arguments.trim() === "" && store.mode !== "shell"
+    if (goalQuestion && !props.sessionID) {
+      resetComposer()
+      toast.show({
+        title: "Goal",
+        message: "No goal is set. Start one with /goal <objective>; then /goal pause, resume or clear changes it.",
+        variant: "info",
+      })
+      return true
+    }
+
     // Snapshot the composer and clear it synchronously, before the first await.
     // Everything below reads the snapshot: text typed while a request is in
     // flight lands in the already-empty composer and survives, and prompt
@@ -1547,7 +1561,11 @@ export function Prompt(props: PromptProps) {
         })
       }
       void (newSession ? newSession.gate.then(send) : send()).catch((error) =>
-        newSession ? newSession.recover(error) : fail("Failed to run command", error),
+        newSession
+          ? newSession.recover(error)
+          : goalQuestion
+            ? toast.show({ title: "Goal", message: errorMessage(error), variant: "info" })
+            : fail("Failed to run command", error),
       )
     } else {
       move.startSubmit()
