@@ -77,10 +77,15 @@ test("a summary opens and closes in place, and the last one opens from its start
     [...prompts("a", 8), compaction("first"), ...prompts("b", 2), compaction("last")],
     "medium",
   )
-  const row = rowOf(await app.waitForFrame((frame) => frame.split("+ Compaction").length === 3), "+ Compaction")
+  await app.waitForFrame((frame) => frame.split("+ Compaction").length === 3)
+  // The first frame with both lines can come before the layout settles; a row read then can land the click on a
+  // message (opening its actions) instead of the summary line. Read it once the screen is still.
+  await app.waitForVisualIdle({ quietFrames: 2 })
+  const row = rowOf(app.captureCharFrame(), "+ Compaction")
   for (const sign of ["−", "+"]) {
     // Without this, a second click on the same cell within 500ms selects a word.
     app.renderer.clearSelection()
+    await app.waitForVisualIdle({ quietFrames: 2 })
     await app.mockMouse.click(40, row)
     await app.waitForFrame(
       (frame) => rowOf(frame, `${sign} Compaction`) === row && frame.includes("Jump to latest") === (sign === "−"),
