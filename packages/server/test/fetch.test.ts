@@ -119,11 +119,18 @@ it.live("manages a session whose directory was deleted", () =>
 
 type Handler = (request: Request) => Promise<Response>
 
+// A machine without IPv6 can't listen on ::1 (EAFNOSUPPORT), and nothing can reach a port there either.
+const hasIPv6 = await new Promise<boolean>((resolve) => {
+  const probe = createServer()
+  probe.once("error", () => resolve(false))
+  probe.listen(0, "::1", () => probe.close(() => resolve(true)))
+})
+
 function occupy(port: number, cancel = false) {
   return Effect.gen(function* () {
     const requests: string[] = []
     // A localhost listener occupies only one family; Bun can bind the other.
-    const servers = ["127.0.0.1", "::1"].map((host) => ({
+    const servers = (hasIPv6 ? ["127.0.0.1", "::1"] : ["127.0.0.1"]).map((host) => ({
       host,
       server: createServer((request, response) => {
         requests.push(request.url ?? "")
