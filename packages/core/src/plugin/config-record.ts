@@ -12,8 +12,14 @@ type Kind = Extract<HarnessVersions.Kind, "mcp" | "plugin" | "flag" | "config">
 /** The part of the merged config each version kind owns. Everything else counts as plain config. */
 const split = (entries: ReadonlyArray<Entry>): Record<Kind, string> => {
   const infos = entries.flatMap((entry) => (entry.type === "document" ? [entry.info as Record<string, unknown>] : []))
+  // A document without this part is left out: otherwise adding any config file would change every part ([{}] to [{},{}]).
   const part = (pick: (key: string) => boolean) =>
-    JSON.stringify(infos.map((info) => Object.fromEntries(Object.entries(info).filter(([key]) => pick(key)))))
+    JSON.stringify(
+      infos.flatMap((info) => {
+        const kept = Object.entries(info).filter(([key, value]) => pick(key) && value !== undefined)
+        return kept.length > 0 ? [Object.fromEntries(kept)] : []
+      }),
+    )
   return {
     mcp: part((key) => key === "mcp"),
     plugin: part((key) => key === "plugins"),

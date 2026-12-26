@@ -56,6 +56,20 @@ describe("V3/V4: config changes become versions", () => {
       yield* bus.publish(Event.Updated, {})
       yield* Effect.promise(() => Bun.sleep(50))
       expect((yield* versions.history(5)).length).toBe(2)
+
+      // A new config file with only a user name changes plain config, not MCP servers, plugins or flags.
+      yield* config.setEntries([
+        document(new ConfigExperimental.Info({ budget: false })),
+        new Document({ type: "document", info: new Info({ username: "me" }) }),
+      ])
+      yield* bus.publish(Event.Updated, {})
+      yield* bus.publish(Event.Updated, {})
+      yield* Effect.promise(() => Bun.sleep(50))
+      expect((yield* versions.history(5)).map((row) => [row.id, row.kind])).toEqual([
+        ["hv_0002", "config"],
+        ["hv_0001", "flag"],
+        ["hv_0000", "code"],
+      ])
     }),
   )
 })
