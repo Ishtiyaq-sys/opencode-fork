@@ -159,7 +159,12 @@ export const indicator = (section: SectionID, reads: Reads): Indicator => {
   if (section === "forget") return pick(reads.tombstones, () => "verified")
   if (section === "offline")
     return pick(reads.connectivity, (now) =>
-      now.blockers.length > 0 ? "failed" : !now.online || now.offlineMode ? "degraded" : "verified",
+      // Failed only when no model can answer; a local model that still answers leaves it degraded.
+      now.blockers.some((line) => line.startsWith("no model can answer"))
+        ? "failed"
+        : !now.online || now.offlineMode
+          ? "degraded"
+          : "verified",
     )
   if (section === "emergency") return pick(reads.halt, (halt) => (halt.halted ? "degraded" : "verified"))
   return reads.diagnostics === null ? "unavailable" : reads.diagnostics ? "verified" : "ready"

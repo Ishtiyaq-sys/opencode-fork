@@ -6,7 +6,9 @@ import net from "node:net"
 import path from "node:path"
 import { randomUUID } from "node:crypto"
 import { Context, Effect, Layer, Option, Ref, Schema } from "effect"
+import { parse } from "jsonc-parser"
 import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Global } from "@opencode/util/global"
 import { Control } from "@opencode/schema/control"
 import { Bus } from "../bus.js"
 import { OrchestrationHome } from "../orchestration/home.js"
@@ -111,6 +113,23 @@ export interface Probe {
   readonly ollamaURL: string
   /** The proxy web requests go through (host and port only), if one is configured. */
   readonly proxy?: () => string | undefined
+  /** Configured providers on this computer, other than that Ollama, that answer. */
+  readonly local?: () => Promise<ReadonlyArray<string>>
+}
+
+/** Providers in the global config whose `baseURL` is on this computer, as `[name, url]`. */
+export const configuredLocal = async (directory = Global.Path.config) => {
+  const found = new Map<string, string>()
+  for (const name of ["config.json", "opencode.json", "opencode.jsonc"]) {
+    const text = await fs.readFile(path.join(directory, name), "utf8").catch(() => undefined)
+    const config = text ? (parse(text) as { readonly provider?: Record<string, { readonly options?: { readonly baseURL?: unknown } }> } | undefined) : undefined
+    for (const [id, provider] of Object.entries(config?.provider ?? {})) {
+      const value = provider?.options?.baseURL
+      const url = typeof value === "string" ? URL.parse(value) : undefined
+      if (url && LOOPBACK.has(url.hostname)) found.set(id, url.href)
+    }
+  }
+  return [...found]
 }
 
 export const ollamaURL = (env: Readonly<Record<string, string | undefined>> = process.env) =>
@@ -171,6 +190,19 @@ export const liveProbe = (env: Env = process.env): Probe => {
         )
       return (await answers()) || ((await dropDeadProxy(env)) && (await answers()))
     },
+    // Any HTTP answer counts: the server runs. Whether it runs its models itself or passes them on is not visible here.
+    local: async () => {
+      const others = (await configuredLocal()).filter(([, url]) => URL.parse(url)?.origin !== URL.parse(ollama)?.origin)
+      const answering = await Promise.all(
+        others.map(([id, url]) =>
+          timed(url, {}, 2000).then(
+            () => id,
+            () => undefined,
+          ),
+        ),
+      )
+      return answering.filter((id) => id !== undefined)
+    },
     ollama: () =>
       timed(`${ollama}/api/tags`, {}, 2000).then(
         async (response) =>
@@ -187,6 +219,9 @@ export const liveProbe = (env: Env = process.env): Probe => {
   }
 }
 
+/** How the blocker begins when nothing on this computer can answer. */
+export const NO_MODEL = "no model can answer"
+
 /** What cannot work right now, in plain words. */
 export const blockers = (input: {
   readonly online: boolean
@@ -194,6 +229,8 @@ export const blockers = (input: {
   readonly ollama: boolean
   readonly models: number
   readonly proxy?: string
+  /** Configured providers on this computer that answer. */
+  readonly local?: ReadonlyArray<string>
 }) => {
   const offline = !input.online || input.offlineMode
   if (!offline) return []
@@ -204,11 +241,17 @@ export const blockers = (input: {
       : "the network does not answer"
   return [
     `cloud models, web search, web fetch, remote MCP servers and connector sync wait: ${why}`,
+    ...(input.ollama && input.models > 0 ? [`local Ollama models still work (${input.models} available)`] : []),
+    ...(input.local?.length
+      ? [`${input.local.join(", ")} on this computer still answers; it works offline if it runs its models itself`]
+      : []),
     ...(input.ollama && input.models > 0
-      ? [`local Ollama models still work (${input.models} available)`]
+      ? []
       : input.ollama
         ? ["Ollama answers but lists no model: pull one (ollama pull <model>) to keep working"]
-        : ["no model can answer: start Ollama with a pulled model, or reconnect"]),
+        : input.local?.length
+          ? []
+          : [`${NO_MODEL}: start Ollama with a pulled model, or reconnect`]),
   ]
 }
 
@@ -259,8 +302,12 @@ export const makeLayer = (options: { readonly probe?: Probe; readonly home?: () 
         const saved = yield* load
         const proxy = probe.proxy?.()
         // In offline mode the network is not probed at all: the person asked for no network traffic.
-        const [online, models] = yield* Effect.promise(() =>
-          Promise.all([saved.offlineMode ? Promise.resolve(false) : probe.network(), probe.ollama()]),
+        const [online, models, local] = yield* Effect.promise(() =>
+          Promise.all([
+            saved.offlineMode ? Promise.resolve(false) : probe.network(),
+            probe.ollama(),
+            probe.local?.() ?? Promise.resolve([]),
+          ]),
         )
         if (proxy && !probe.proxy?.())
           yield* Effect.logWarning("dropped a proxy left behind by the tool that started this server", { proxy })
@@ -282,6 +329,7 @@ export const makeLayer = (options: { readonly probe?: Probe; readonly home?: () 
             ollama: models !== undefined,
             models: models?.length ?? 0,
             proxy: probe.proxy?.(),
+            local,
           }),
           deferred: deferred.filter((item) => item.status === "waiting" || item.status === "ready"),
         }

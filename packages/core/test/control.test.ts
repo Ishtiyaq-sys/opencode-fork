@@ -551,6 +551,19 @@ test("a blocker names the configured proxy without its credentials", () => {
   ).toContain("through the configured proxy proxy.test:8080")
 })
 
+test("a configured provider on this computer that answers is not reported as no model", async () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "connectivity-"))
+  fs.writeFileSync(
+    path.join(directory, "opencode.json"),
+    JSON.stringify({ provider: { mock: { options: { baseURL: "http://127.0.0.1:9999/v1" } }, cloud: { options: { baseURL: "https://api.example.com/v1" } } } }),
+  )
+  expect(await ControlConnectivity.configuredLocal(directory)).toEqual([["mock", "http://127.0.0.1:9999/v1"]])
+  const lines = ControlConnectivity.blockers({ online: false, offlineMode: false, ollama: false, models: 0, local: ["mock"] })
+  expect(lines.join("\n")).toContain("mock on this computer still answers")
+  expect(lines.join("\n")).not.toContain(ControlConnectivity.NO_MODEL)
+  expect(ControlConnectivity.blockers({ online: false, offlineMode: false, ollama: false, models: 0 }).at(-1)).toStartWith(ControlConnectivity.NO_MODEL)
+})
+
 test("only a known runtime on this machine counts as a local model", () => {
   const local = (providerID: string, modelID: string, baseURL?: string) =>
     ControlConnectivity.localModel({ providerID, modelID, baseURL })
